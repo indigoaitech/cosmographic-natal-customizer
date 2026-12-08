@@ -158,6 +158,39 @@ class HealthResponse(BaseModel):
     model_config = {"populate_by_name": True}
 
 
+class FixedStarsRequest(BaseModel):
+    date_of_birth: str = Field(..., alias="dateOfBirth", pattern=r"^\d{4}-\d{2}-\d{2}$")
+    time_of_birth: str = Field(
+        ...,
+        alias="timeOfBirth",
+        pattern=r"^\d{2}:\d{2}(:\d{2})?$",
+    )
+    location: LocationInput
+    stars: Optional[list[str]] = Field(
+        default=None,
+        description="Traditional star names for swe_fixstar_ut, e.g. Spica",
+    )
+
+    model_config = {"populate_by_name": True}
+
+
+class FixedStarPosition(BaseModel):
+    id: str
+    name: str
+    lon: float
+    lat: float
+    sign: str
+    sign_degree: float = Field(..., alias="signDegree")
+    magnitude: Optional[float] = None
+
+    model_config = {"populate_by_name": True}
+
+
+class FixedStarsResponse(BaseModel):
+    stars: list[FixedStarPosition]
+    source: str = "Swiss Ephemeris sefstars.txt"
+
+
 class ErrorResponse(BaseModel):
     detail: str
     code: str

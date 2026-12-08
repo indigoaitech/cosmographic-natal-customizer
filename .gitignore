@@ -14,6 +14,8 @@ services/ephemeris/ephe/
 apps/web/.turbo/
 apps/web/data/
 apps/web/data/designs/
+apps/web/.data/
+.data/
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm

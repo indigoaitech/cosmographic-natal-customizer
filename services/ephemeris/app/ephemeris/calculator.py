@@ -176,5 +176,64 @@ def compute_natal_chart(req: NatalChartRequest) -> ChartPayload:
     )
 
 
+DEFAULT_FIXED_STARS = (
+    "Aldebaran",
+    "Regulus",
+    "Spica",
+    "Antares",
+    "Fomalhaut",
+    "Sirius",
+    "Vega",
+)
+
+
+def compute_fixed_stars(
+    date_of_birth: str,
+    time_of_birth: str,
+    city: str,
+    country: str,
+    query: Optional[str] = None,
+    stars: Optional[list[str]] = None,
+) -> list[dict]:
+    """
+    Fixed stars via Swiss Ephemeris swe_fixstar_ut / fixstar2_ut.
+    Requires sefstars.txt in the ephemeris path.
+    """
+    init_swiss_ephemeris()
+    place = geocode_or_http(city=city, country=country, query=query)
+    local_dt = combine_birth_local(date_of_birth, time_of_birth)
+    tz = resolve_timezone(place.lat, place.lon, local_dt)
+    jd_ut = _julian_day_ut(tz.utc)
+    names = stars or list(DEFAULT_FIXED_STARS)
+    out: list[dict] = []
+    for name in names:
+        star_buf = name
+        try:
+            if hasattr(swe, "fixstar2_ut"):
+                xx, retflag = swe.fixstar2_ut(star_buf, jd_ut, CALC_FLAGS)
+            else:
+                xx, retflag = swe.fixstar_ut(star_buf, jd_ut, CALC_FLAGS)
+            if retflag < 0:
+                continue
+            lon = float(xx[0]) % 360.0
+            lat = float(xx[1])
+            sign, sign_deg = longitude_to_sign(lon)
+            resolved = star_buf.split(",")[0].strip() if isinstance(star_buf, str) else name
+            out.append(
+                {
+                    "id": resolved.lower().replace(" ", "_"),
+                    "name": resolved,
+                    "lon": round(lon, 6),
+                    "lat": round(lat, 6),
+                    "sign": sign,
+                    "signDegree": round(sign_deg, 6),
+                }
+            )
+        except Exception:
+            # Missing sefstars.txt or unknown star — skip rather than fabricate
+            continue
+    return out
+
+
 def swe_version() -> str:
     return init_swiss_ephemeris()
