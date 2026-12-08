@@ -48,6 +48,19 @@ export interface ChartMeta {
   julianDay: number;
   houseSystem: string;
   placeLabel: string;
+  zodiac?: string;
+  ayanamsha?: string | null;
+  calculationMethod?: string;
+}
+
+export interface FixedStarPosition {
+  id: string;
+  name: string;
+  lon: number;
+  lat: number;
+  sign: string;
+  signDegree: number;
+  house: number | null;
 }
 
 export type InterpretationKind = "planet_sign" | "planet_house" | "house_sign";
@@ -66,4 +79,5 @@ export interface ChartPayload {
   angles: ChartAngles;
   aspects: Aspect[];
   interpretations?: InterpretationRow[];
+  fixedStars?: FixedStarPosition[];
 }

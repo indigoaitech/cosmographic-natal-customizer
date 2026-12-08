@@ -18,9 +18,23 @@ Contact: cosmographicstore@gmail.com
 
 ```text
 apps/web                 Birth map UI + /api/chart · /api/health
+                         + /center private astrology workspace
 services/ephemeris       Swiss Ephemeris microservice
 packages/shared          Shared TypeScript chart contracts
 ```
+
+## Özlem Uysal Private Center
+
+Private invited workspace at `/center` (TR default / EN switch). Single Next.js app with role-based admin vs participant UX; SQLite-backed demo store with data-layer access checks.
+
+Ephemeris: Astrodienst **Swiss Ephemeris** via `pyswisseph` (local API, no remote quota). Fixed stars use `sefstars.txt` / `swe_fixstar` (~800 stars). Dual license **AGPL-3.0 or Professional** — owner must choose before public/distributed use.
+
+```bash
+# optional: download planetary files + sefstars.txt
+cd services/ephemeris && ./scripts/download_ephe.sh
+```
+
+Configure `CENTER_*` vars in `apps/web/.env.local` (see `.env.example`).
 
 ## Quick start
 

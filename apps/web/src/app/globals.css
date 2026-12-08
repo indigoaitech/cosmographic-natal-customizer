@@ -152,3 +152,177 @@ input[type="text"] {
   white-space:nowrap;
   border-width: 0;
 }
+
+/* ——— Özlem Uysal Private Center (distinct from Cosmographi shop theme) ——— */
+.ou-root {
+  --ou-ink: #0a0c10;
+  --ou-night: #12161f;
+  --ou-panel: rgba(18, 22, 31, 0.88);
+  --ou-border: rgba(212, 165, 116, 0.18);
+  --ou-border-strong: rgba(212, 165, 116, 0.4);
+  --ou-text: #f2ebe2;
+  --ou-muted: #9a9186;
+  --ou-amber: #d4a574;
+  --ou-amber-soft: #e0bf98;
+  --ou-star: #f0e6d8;
+  --ou-wheel-fill: #0e1219;
+  --ou-success: #7d9b84;
+  --ou-warn: #c4a35a;
+  --ou-strong: #c47a6a;
+  color: var(--ou-text);
+  background:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(212, 165, 116, 0.12), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 90% 20%, rgba(90, 110, 140, 0.12), transparent 50%),
+    linear-gradient(165deg, #07090d 0%, #10141c 48%, #0c0f15 100%);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+.ou-root .ou-heading {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.ou-root .ou-muted {
+  color: var(--ou-muted);
+}
+
+.ou-root .ou-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ou-muted);
+}
+
+.ou-root .ou-input {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid var(--ou-border);
+  background: rgba(7, 9, 13, 0.7);
+  color: var(--ou-text);
+  padding: 0.65rem 0.8rem;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.ou-root .ou-input:focus {
+  border-color: var(--ou-border-strong);
+  box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.12);
+}
+
+.ou-root .ou-btn-primary {
+  border-radius: 0.5rem;
+  background: linear-gradient(135deg, var(--ou-amber) 0%, #b8895a 100%);
+  color: #1a120a;
+  font-weight: 600;
+  padding: 0.7rem 1.1rem;
+  font-size: 0.9rem;
+  transition: filter 0.2s ease;
+}
+
+.ou-root .ou-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.ou-root .ou-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ou-root .ou-btn-ghost {
+  border-radius: 0.5rem;
+  border: 1px solid var(--ou-border);
+  color: var(--ou-amber-soft);
+  padding: 0.45rem 0.85rem;
+  font-size: 0.8rem;
+  background: transparent;
+}
+
+.ou-root .ou-btn-ghost:hover {
+  background: rgba(212, 165, 116, 0.08);
+}
+
+.ou-root .ou-panel {
+  border-radius: 1rem;
+  border: 1px solid var(--ou-border);
+  background: var(--ou-panel);
+  backdrop-filter: blur(12px);
+}
+
+.ou-root .ou-person-card {
+  border-radius: 1rem;
+  border: 1px solid var(--ou-border);
+  background: var(--ou-panel);
+  padding: 1.1rem 1.2rem;
+  transition: border-color 0.2s ease, transform 0.25s ease;
+}
+
+.ou-root .ou-person-card:hover {
+  border-color: var(--ou-border-strong);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ou-root .ou-person-card:hover {
+    transform: translateY(-2px);
+  }
+  .ou-root .ou-fade {
+    animation: ou-fade 0.5s ease both;
+  }
+}
+
+@keyframes ou-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ou-root .ou-tag {
+  display: inline-flex;
+  border-radius: 0.35rem;
+  border: 1px solid var(--ou-border);
+  padding: 0.15rem 0.45rem;
+  font-size: 0.7rem;
+  color: var(--ou-muted);
+}
+
+.ou-root .ou-influence {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 0.4rem;
+  border: 1px solid var(--ou-border);
+  padding: 0.2rem 0.55rem;
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.ou-root .ou-influence-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--ou-muted);
+}
+
+.ou-root .ou-influence-quiet .ou-influence-dot {
+  background: var(--ou-success);
+}
+.ou-root .ou-influence-notable .ou-influence-dot {
+  background: var(--ou-warn);
+}
+.ou-root .ou-influence-strong .ou-influence-dot {
+  background: var(--ou-strong);
+}
+
+.ou-root .ou-grid-cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}

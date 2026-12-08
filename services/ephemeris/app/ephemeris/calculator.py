@@ -17,12 +17,36 @@ from app.models.schemas import (
     ChartAngles,
     ChartMeta,
     ChartPayload,
+    FixedStarPosition,
     HouseCusp,
     NatalChartRequest,
     PlanetPosition,
+    TransitRequest,
+    ZodiacMode,
 )
 
 _swe_initialized = False
+
+# Curated consulting set; names must resolve in sefstars.txt
+DEFAULT_FIXED_STARS = (
+    "Aldebaran",
+    "Regulus",
+    "Antares",
+    "Fomalhaut",
+    "Sirius",
+    "Spica",
+    "Algol",
+    "Alcyone",
+    "Vega",
+    "Rigel",
+)
+
+AYANAMSHA_MAP = {
+    "lahiri": swe.SIDM_LAHIRI,
+    "fagan_bradley": swe.SIDM_FAGAN_BRADLEY,
+    "krishnamurti": swe.SIDM_KRISHNAMURTI,
+    "raman": swe.SIDM_RAMAN,
+}
 
 
 def init_swiss_ephemeris() -> str:
@@ -86,8 +110,17 @@ def _julian_day_ut(utc_iso: str) -> float:
     return float(swe.julday(dt.year, dt.month, dt.day, hour, swe.GREG_CAL))
 
 
-def _calc_planet(jd_ut: float, body_id: int) -> tuple[float, float, float]:
-    result, retflag = swe.calc_ut(jd_ut, body_id, CALC_FLAGS)
+def _calc_flags(zodiac: ZodiacMode, ayanamsha: Optional[str]) -> int:
+    flags = CALC_FLAGS
+    if zodiac == ZodiacMode.SIDEREAL:
+        mode = AYANAMSHA_MAP.get((ayanamsha or "lahiri").lower(), swe.SIDM_LAHIRI)
+        swe.set_sid_mode(mode)
+        flags |= swe.FLG_SIDEREAL
+    return flags
+
+
+def _calc_planet(jd_ut: float, body_id: int, flags: int) -> tuple[float, float, float]:
+    result, retflag = swe.calc_ut(jd_ut, body_id, flags)
     if retflag < 0:
         raise HTTPException(
             status_code=500,
@@ -97,21 +130,71 @@ def _calc_planet(jd_ut: float, body_id: int) -> tuple[float, float, float]:
     return float(lon), float(lat), float(speed_lon)
 
 
-def compute_natal_chart(req: NatalChartRequest) -> ChartPayload:
+def _calc_fixed_stars(
+    jd_ut: float,
+    cusp_list: list[float],
+    flags: int,
+    names: Optional[list[str]],
+) -> list[FixedStarPosition]:
+    stars: list[FixedStarPosition] = []
+    star_names = names or list(DEFAULT_FIXED_STARS)
+    # Fixed-star API uses FLG_SWIEPH (+ optional SIDEREAL); speed flag unused
+    star_flags = flags & ~swe.FLG_SPEED
+    for raw in star_names:
+        name = raw.strip()
+        if not name:
+            continue
+        try:
+            # pyswisseph: fixstar_ut(star, tjdut, flags) -> (xx, retflag) or raises
+            xx, _ret = swe.fixstar_ut(name, jd_ut, star_flags)
+            lon = float(xx[0]) % 360.0
+            lat = float(xx[1])
+            sign, sign_deg = longitude_to_sign(lon)
+            stars.append(
+                FixedStarPosition(
+                    id=name.lower().replace(" ", "_"),
+                    name=name,
+                    lon=round(lon, 6),
+                    lat=round(lat, 6),
+                    sign=sign,
+                    signDegree=round(sign_deg, 6),
+                    house=house_for_longitude(lon, cusp_list),
+                )
+            )
+        except Exception:
+            # Missing sefstars.txt or unresolved name — skip rather than fabricate
+            continue
+    return stars
+
+
+def _build_chart(
+    *,
+    date_str: str,
+    time_str: str,
+    location,
+    house_system,
+    zodiac: ZodiacMode = ZodiacMode.TROPICAL,
+    ayanamsha: Optional[str] = None,
+    include_fixed_stars: bool = False,
+    fixed_stars: Optional[list[str]] = None,
+) -> ChartPayload:
     init_swiss_ephemeris()
 
     place = geocode_or_http(
-        city=req.location.city,
-        country=req.location.country,
-        query=req.location.query,
+        city=location.city,
+        country=location.country,
+        query=location.query,
     )
-    local_dt = combine_birth_local(req.date_of_birth, req.time_of_birth)
+    local_dt = combine_birth_local(date_str, time_str)
     tz = resolve_timezone(place.lat, place.lon, local_dt)
     jd_ut = _julian_day_ut(tz.utc)
+    flags = _calc_flags(zodiac, ayanamsha)
 
-    hsys = req.house_system.value.encode("ascii")
-    # pyswisseph returns 12 cusps (houses 1–12 at indices 0–11) and ascmc[0]=ASC, [1]=MC
-    cusps, ascmc = swe.houses(jd_ut, place.lat, place.lon, hsys)
+    hsys = house_system.value.encode("ascii")
+    if zodiac == ZodiacMode.SIDEREAL:
+        cusps, ascmc = swe.houses_ex(jd_ut, place.lat, place.lon, hsys, flags)
+    else:
+        cusps, ascmc = swe.houses(jd_ut, place.lat, place.lon, hsys)
     cusp_list = [float(c) for c in cusps[:12]]
     asc = float(ascmc[0])
     mc = float(ascmc[1])
@@ -124,9 +207,8 @@ def compute_natal_chart(req: NatalChartRequest) -> ChartPayload:
     planets: list[PlanetPosition] = []
     for pid, (body, name) in PLANET_CATALOG.items():
         try:
-            lon, lat, speed = _calc_planet(jd_ut, body)
+            lon, lat, speed = _calc_planet(jd_ut, body, flags)
         except HTTPException:
-            # Chiron / optional bodies may lack files in minimal installs — skip soft bodies
             if pid in {"chiron"}:
                 continue
             raise
@@ -146,6 +228,9 @@ def compute_natal_chart(req: NatalChartRequest) -> ChartPayload:
         )
 
     aspects = compute_aspects(planets)
+    star_rows: list[FixedStarPosition] = []
+    if include_fixed_stars:
+        star_rows = _calc_fixed_stars(jd_ut, cusp_list, flags, fixed_stars)
 
     meta = ChartMeta(
         utc=tz.utc,
@@ -154,8 +239,11 @@ def compute_natal_chart(req: NatalChartRequest) -> ChartPayload:
         timezone=tz.timezone,
         utcOffsetHours=tz.utc_offset_hours,
         julianDay=round(jd_ut, 8),
-        houseSystem=req.house_system,
+        houseSystem=house_system,
         placeLabel=place.display_name,
+        zodiac=zodiac.value,
+        ayanamsha=(ayanamsha or "lahiri") if zodiac == ZodiacMode.SIDEREAL else None,
+        calculationMethod="swiss_ephemeris_swieph",
     )
 
     angles = ChartAngles(
@@ -165,14 +253,38 @@ def compute_natal_chart(req: NatalChartRequest) -> ChartPayload:
         ic=round((mc + 180.0) % 360.0, 6),
     )
 
-    return enrich_chart(
-        ChartPayload(
-            meta=meta,
-            planets=planets,
-            houses=houses,
-            angles=angles,
-            aspects=aspects,
-        )
+    payload = ChartPayload(
+        meta=meta,
+        planets=planets,
+        houses=houses,
+        angles=angles,
+        aspects=aspects,
+        fixedStars=star_rows,
+    )
+    return enrich_chart(payload)
+
+
+def compute_natal_chart(req: NatalChartRequest) -> ChartPayload:
+    return _build_chart(
+        date_str=req.date_of_birth,
+        time_str=req.time_of_birth,
+        location=req.location,
+        house_system=req.house_system,
+        zodiac=req.zodiac,
+        ayanamsha=req.ayanamsha,
+        include_fixed_stars=req.include_fixed_stars,
+        fixed_stars=req.fixed_stars,
+    )
+
+
+def compute_transit_chart(req: TransitRequest) -> ChartPayload:
+    return _build_chart(
+        date_str=req.date,
+        time_str=req.time,
+        location=req.location,
+        house_system=req.house_system,
+        include_fixed_stars=req.include_fixed_stars,
+        fixed_stars=req.fixed_stars,
     )
 
 
