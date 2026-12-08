@@ -157,6 +157,12 @@ export default function HomePage() {
           Enter birth date, time, and place. We compute your sky with Swiss
           Ephemeris and render a print-ready Astrotheme-style natal SVG.
         </p>
+        <a
+          href="/center"
+          className="mt-4 text-xs font-mono uppercase tracking-[0.2em] text-[var(--color-gold-soft)] underline-offset-4 hover:underline"
+        >
+          Özlem Uysal Private Center
+        </a>
       </header>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:items-start">

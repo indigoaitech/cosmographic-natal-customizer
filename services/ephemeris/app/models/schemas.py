@@ -25,6 +25,11 @@ class LocationInput(BaseModel):
     )
 
 
+class ZodiacMode(str, Enum):
+    TROPICAL = "tropical"
+    SIDEREAL = "sidereal"
+
+
 class NatalChartRequest(BaseModel):
     date_of_birth: str = Field(..., alias="dateOfBirth", pattern=r"^\d{4}-\d{2}-\d{2}$")
     time_of_birth: str = Field(
@@ -34,6 +39,30 @@ class NatalChartRequest(BaseModel):
     )
     location: LocationInput
     house_system: HouseSystem = Field(default=HouseSystem.PLACIDUS, alias="houseSystem")
+    zodiac: ZodiacMode = Field(default=ZodiacMode.TROPICAL)
+    ayanamsha: Optional[str] = Field(
+        default=None,
+        description="Sidereal ayanamsha key when zodiac=sidereal, e.g. 'lahiri'",
+    )
+    include_fixed_stars: bool = Field(default=False, alias="includeFixedStars")
+    fixed_stars: Optional[list[str]] = Field(
+        default=None,
+        alias="fixedStars",
+        description="Optional star name list for swe_fixstar; defaults to a curated set",
+    )
+
+    model_config = {"populate_by_name": True}
+
+
+class TransitRequest(BaseModel):
+    """Sky positions for a selected civil datetime at a location (or natal place)."""
+
+    date: str = Field(..., pattern=r"^\d{4}-\d{2}-\d{2}$")
+    time: str = Field(default="12:00", pattern=r"^\d{2}:\d{2}(:\d{2})?$")
+    location: LocationInput
+    house_system: HouseSystem = Field(default=HouseSystem.PLACIDUS, alias="houseSystem")
+    include_fixed_stars: bool = Field(default=False, alias="includeFixedStars")
+    fixed_stars: Optional[list[str]] = Field(default=None, alias="fixedStars")
 
     model_config = {"populate_by_name": True}
 
@@ -88,6 +117,24 @@ class ChartMeta(BaseModel):
     julian_day: float = Field(..., alias="julianDay")
     house_system: HouseSystem = Field(..., alias="houseSystem")
     place_label: str = Field(..., alias="placeLabel")
+    zodiac: str = "tropical"
+    ayanamsha: Optional[str] = None
+    calculation_method: str = Field(
+        default="swiss_ephemeris_swieph",
+        alias="calculationMethod",
+    )
+
+    model_config = {"populate_by_name": True}
+
+
+class FixedStarPosition(BaseModel):
+    id: str
+    name: str
+    lon: float
+    lat: float
+    sign: str
+    sign_degree: float = Field(..., alias="signDegree")
+    house: Optional[int] = None
 
     model_config = {"populate_by_name": True}
 
@@ -148,6 +195,12 @@ class ChartPayload(BaseModel):
     angles: ChartAngles
     aspects: list[Aspect]
     interpretations: list[InterpretationRow] = Field(default_factory=list)
+    fixed_stars: list[FixedStarPosition] = Field(
+        default_factory=list,
+        alias="fixedStars",
+    )
+
+    model_config = {"populate_by_name": True}
 
 
 class HealthResponse(BaseModel):

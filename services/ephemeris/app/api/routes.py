@@ -3,7 +3,11 @@ from __future__ import annotations
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import Response
 
-from app.ephemeris.calculator import compute_natal_chart, swe_version
+from app.ephemeris.calculator import (
+    compute_natal_chart,
+    compute_transit_chart,
+    swe_version,
+)
 from app.geo.geocode import (
     GeocodeSearchResponse,
     geocode_or_http,
@@ -18,6 +22,7 @@ from app.models.schemas import (
     NatalChartRequest,
     TimezoneRequest,
     TimezoneResponse,
+    TransitRequest,
 )
 from app.svg_renderer import NatalChartSVGRenderer
 
@@ -72,6 +77,16 @@ def timezone_endpoint(body: TimezoneRequest) -> TimezoneResponse:
 )
 def natal_chart(body: NatalChartRequest) -> ChartPayload:
     return compute_natal_chart(body)
+
+
+@router.post(
+    "/sky",
+    response_model=ChartPayload,
+    response_model_by_alias=True,
+)
+def sky_chart(body: TransitRequest) -> ChartPayload:
+    """Positions for a selected date/time (transit / sky-flow helper)."""
+    return compute_transit_chart(body)
 
 
 @router.post(
