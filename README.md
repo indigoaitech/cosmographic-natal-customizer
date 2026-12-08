@@ -18,9 +18,12 @@ Contact: cosmographicstore@gmail.com
 
 ```text
 apps/web                 Birth map UI + /api/chart · /api/health
-services/ephemeris       Swiss Ephemeris microservice
+apps/web /center         Private astrology center (role-based skeleton)
+services/ephemeris       Swiss Ephemeris microservice (+ fixed stars)
 packages/shared          Shared TypeScript chart contracts
 ```
+
+Private center handoff: [`docs/CENTER_HANDOFF.md`](docs/CENTER_HANDOFF.md) · plan: [`docs/ozlem-uysal-center-plan.md`](docs/ozlem-uysal-center-plan.md)
 
 ## Quick start
 

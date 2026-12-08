@@ -3,7 +3,11 @@ from __future__ import annotations
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import Response
 
-from app.ephemeris.calculator import compute_natal_chart, swe_version
+from app.ephemeris.calculator import (
+    compute_fixed_stars,
+    compute_natal_chart,
+    swe_version,
+)
 from app.geo.geocode import (
     GeocodeSearchResponse,
     geocode_or_http,
@@ -12,6 +16,9 @@ from app.geo.geocode import (
 from app.geo.timezone import resolve_timezone
 from app.models.schemas import (
     ChartPayload,
+    FixedStarPosition,
+    FixedStarsRequest,
+    FixedStarsResponse,
     GeocodeRequest,
     GeocodeResponse,
     HealthResponse,
@@ -72,6 +79,36 @@ def timezone_endpoint(body: TimezoneRequest) -> TimezoneResponse:
 )
 def natal_chart(body: NatalChartRequest) -> ChartPayload:
     return compute_natal_chart(body)
+
+
+@router.post(
+    "/fixed-stars",
+    response_model=FixedStarsResponse,
+    response_model_by_alias=True,
+)
+def fixed_stars(body: FixedStarsRequest) -> FixedStarsResponse:
+    """
+    Fixed star longitudes via Swiss Ephemeris (sefstars.txt required).
+    Returns only stars that calculate successfully — never fabricates.
+    """
+    raw = compute_fixed_stars(
+        date_of_birth=body.date_of_birth,
+        time_of_birth=body.time_of_birth,
+        city=body.location.city,
+        country=body.location.country,
+        query=body.location.query,
+        stars=body.stars,
+    )
+    stars = [FixedStarPosition.model_validate(row) for row in raw]
+    if not stars:
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "No fixed stars calculated. Ensure sefstars.txt is in EPHE_PATH "
+                "(Swiss Ephemeris dual license: AGPL-3.0 or Professional)."
+            ),
+        )
+    return FixedStarsResponse(stars=stars)
 
 
 @router.post(

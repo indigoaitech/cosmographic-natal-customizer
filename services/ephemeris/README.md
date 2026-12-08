@@ -21,6 +21,7 @@ Swiss Ephemeris binary files (`sepl_18.se1`, `semo_18.se1`, `seas_18.se1`) are r
 | POST | `/v1/geocode` | City/country → lat/lon |
 | POST | `/v1/timezone` | Lat/lon + local DT → IANA TZ + UTC |
 | POST | `/v1/natal-chart` | Full natal chart payload |
+| POST | `/v1/fixed-stars` | Fixed stars via `sefstars.txt` (`fixstar_ut`) |
 
 Interactive docs: `http://localhost:8000/docs`
 

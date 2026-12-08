@@ -1,0 +1,322 @@
+/* Private center theme — name-agnostic tokens; brand strings come from config/i18n */
+.ouc-root {
+  --ouc-bg: #0a0c10;
+  --ouc-bg-elevated: #12151c;
+  --ouc-panel: rgba(18, 21, 28, 0.88);
+  --ouc-border: rgba(212, 175, 106, 0.22);
+  --ouc-text: #f3efe6;
+  --ouc-muted: #9a9386;
+  --ouc-accent: #d4af6a;
+  --ouc-accent-soft: #b8924a;
+  --ouc-danger: #c45c5c;
+  --ouc-calm: #6f8f7a;
+  --ouc-active: #c4a35a;
+  --ouc-intense: #c4785c;
+  --ouc-direct: #d4af6a;
+  --ouc-group: #7a8fa3;
+  --ouc-radius: 0.75rem;
+  --ouc-font: var(--font-ouc-sans), "Segoe UI", sans-serif;
+  --ouc-display: var(--font-ouc-display), Georgia, serif;
+
+  min-height: 100vh;
+  color: var(--ouc-text);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 175, 106, 0.08), transparent 55%),
+    radial-gradient(ellipse 40% 30% at 100% 100%, rgba(122, 143, 163, 0.08), transparent 50%),
+    linear-gradient(180deg, #07080b 0%, var(--ouc-bg) 40%, #0d1016 100%);
+  font-family: var(--ouc-font);
+}
+
+.ouc-root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ouc-shell {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+@media (max-width: 900px) {
+  .ouc-shell {
+    grid-template-columns: 1fr;
+  }
+  .ouc-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid var(--ouc-border);
+  }
+  .ouc-nav-links {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+  .ouc-nav-links a {
+    white-space: nowrap;
+  }
+}
+
+.ouc-nav {
+  padding: 1.25rem 1rem;
+  background: rgba(7, 8, 11, 0.72);
+  border-right: 1px solid var(--ouc-border);
+  backdrop-filter: blur(10px);
+}
+
+.ouc-brand {
+  font-family: var(--ouc-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  color: var(--ouc-accent);
+  margin-bottom: 0.25rem;
+}
+
+.ouc-brand-sub {
+  font-size: 0.75rem;
+  color: var(--ouc-muted);
+  margin-bottom: 1.25rem;
+}
+
+.ouc-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.ouc-nav-links a {
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.5rem;
+  color: var(--ouc-muted);
+  font-size: 0.92rem;
+}
+
+.ouc-nav-links a[data-active="true"],
+.ouc-nav-links a:hover {
+  background: rgba(212, 175, 106, 0.1);
+  color: var(--ouc-text);
+}
+
+.ouc-main {
+  padding: 1.25rem 1.5rem 2.5rem;
+}
+
+.ouc-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.ouc-h1 {
+  font-family: var(--ouc-display);
+  font-size: clamp(1.4rem, 2vw, 1.85rem);
+  font-weight: 600;
+  margin: 0;
+}
+
+.ouc-muted {
+  color: var(--ouc-muted);
+  font-size: 0.9rem;
+}
+
+.ouc-panel {
+  background: var(--ouc-panel);
+  border: 1px solid var(--ouc-border);
+  border-radius: var(--ouc-radius);
+  padding: 1rem 1.1rem;
+}
+
+.ouc-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.ouc-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ouc-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 800px) {
+  .ouc-grid-2,
+  .ouc-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ouc-card {
+  background: var(--ouc-panel);
+  border: 1px solid var(--ouc-border);
+  border-radius: var(--ouc-radius);
+  padding: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ouc-card {
+    transition: none;
+  }
+}
+
+.ouc-card:hover {
+  border-color: rgba(212, 175, 106, 0.45);
+}
+
+.ouc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid var(--ouc-border);
+  background: rgba(212, 175, 106, 0.12);
+  color: var(--ouc-text);
+  border-radius: 0.55rem;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.ouc-btn:hover {
+  background: rgba(212, 175, 106, 0.2);
+}
+
+.ouc-btn-primary {
+  background: var(--ouc-accent);
+  color: #1a140a;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.ouc-btn-primary:hover {
+  background: #e0c07e;
+}
+
+.ouc-input,
+.ouc-select,
+.ouc-textarea {
+  width: 100%;
+  border: 1px solid var(--ouc-border);
+  background: rgba(7, 8, 11, 0.65);
+  color: var(--ouc-text);
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.9rem;
+}
+
+.ouc-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ouc-muted);
+  margin-bottom: 0.3rem;
+}
+
+.ouc-field {
+  margin-bottom: 0.85rem;
+}
+
+.ouc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 0.35rem;
+  border: 1px solid var(--ouc-border);
+  color: var(--ouc-muted);
+}
+
+.ouc-badge[data-level="calm"] {
+  color: var(--ouc-calm);
+  border-color: rgba(111, 143, 122, 0.45);
+}
+
+.ouc-badge[data-level="active"] {
+  color: var(--ouc-active);
+  border-color: rgba(196, 163, 90, 0.45);
+}
+
+.ouc-badge[data-level="intense"] {
+  color: var(--ouc-intense);
+  border-color: rgba(196, 120, 92, 0.45);
+}
+
+.ouc-badge[data-kind="direct"] {
+  color: var(--ouc-direct);
+}
+
+.ouc-badge[data-kind="group"] {
+  color: var(--ouc-group);
+}
+
+.ouc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.ouc-table th,
+.ouc-table td {
+  text-align: left;
+  padding: 0.55rem 0.4rem;
+  border-bottom: 1px solid rgba(212, 175, 106, 0.12);
+  vertical-align: top;
+}
+
+.ouc-table th {
+  color: var(--ouc-muted);
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ouc-gate {
+  max-width: 420px;
+  margin: 8vh auto;
+  padding: 1.5rem;
+}
+
+.ouc-notice {
+  font-size: 0.8rem;
+  color: var(--ouc-muted);
+  border-left: 2px solid var(--ouc-accent-soft);
+  padding-left: 0.75rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.ouc-chart-wrap {
+  width: 100%;
+  overflow: auto;
+  touch-action: pan-x pan-y;
+}
+
+.ouc-chart-svg {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ouc-fade {
+    animation: oucFade 0.35s ease both;
+  }
+}
+
+@keyframes oucFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
