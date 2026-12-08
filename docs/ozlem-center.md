@@ -25,6 +25,6 @@ Owner must choose AGPL vs Professional before any public or distributed service.
 - `CENTER_ASTROLOGER_EMAIL` / `CENTER_ASTROLOGER_PASSWORD` / `CENTER_SESSION_SECRET`
 - `EPHEMERIS_API_URL` + ephemeris files including `sefstars.txt`
 - License choice for Swiss Ephemeris
-- Production auth (OAuth/email) and hosted DB if demo SQLite is insufficient
+- Production auth (OAuth/email) and hosted DB if demo JSON/`/tmp` store is insufficient
 - Composite / progressions / solar return marked unavailable until implemented
 - Synastry UI partial; Vedic/combined are side-by-side sidereal panels, not a mixed rule engine
