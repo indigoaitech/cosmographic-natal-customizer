@@ -55,7 +55,7 @@ fun GestureCoachOverlay(
             Text(stringResource(R.string.coach_swipe_vertical), color = TextPrimary)
             Text(stringResource(R.string.coach_tap_details), color = TextPrimary)
             if (randomMode) {
-                Text(stringResource(R.string.coach_random), color = NeonCyan)
+                Text(stringResource(R.string.coach_random), color = CosmoGold)
             }
             Text(stringResource(R.string.coach_buttons), color = TextPrimary)
             Text(stringResource(R.string.coach_reopen_hint), color = NeonCyan)

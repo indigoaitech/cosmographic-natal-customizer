@@ -186,6 +186,12 @@ private fun SabitYildizlarApp(
                 },
                 onShowTips = { forceTips.value = true },
                 onOpenItem = { openItem(it, random = false) },
+                onBrowseCards = {
+                    // Deterministic start: first ordered Aries placement (not last-session).
+                    fromRandom = false
+                    randomHistory.clear()
+                    catalog.firstAriesCardId(listId)?.let { openItem(it, random = false) }
+                },
                 onExplore = { tts.stop(); nav.navigate("explore") },
                 onRandom = {
                     fromRandom = true
@@ -258,9 +264,8 @@ private fun SabitYildizlarApp(
                 onShowGestureCoach = {
                     forceCoach.value = true
                     scope.launch { prefs.setGestureCoachDismissed(false) }
-                    // Open a card so coach is visible
-                    val id = lastCardId ?: deck.firstOrNull()?.id ?: catalog.cardDeck(listId).firstOrNull()?.id
-                    if (id != null) openItem(id, random = fromRandom)
+                    val id = catalog.firstAriesCardId(listId)
+                    if (id != null) openItem(id, random = false)
                     else nav.popBackStack()
                 },
                 onBack = { tts.stop(); nav.popBackStack() }
@@ -275,9 +280,11 @@ private fun SabitYildizlarApp(
         ) { entry ->
             val id = entry.arguments?.getString("id")
             val activeDeck = if (fromRandom) {
-                // Random mode still uses full list deck for indicators when browsing history
-                catalog.filteredCardDeck(listId, CardFilter.ALL, favorites, learned)
-                    .ifEmpty { catalog.cardDeck(listId) }
+                randomHistory.mapNotNull { hid ->
+                    catalog.findById(hid, listId)
+                }.ifEmpty {
+                    catalog.cardDeck(listId).take(1)
+                }
             } else deck.ifEmpty { catalog.cardDeck(listId) }
 
             StarDetailScreen(
@@ -305,9 +312,9 @@ private fun SabitYildizlarApp(
                     tts.stop()
                     nav.navigate("item/$starId/details")
                 },
-                onRandomTap = if (fromRandom) {
+                onRandomNext = if (fromRandom) {
                     {
-                        catalog.randomItem(listId)?.let { next ->
+                        catalog.randomItem(listId, avoidIds = randomHistory.takeLast(8))?.let { next ->
                             randomHistory.add(next.id)
                             replaceItem(next.id)
                         }
@@ -316,9 +323,17 @@ private fun SabitYildizlarApp(
                 onRandomBack = if (fromRandom) {
                     {
                         if (randomHistory.size > 1) {
-                            randomHistory.removeAt(randomHistory.lastIndex)
-                            replaceItem(randomHistory.last())
+                            // Move to previous history card without dropping the chain
+                            val prev = randomHistory[randomHistory.lastIndex - 1]
+                            replaceItem(prev)
                         }
+                    }
+                } else null,
+                onExitRandom = if (fromRandom) {
+                    {
+                        fromRandom = false
+                        randomHistory.clear()
+                        catalog.firstAriesCardId(listId)?.let { openItem(it, random = false) }
                     }
                 } else null,
                 onDismissCoach = {

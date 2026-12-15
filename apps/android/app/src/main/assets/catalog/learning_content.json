@@ -1,14 +1,14 @@
 {
   "meta": {
-    "catalogVersion": "3.0.0",
-    "appVersionHint": "3.0.0",
+    "catalogVersion": "3.3.0",
+    "appVersionHint": "3.3.0",
     "defaultLearningListId": "orta",
     "defaultZodiacSystem": "tropical zodiac, geocentric",
     "defaultEpoch": "2000.0",
-    "framework": "Cosmographic Fixed Star Cards — multi-list offline learning (Western fixed stars + Vedic nakshatras)",
+    "framework": "Cosmographic Fixed Star Cards — offline learning (Western fixed stars + Vedic nakshatras)",
     "disclaimer": "Astrological interpretations are traditional/symbolic; not scientific claims. Catalogs are not a single universal list. Unverified data is not invented.",
-    "scopeNote": "v3 Cosmographic Fixed Star Cards: 150 named fixed-star/catalog records. Medium list: 24 with approximate tropical longitudes (learning aids). Wide Western: 150 names from Astrodienst public fstarlist + open astronomy; only 24 records carry approximate longitudes — others intentionally have no invented coordinates. Not a completed Brady 176; not a full Swiss Ephemeris dump. Narrow Western awaits Robson verification. Vedic 27 nakshatras ready.",
-    "lastUpdated": "2026-12-15"
+    "scopeNote": "v3.3 Cosmographic Fixed Star Cards: terminology is fixed stars (sabit yıldızlar) and Vedic nakshatras (not Rahu). Medium list (orta): 36 named fixed stars with approximate tropical longitudes (epoch 2000.0) from Astrodienst sefstars.txt, covering all 12 tropical signs (3 each). Wide Western: 150 names; longitudes only where computed from sefstars. No invented coordinates. Not Brady 176 / full SE dump.",
+    "lastUpdated": "2026-12-16"
   },
   "learningLists": [
     {
@@ -17,8 +17,8 @@
       "shortLabel": "Orta",
       "contentType": "fixed_star",
       "status": "ready",
-      "description": "Öğrenme amacıyla seçilmiş kısa alt küme: dört kraliyet yıldızı, yaygın Behenian üyeleri ve temel eğitimde sık geçen parlak yıldızlar. Tarihsel olarak resmî bir okulun ortak listesi değildir.",
-      "selectionCriteria": "Kraliyet yıldızları + Behenian’da sık geçenler + parlak/yaygın kullanılan büyük yıldızlar (yaklaşık 20–30).",
+      "description": "On iki burcu kapsayan 36’lık orta öğrenme seçkisi. Kartlar tropikal boylama göre sıralanır; başlangıç Koç’taki ilk yerleşimdir.",
+      "selectionCriteria": "36 sabit yıldız: her tropikal burçta 3 yerleşim (epoch 2000.0, sefstars.txt). Öğrenme seçkisi; evrensel müfredat değildir. Rahu/Ketu içeriği yoktur.",
       "zodiacSystem": "tropikal zodyak, jeosentrik",
       "defaultEpoch": "2000.0",
       "sourceIds": [
@@ -29,7 +29,7 @@
         "src-karma-summary-tr"
       ],
       "relatedSourceIds": [],
-      "claimNote": "Bu bir öğrenme seçkisidir; evrensel müfredat değildir."
+      "claimNote": "Bu bir öğrenme seçkisidir; evrensel müfredat değildir. Yerleşimler tropikal sabit yıldız boylamıdır (nakşatra veya Rahu değildir)."
     },
     {
       "id": "dar-bati",
@@ -66,7 +66,7 @@
         "src-astro-public",
         "src-ecliptic-approx-2000"
       ],
-      "claimNote": "Wide Western has 150 named records (Astrodienst fstarlist). Only the medium-list subset currently carries approximate longitudes; remaining positions are marked awaiting source — not invented. Not Brady 176 complete."
+      "claimNote": "Wide Western has 150 named records (Astrodienst fstarlist). Medium-list and other matched stars carry approximate tropical longitudes from sefstars.txt; unmatched names stay without invented coordinates."
     },
     {
       "id": "vedik-naksatra",
@@ -120,8 +120,8 @@
       "id": "src-ecliptic-approx-2000",
       "title": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0)",
       "tradition": "astronomi / eğitim özeti",
-      "notes": "Parlak yıldızlar için eğitim amaçlı yaklaşık tropikal boylam. Dakika düzeyinde kesin efemeris iddiası yoktur.",
-      "url": null
+      "notes": "Epoch 2000.0 yaklaşık tropikal ekliptik boylam; Astrodienst sefstars.txt ICRS konumlarından hesaplanır. Öğrenme kartı içindir.",
+      "url": "https://www.astro.com/swisseph/fstarlist.htm"
     },
     {
       "id": "src-karma-summary-tr",
@@ -210,10 +210,10 @@
       ],
       "constellation": "Taurus",
       "position": {
-        "longitudeDegrees": 69.8,
+        "longitudeDegrees": 69.79,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam; kesin efemeris değildir.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -268,10 +268,10 @@
       ],
       "constellation": "Leo",
       "position": {
-        "longitudeDegrees": 149.9,
+        "longitudeDegrees": 149.83,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -325,10 +325,10 @@
       ],
       "constellation": "Scorpius",
       "position": {
-        "longitudeDegrees": 249.8,
+        "longitudeDegrees": 249.76,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -382,10 +382,10 @@
       ],
       "constellation": "Piscis Austrinus",
       "position": {
-        "longitudeDegrees": 333.9,
+        "longitudeDegrees": 333.86,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -439,10 +439,10 @@
       ],
       "constellation": "Perseus",
       "position": {
-        "longitudeDegrees": 56.2,
+        "longitudeDegrees": 56.17,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -497,10 +497,10 @@
       ],
       "constellation": "Taurus",
       "position": {
-        "longitudeDegrees": 60.0,
+        "longitudeDegrees": 59.99,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Ülker kümesi merkezi için yaklaşık boylam.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -535,8 +535,7 @@
       "tier": "core",
       "coreReason": "Behenian; Ülker/Pleiades — temel eğitimde elzem",
       "listIds": [
-        "genis-bati",
-        "orta"
+        "genis-bati"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "Eta Tauri",
@@ -554,10 +553,10 @@
       ],
       "constellation": "Canis Major",
       "position": {
-        "longitudeDegrees": 104.2,
+        "longitudeDegrees": 104.08,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -610,10 +609,10 @@
       ],
       "constellation": "Virgo",
       "position": {
-        "longitudeDegrees": 203.8,
+        "longitudeDegrees": 203.84,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -666,10 +665,10 @@
       ],
       "constellation": "Boötes",
       "position": {
-        "longitudeDegrees": 204.2,
+        "longitudeDegrees": 204.23,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -722,10 +721,10 @@
       ],
       "constellation": "Lyra",
       "position": {
-        "longitudeDegrees": 285.3,
+        "longitudeDegrees": 285.32,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -778,10 +777,10 @@
       ],
       "constellation": "Auriga",
       "position": {
-        "longitudeDegrees": 81.9,
+        "longitudeDegrees": 81.86,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -834,10 +833,10 @@
       ],
       "constellation": "Orion",
       "position": {
-        "longitudeDegrees": 88.7,
+        "longitudeDegrees": 88.75,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -871,8 +870,7 @@
       "tier": "core",
       "coreReason": "Parlak ve yaygın kullanılan; temel gökyüzü/astroloji eğitiminde elzem",
       "listIds": [
-        "genis-bati",
-        "orta"
+        "genis-bati"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "Alpha Orionis",
@@ -889,10 +887,10 @@
       ],
       "constellation": "Orion",
       "position": {
-        "longitudeDegrees": 76.8,
+        "longitudeDegrees": 76.83,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -944,10 +942,10 @@
       ],
       "constellation": "Canis Minor",
       "position": {
-        "longitudeDegrees": 115.8,
+        "longitudeDegrees": 115.79,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -982,8 +980,7 @@
       "tier": "core",
       "coreReason": "Behenian; parlak ve yaygın kullanılan",
       "listIds": [
-        "genis-bati",
-        "orta"
+        "genis-bati"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "Alpha Canis Minoris",
@@ -1000,10 +997,10 @@
       ],
       "constellation": "Gemini",
       "position": {
-        "longitudeDegrees": 110.4,
+        "longitudeDegrees": 110.24,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -1055,10 +1052,10 @@
       ],
       "constellation": "Gemini",
       "position": {
-        "longitudeDegrees": 113.2,
+        "longitudeDegrees": 113.22,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -1111,10 +1108,10 @@
       ],
       "constellation": "Ursa Minor",
       "position": {
-        "longitudeDegrees": 88.5,
+        "longitudeDegrees": 88.57,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam; kutup yıldızı olarak konumsal önemi ekliptik boylamından bağımsızdır.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -1148,8 +1145,7 @@
       "tier": "core",
       "coreReason": "Kutup yıldızı; temel gökyüzü/astroloji bilgisinde elzem",
       "listIds": [
-        "genis-bati",
-        "orta"
+        "genis-bati"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "Alpha Ursae Minoris",
@@ -1166,10 +1162,10 @@
       ],
       "constellation": "Carina",
       "position": {
-        "longitudeDegrees": 105.0,
+        "longitudeDegrees": 104.96,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam; güney göklerinde.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -1203,8 +1199,7 @@
       "tier": "core",
       "coreReason": "Parlak (ikinci) yıldız; yaygın anılan büyük yıldız",
       "listIds": [
-        "genis-bati",
-        "orta"
+        "genis-bati"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "Alpha Carinae",
@@ -1221,10 +1216,10 @@
       ],
       "constellation": "Capricornus",
       "position": {
-        "longitudeDegrees": 323.5,
+        "longitudeDegrees": 323.54,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -1277,10 +1272,10 @@
       ],
       "constellation": "Corvus",
       "position": {
-        "longitudeDegrees": 213.4,
+        "longitudeDegrees": 193.45,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -1315,8 +1310,7 @@
       "tier": "core",
       "coreReason": "Behenian",
       "listIds": [
-        "genis-bati",
-        "orta"
+        "genis-bati"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "Delta Corvi",
@@ -1333,10 +1327,10 @@
       ],
       "constellation": "Hydra",
       "position": {
-        "longitudeDegrees": 147.3,
+        "longitudeDegrees": 147.28,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -1388,10 +1382,10 @@
       ],
       "constellation": "Libra",
       "position": {
-        "longitudeDegrees": 225.1,
+        "longitudeDegrees": 225.08,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -1443,10 +1437,10 @@
       ],
       "constellation": "Aquila",
       "position": {
-        "longitudeDegrees": 301.8,
+        "longitudeDegrees": 301.78,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -1498,10 +1492,10 @@
       ],
       "constellation": "Cygnus",
       "position": {
-        "longitudeDegrees": 305.4,
+        "longitudeDegrees": 335.33,
         "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Yaklaşık tropikal boylam.",
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
         "verified": true
       },
       "sourceIds": [
@@ -2158,16 +2152,17 @@
       ],
       "constellation": "Pegasus",
       "position": {
-        "longitudeDegrees": null,
-        "epoch": null,
+        "longitudeDegrees": 9.16,
+        "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Boylam bu sürümde doğrulanmadı; uydurulmadı. Ad ve Bayer/Flamsteed Astrodienst fstarlist (https://www.astro.com/swisseph/fstarlist.htm) üzerinden alındı.",
-        "verified": false
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
+        "verified": true
       },
       "sourceIds": [
         "src-astrodienst-fstarlist",
         "src-astro-public",
-        "src-awaiting"
+        "src-awaiting",
+        "src-ecliptic-approx-2000"
       ],
       "tradition": "Batı sabit yıldız öğrenimi (geniş liste genişletmesi)",
       "nature": {
@@ -2177,21 +2172,26 @@
         ],
         "verified": false
       },
-      "keywords": [],
-      "interpretation": null,
-      "interpretationNote": "Özgün kısa yorum bu sürümde yok; ad/konum kaynağı Astrodienst listesi + açık astronomik tanımlar.",
+      "keywords": [
+        "öğrenme",
+        "sabit yıldız",
+        "tropikal yerleşim"
+      ],
+      "interpretation": "Pegasus’un kanat ucu; tropikal Koç’ta hareket ve açılış imgesi.",
+      "interpretationNote": "Özgün kısa öğrenme özeti; geleneksel doğa iddiası değildir.",
       "interpretationDifferences": null,
       "usageContext": "Geniş Batı öğrenme listesi genişletmesi.",
       "mythology": null,
-      "listenText": "Algenib. Pegasus takımyıldızında yer alan klasik sabit yıldız / katalog nesnesi. Ayrıntılı yorum bu sürümde doğrulanmadı.",
+      "listenText": "Algenib. Pegasus’un kanat ucu; tropikal Koç’ta hareket ve açılış imgesi. Takımyıldız: Pegasus. Yaklaşık tropikal boylam epoch 2000.0.",
       "visualHint": "Algenib · gaPeg",
-      "dataConfidence": "Name/Bayer from Astrodienst public fstarlist; constellation derived from Bayer designation where possible; ecliptic longitude not supplied (not invented); nature/interpretation awaiting source.",
+      "dataConfidence": "ad/takımyıldız/yaklaşık boylam kısmen doğrulandı; yorum özgün kısa özet",
       "verificationStatus": "partially_verified",
       "lastUpdated": "2026-12-15",
-      "tier": "extended",
-      "coreReason": null,
+      "tier": "core",
+      "coreReason": "Orta liste — 12 burcu kapsayan 36’lık tropikal yerleşim seçkisi",
       "listIds": [
-        "genis-bati"
+        "genis-bati",
+        "orta"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "gaPeg",
@@ -2763,16 +2763,17 @@
       ],
       "constellation": "Corona Borealis",
       "position": {
-        "longitudeDegrees": null,
-        "epoch": null,
+        "longitudeDegrees": 222.3,
+        "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Boylam bu sürümde doğrulanmadı; uydurulmadı. Ad ve Bayer/Flamsteed Astrodienst fstarlist (https://www.astro.com/swisseph/fstarlist.htm) üzerinden alındı.",
-        "verified": false
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
+        "verified": true
       },
       "sourceIds": [
         "src-astrodienst-fstarlist",
         "src-astro-public",
-        "src-awaiting"
+        "src-awaiting",
+        "src-ecliptic-approx-2000"
       ],
       "tradition": "Batı sabit yıldız öğrenimi (geniş liste genişletmesi)",
       "nature": {
@@ -2782,21 +2783,26 @@
         ],
         "verified": false
       },
-      "keywords": [],
-      "interpretation": null,
-      "interpretationNote": "Özgün kısa yorum bu sürümde yok; ad/konum kaynağı Astrodienst listesi + açık astronomik tanımlar.",
+      "keywords": [
+        "öğrenme",
+        "sabit yıldız",
+        "tropikal yerleşim"
+      ],
+      "interpretation": "Kuzey tacı; tropikal akrep diliminde taç ve bağlılık imgesi.",
+      "interpretationNote": "Özgün kısa öğrenme özeti; geleneksel doğa iddiası değildir.",
       "interpretationDifferences": null,
       "usageContext": "Geniş Batı öğrenme listesi genişletmesi.",
       "mythology": null,
-      "listenText": "Alphecca. Corona Borealis takımyıldızında yer alan klasik sabit yıldız / katalog nesnesi. Ayrıntılı yorum bu sürümde doğrulanmadı.",
+      "listenText": "Alphecca. Kuzey tacı; tropikal akrep diliminde taç ve bağlılık imgesi. Takımyıldız: Corona Borealis. Yaklaşık tropikal boylam epoch 2000.0.",
       "visualHint": "Alphecca · alCrB",
-      "dataConfidence": "Name/Bayer from Astrodienst public fstarlist; constellation derived from Bayer designation where possible; ecliptic longitude not supplied (not invented); nature/interpretation awaiting source.",
+      "dataConfidence": "ad/takımyıldız/yaklaşık boylam kısmen doğrulandı; yorum özgün kısa özet",
       "verificationStatus": "partially_verified",
       "lastUpdated": "2026-12-15",
-      "tier": "extended",
-      "coreReason": null,
+      "tier": "core",
+      "coreReason": "Orta liste — 12 burcu kapsayan 36’lık tropikal yerleşim seçkisi",
       "listIds": [
-        "genis-bati"
+        "genis-bati",
+        "orta"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "alCrB",
@@ -2818,16 +2824,17 @@
       ],
       "constellation": "Andromeda",
       "position": {
-        "longitudeDegrees": null,
-        "epoch": null,
+        "longitudeDegrees": 14.31,
+        "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Boylam bu sürümde doğrulanmadı; uydurulmadı. Ad ve Bayer/Flamsteed Astrodienst fstarlist (https://www.astro.com/swisseph/fstarlist.htm) üzerinden alındı.",
-        "verified": false
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
+        "verified": true
       },
       "sourceIds": [
         "src-astrodienst-fstarlist",
         "src-astro-public",
-        "src-awaiting"
+        "src-awaiting",
+        "src-ecliptic-approx-2000"
       ],
       "tradition": "Batı sabit yıldız öğrenimi (geniş liste genişletmesi)",
       "nature": {
@@ -2837,21 +2844,26 @@
         ],
         "verified": false
       },
-      "keywords": [],
-      "interpretation": null,
-      "interpretationNote": "Özgün kısa yorum bu sürümde yok; ad/konum kaynağı Astrodienst listesi + açık astronomik tanımlar.",
+      "keywords": [
+        "öğrenme",
+        "sabit yıldız",
+        "tropikal yerleşim"
+      ],
+      "interpretation": "Andromeda’nın başı; tropikal Koç’un ilk sıralı öğrenme kartlarından.",
+      "interpretationNote": "Özgün kısa öğrenme özeti; geleneksel doğa iddiası değildir.",
       "interpretationDifferences": null,
       "usageContext": "Geniş Batı öğrenme listesi genişletmesi.",
       "mythology": null,
-      "listenText": "Alpheratz. Andromeda takımyıldızında yer alan klasik sabit yıldız / katalog nesnesi. Ayrıntılı yorum bu sürümde doğrulanmadı.",
+      "listenText": "Alpheratz. Andromeda’nın başı; tropikal Koç’un ilk sıralı öğrenme kartlarından. Takımyıldız: Andromeda. Yaklaşık tropikal boylam epoch 2000.0.",
       "visualHint": "Alpheratz · alAnd",
-      "dataConfidence": "Name/Bayer from Astrodienst public fstarlist; constellation derived from Bayer designation where possible; ecliptic longitude not supplied (not invented); nature/interpretation awaiting source.",
+      "dataConfidence": "ad/takımyıldız/yaklaşık boylam kısmen doğrulandı; yorum özgün kısa özet",
       "verificationStatus": "partially_verified",
       "lastUpdated": "2026-12-15",
-      "tier": "extended",
-      "coreReason": null,
+      "tier": "core",
+      "coreReason": "Orta liste — 12 burcu kapsayan 36’lık tropikal yerleşim seçkisi",
       "listIds": [
-        "genis-bati"
+        "genis-bati",
+        "orta"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "alAnd",
@@ -3588,16 +3600,17 @@
       ],
       "constellation": "Leo",
       "position": {
-        "longitudeDegrees": null,
-        "epoch": null,
+        "longitudeDegrees": 171.62,
+        "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Boylam bu sürümde doğrulanmadı; uydurulmadı. Ad ve Bayer/Flamsteed Astrodienst fstarlist (https://www.astro.com/swisseph/fstarlist.htm) üzerinden alındı.",
-        "verified": false
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
+        "verified": true
       },
       "sourceIds": [
         "src-astrodienst-fstarlist",
         "src-astro-public",
-        "src-awaiting"
+        "src-awaiting",
+        "src-ecliptic-approx-2000"
       ],
       "tradition": "Batı sabit yıldız öğrenimi (geniş liste genişletmesi)",
       "nature": {
@@ -3607,21 +3620,26 @@
         ],
         "verified": false
       },
-      "keywords": [],
-      "interpretation": null,
-      "interpretationNote": "Özgün kısa yorum bu sürümde yok; ad/konum kaynağı Astrodienst listesi + açık astronomik tanımlar.",
+      "keywords": [
+        "öğrenme",
+        "sabit yıldız",
+        "tropikal yerleşim"
+      ],
+      "interpretation": "Aslan’ın kuyruğu; tropikal başakta tamamlanma ve mesafe imgesi.",
+      "interpretationNote": "Özgün kısa öğrenme özeti; geleneksel doğa iddiası değildir.",
       "interpretationDifferences": null,
       "usageContext": "Geniş Batı öğrenme listesi genişletmesi.",
       "mythology": null,
-      "listenText": "Denebola. Leo takımyıldızında yer alan klasik sabit yıldız / katalog nesnesi. Ayrıntılı yorum bu sürümde doğrulanmadı.",
+      "listenText": "Denebola. Aslan’ın kuyruğu; tropikal başakta tamamlanma ve mesafe imgesi. Takımyıldız: Leo. Yaklaşık tropikal boylam epoch 2000.0.",
       "visualHint": "Denebola · beLeo",
-      "dataConfidence": "Name/Bayer from Astrodienst public fstarlist; constellation derived from Bayer designation where possible; ecliptic longitude not supplied (not invented); nature/interpretation awaiting source.",
+      "dataConfidence": "ad/takımyıldız/yaklaşık boylam kısmen doğrulandı; yorum özgün kısa özet",
       "verificationStatus": "partially_verified",
       "lastUpdated": "2026-12-15",
-      "tier": "extended",
-      "coreReason": null,
+      "tier": "core",
+      "coreReason": "Orta liste — 12 burcu kapsayan 36’lık tropikal yerleşim seçkisi",
       "listIds": [
-        "genis-bati"
+        "genis-bati",
+        "orta"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "beLeo",
@@ -3643,16 +3661,17 @@
       ],
       "constellation": "Cetus",
       "position": {
-        "longitudeDegrees": null,
-        "epoch": null,
+        "longitudeDegrees": 2.58,
+        "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Boylam bu sürümde doğrulanmadı; uydurulmadı. Ad ve Bayer/Flamsteed Astrodienst fstarlist (https://www.astro.com/swisseph/fstarlist.htm) üzerinden alındı.",
-        "verified": false
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
+        "verified": true
       },
       "sourceIds": [
         "src-astrodienst-fstarlist",
         "src-astro-public",
-        "src-awaiting"
+        "src-awaiting",
+        "src-ecliptic-approx-2000"
       ],
       "tradition": "Batı sabit yıldız öğrenimi (geniş liste genişletmesi)",
       "nature": {
@@ -3662,21 +3681,26 @@
         ],
         "verified": false
       },
-      "keywords": [],
-      "interpretation": null,
-      "interpretationNote": "Özgün kısa yorum bu sürümde yok; ad/konum kaynağı Astrodienst listesi + açık astronomik tanımlar.",
+      "keywords": [
+        "öğrenme",
+        "sabit yıldız",
+        "tropikal yerleşim"
+      ],
+      "interpretation": "Güney balinanın parlak noktası; tropikal Koç’ta sakin bir başlangıç işaretçisi.",
+      "interpretationNote": "Özgün kısa öğrenme özeti; geleneksel doğa iddiası değildir.",
       "interpretationDifferences": null,
       "usageContext": "Geniş Batı öğrenme listesi genişletmesi.",
       "mythology": null,
-      "listenText": "Diphda. Cetus takımyıldızında yer alan klasik sabit yıldız / katalog nesnesi. Ayrıntılı yorum bu sürümde doğrulanmadı.",
+      "listenText": "Diphda. Güney balinanın parlak noktası; tropikal Koç’ta sakin bir başlangıç işaretçisi. Takımyıldız: Cetus. Yaklaşık tropikal boylam epoch 2000.0.",
       "visualHint": "Diphda · beCet",
-      "dataConfidence": "Name/Bayer from Astrodienst public fstarlist; constellation derived from Bayer designation where possible; ecliptic longitude not supplied (not invented); nature/interpretation awaiting source.",
+      "dataConfidence": "ad/takımyıldız/yaklaşık boylam kısmen doğrulandı; yorum özgün kısa özet",
       "verificationStatus": "partially_verified",
       "lastUpdated": "2026-12-15",
-      "tier": "extended",
-      "coreReason": null,
+      "tier": "core",
+      "coreReason": "Orta liste — 12 burcu kapsayan 36’lık tropikal yerleşim seçkisi",
       "listIds": [
-        "genis-bati"
+        "genis-bati",
+        "orta"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "beCet",
@@ -3698,16 +3722,17 @@
       ],
       "constellation": "Scorpius",
       "position": {
-        "longitudeDegrees": null,
-        "epoch": null,
+        "longitudeDegrees": 242.57,
+        "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Boylam bu sürümde doğrulanmadı; uydurulmadı. Ad ve Bayer/Flamsteed Astrodienst fstarlist (https://www.astro.com/swisseph/fstarlist.htm) üzerinden alındı.",
-        "verified": false
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
+        "verified": true
       },
       "sourceIds": [
         "src-astrodienst-fstarlist",
         "src-astro-public",
-        "src-awaiting"
+        "src-awaiting",
+        "src-ecliptic-approx-2000"
       ],
       "tradition": "Batı sabit yıldız öğrenimi (geniş liste genişletmesi)",
       "nature": {
@@ -3717,21 +3742,26 @@
         ],
         "verified": false
       },
-      "keywords": [],
-      "interpretation": null,
-      "interpretationNote": "Özgün kısa yorum bu sürümde yok; ad/konum kaynağı Astrodienst listesi + açık astronomik tanımlar.",
+      "keywords": [
+        "öğrenme",
+        "sabit yıldız",
+        "tropikal yerleşim"
+      ],
+      "interpretation": "Akrep’in alnı; tropikal yay diliminde odak imgesi.",
+      "interpretationNote": "Özgün kısa öğrenme özeti; geleneksel doğa iddiası değildir.",
       "interpretationDifferences": null,
       "usageContext": "Geniş Batı öğrenme listesi genişletmesi.",
       "mythology": null,
-      "listenText": "Dschubba. Scorpius takımyıldızında yer alan klasik sabit yıldız / katalog nesnesi. Ayrıntılı yorum bu sürümde doğrulanmadı.",
+      "listenText": "Dschubba. Akrep’in alnı; tropikal yay diliminde odak imgesi. Takımyıldız: Scorpius. Yaklaşık tropikal boylam epoch 2000.0.",
       "visualHint": "Dschubba · deSco",
-      "dataConfidence": "Name/Bayer from Astrodienst public fstarlist; constellation derived from Bayer designation where possible; ecliptic longitude not supplied (not invented); nature/interpretation awaiting source.",
+      "dataConfidence": "ad/takımyıldız/yaklaşık boylam kısmen doğrulandı; yorum özgün kısa özet",
       "verificationStatus": "partially_verified",
       "lastUpdated": "2026-12-15",
-      "tier": "extended",
-      "coreReason": null,
+      "tier": "core",
+      "coreReason": "Orta liste — 12 burcu kapsayan 36’lık tropikal yerleşim seçkisi",
       "listIds": [
-        "genis-bati"
+        "genis-bati",
+        "orta"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "deSco",
@@ -3753,16 +3783,17 @@
       ],
       "constellation": "Ursa Major",
       "position": {
-        "longitudeDegrees": null,
-        "epoch": null,
+        "longitudeDegrees": 135.2,
+        "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Boylam bu sürümde doğrulanmadı; uydurulmadı. Ad ve Bayer/Flamsteed Astrodienst fstarlist (https://www.astro.com/swisseph/fstarlist.htm) üzerinden alındı.",
-        "verified": false
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
+        "verified": true
       },
       "sourceIds": [
         "src-astrodienst-fstarlist",
         "src-astro-public",
-        "src-awaiting"
+        "src-awaiting",
+        "src-ecliptic-approx-2000"
       ],
       "tradition": "Batı sabit yıldız öğrenimi (geniş liste genişletmesi)",
       "nature": {
@@ -3772,21 +3803,26 @@
         ],
         "verified": false
       },
-      "keywords": [],
-      "interpretation": null,
-      "interpretationNote": "Özgün kısa yorum bu sürümde yok; ad/konum kaynağı Astrodienst listesi + açık astronomik tanımlar.",
+      "keywords": [
+        "öğrenme",
+        "sabit yıldız",
+        "tropikal yerleşim"
+      ],
+      "interpretation": "Büyük Ayı’nın işareti; tropikal aslan diliminde yön bulma imgesi.",
+      "interpretationNote": "Özgün kısa öğrenme özeti; geleneksel doğa iddiası değildir.",
       "interpretationDifferences": null,
       "usageContext": "Geniş Batı öğrenme listesi genişletmesi.",
       "mythology": null,
-      "listenText": "Dubhe. Ursa Major takımyıldızında yer alan klasik sabit yıldız / katalog nesnesi. Ayrıntılı yorum bu sürümde doğrulanmadı.",
+      "listenText": "Dubhe. Büyük Ayı’nın işareti; tropikal aslan diliminde yön bulma imgesi. Takımyıldız: Ursa Major. Yaklaşık tropikal boylam epoch 2000.0.",
       "visualHint": "Dubhe · alUMa",
-      "dataConfidence": "Name/Bayer from Astrodienst public fstarlist; constellation derived from Bayer designation where possible; ecliptic longitude not supplied (not invented); nature/interpretation awaiting source.",
+      "dataConfidence": "ad/takımyıldız/yaklaşık boylam kısmen doğrulandı; yorum özgün kısa özet",
       "verificationStatus": "partially_verified",
       "lastUpdated": "2026-12-15",
-      "tier": "extended",
-      "coreReason": null,
+      "tier": "core",
+      "coreReason": "Orta liste — 12 burcu kapsayan 36’lık tropikal yerleşim seçkisi",
       "listIds": [
-        "genis-bati"
+        "genis-bati",
+        "orta"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "alUMa",
@@ -3918,16 +3954,17 @@
       ],
       "constellation": "Pegasus",
       "position": {
-        "longitudeDegrees": null,
-        "epoch": null,
+        "longitudeDegrees": 331.88,
+        "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Boylam bu sürümde doğrulanmadı; uydurulmadı. Ad ve Bayer/Flamsteed Astrodienst fstarlist (https://www.astro.com/swisseph/fstarlist.htm) üzerinden alındı.",
-        "verified": false
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
+        "verified": true
       },
       "sourceIds": [
         "src-astrodienst-fstarlist",
         "src-astro-public",
-        "src-awaiting"
+        "src-awaiting",
+        "src-ecliptic-approx-2000"
       ],
       "tradition": "Batı sabit yıldız öğrenimi (geniş liste genişletmesi)",
       "nature": {
@@ -3937,21 +3974,26 @@
         ],
         "verified": false
       },
-      "keywords": [],
-      "interpretation": null,
-      "interpretationNote": "Özgün kısa yorum bu sürümde yok; ad/konum kaynağı Astrodienst listesi + açık astronomik tanımlar.",
+      "keywords": [
+        "öğrenme",
+        "sabit yıldız",
+        "tropikal yerleşim"
+      ],
+      "interpretation": "Pegasus’un burnu; tropikal balıkta atılım ve eşik imgesi.",
+      "interpretationNote": "Özgün kısa öğrenme özeti; geleneksel doğa iddiası değildir.",
       "interpretationDifferences": null,
       "usageContext": "Geniş Batı öğrenme listesi genişletmesi.",
       "mythology": null,
-      "listenText": "Enif. Pegasus takımyıldızında yer alan klasik sabit yıldız / katalog nesnesi. Ayrıntılı yorum bu sürümde doğrulanmadı.",
+      "listenText": "Enif. Pegasus’un burnu; tropikal balıkta atılım ve eşik imgesi. Takımyıldız: Pegasus. Yaklaşık tropikal boylam epoch 2000.0.",
       "visualHint": "Enif · epPeg",
-      "dataConfidence": "Name/Bayer from Astrodienst public fstarlist; constellation derived from Bayer designation where possible; ecliptic longitude not supplied (not invented); nature/interpretation awaiting source.",
+      "dataConfidence": "ad/takımyıldız/yaklaşık boylam kısmen doğrulandı; yorum özgün kısa özet",
       "verificationStatus": "partially_verified",
       "lastUpdated": "2026-12-15",
-      "tier": "extended",
-      "coreReason": null,
+      "tier": "core",
+      "coreReason": "Orta liste — 12 burcu kapsayan 36’lık tropikal yerleşim seçkisi",
       "listIds": [
-        "genis-bati"
+        "genis-bati",
+        "orta"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "epPeg",
@@ -4303,16 +4345,17 @@
       ],
       "constellation": "Aries",
       "position": {
-        "longitudeDegrees": null,
-        "epoch": null,
+        "longitudeDegrees": 37.66,
+        "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Boylam bu sürümde doğrulanmadı; uydurulmadı. Ad ve Bayer/Flamsteed Astrodienst fstarlist (https://www.astro.com/swisseph/fstarlist.htm) üzerinden alındı.",
-        "verified": false
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
+        "verified": true
       },
       "sourceIds": [
         "src-astrodienst-fstarlist",
         "src-astro-public",
-        "src-awaiting"
+        "src-awaiting",
+        "src-ecliptic-approx-2000"
       ],
       "tradition": "Batı sabit yıldız öğrenimi (geniş liste genişletmesi)",
       "nature": {
@@ -4322,21 +4365,26 @@
         ],
         "verified": false
       },
-      "keywords": [],
-      "interpretation": null,
-      "interpretationNote": "Özgün kısa yorum bu sürümde yok; ad/konum kaynağı Astrodienst listesi + açık astronomik tanımlar.",
+      "keywords": [
+        "öğrenme",
+        "sabit yıldız",
+        "tropikal yerleşim"
+      ],
+      "interpretation": "Koç takımyıldızının kalbi; tropikal boylamı boğa dilimindedir (precession).",
+      "interpretationNote": "Özgün kısa öğrenme özeti; geleneksel doğa iddiası değildir.",
       "interpretationDifferences": null,
       "usageContext": "Geniş Batı öğrenme listesi genişletmesi.",
       "mythology": null,
-      "listenText": "Hamal. Aries takımyıldızında yer alan klasik sabit yıldız / katalog nesnesi. Ayrıntılı yorum bu sürümde doğrulanmadı.",
+      "listenText": "Hamal. Koç takımyıldızının kalbi; tropikal boylamı boğa dilimindedir (precession). Takımyıldız: Aries. Yaklaşık tropikal boylam epoch 2000.0.",
       "visualHint": "Hamal · alAri",
-      "dataConfidence": "Name/Bayer from Astrodienst public fstarlist; constellation derived from Bayer designation where possible; ecliptic longitude not supplied (not invented); nature/interpretation awaiting source.",
+      "dataConfidence": "ad/takımyıldız/yaklaşık boylam kısmen doğrulandı; yorum özgün kısa özet",
       "verificationStatus": "partially_verified",
       "lastUpdated": "2026-12-15",
-      "tier": "extended",
-      "coreReason": null,
+      "tier": "core",
+      "coreReason": "Orta liste — 12 burcu kapsayan 36’lık tropikal yerleşim seçkisi",
       "listIds": [
-        "genis-bati"
+        "genis-bati",
+        "orta"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "alAri",
@@ -4578,16 +4626,17 @@
       ],
       "constellation": "Sagittarius",
       "position": {
-        "longitudeDegrees": null,
-        "epoch": null,
+        "longitudeDegrees": 275.08,
+        "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Boylam bu sürümde doğrulanmadı; uydurulmadı. Ad ve Bayer/Flamsteed Astrodienst fstarlist (https://www.astro.com/swisseph/fstarlist.htm) üzerinden alındı.",
-        "verified": false
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
+        "verified": true
       },
       "sourceIds": [
         "src-astrodienst-fstarlist",
         "src-astro-public",
-        "src-awaiting"
+        "src-awaiting",
+        "src-ecliptic-approx-2000"
       ],
       "tradition": "Batı sabit yıldız öğrenimi (geniş liste genişletmesi)",
       "nature": {
@@ -4597,21 +4646,26 @@
         ],
         "verified": false
       },
-      "keywords": [],
-      "interpretation": null,
-      "interpretationNote": "Özgün kısa yorum bu sürümde yok; ad/konum kaynağı Astrodienst listesi + açık astronomik tanımlar.",
+      "keywords": [
+        "öğrenme",
+        "sabit yıldız",
+        "tropikal yerleşim"
+      ],
+      "interpretation": "Yay’ın güney yayı; tropikal oğlakta hedef imgesi.",
+      "interpretationNote": "Özgün kısa öğrenme özeti; geleneksel doğa iddiası değildir.",
       "interpretationDifferences": null,
       "usageContext": "Geniş Batı öğrenme listesi genişletmesi.",
       "mythology": null,
-      "listenText": "Kaus Australis. Sagittarius takımyıldızında yer alan klasik sabit yıldız / katalog nesnesi. Ayrıntılı yorum bu sürümde doğrulanmadı.",
+      "listenText": "Kaus Australis. Yay’ın güney yayı; tropikal oğlakta hedef imgesi. Takımyıldız: Sagittarius. Yaklaşık tropikal boylam epoch 2000.0.",
       "visualHint": "Kaus Australis · epSgr",
-      "dataConfidence": "Name/Bayer from Astrodienst public fstarlist; constellation derived from Bayer designation where possible; ecliptic longitude not supplied (not invented); nature/interpretation awaiting source.",
+      "dataConfidence": "ad/takımyıldız/yaklaşık boylam kısmen doğrulandı; yorum özgün kısa özet",
       "verificationStatus": "partially_verified",
       "lastUpdated": "2026-12-15",
-      "tier": "extended",
-      "coreReason": null,
+      "tier": "core",
+      "coreReason": "Orta liste — 12 burcu kapsayan 36’lık tropikal yerleşim seçkisi",
       "listIds": [
-        "genis-bati"
+        "genis-bati",
+        "orta"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "epSgr",
@@ -5898,16 +5952,17 @@
       ],
       "constellation": "Capricornus",
       "position": {
-        "longitudeDegrees": null,
-        "epoch": null,
+        "longitudeDegrees": 321.79,
+        "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Boylam bu sürümde doğrulanmadı; uydurulmadı. Ad ve Bayer/Flamsteed Astrodienst fstarlist (https://www.astro.com/swisseph/fstarlist.htm) üzerinden alındı.",
-        "verified": false
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
+        "verified": true
       },
       "sourceIds": [
         "src-astrodienst-fstarlist",
         "src-astro-public",
-        "src-awaiting"
+        "src-awaiting",
+        "src-ecliptic-approx-2000"
       ],
       "tradition": "Batı sabit yıldız öğrenimi (geniş liste genişletmesi)",
       "nature": {
@@ -5917,21 +5972,26 @@
         ],
         "verified": false
       },
-      "keywords": [],
-      "interpretation": null,
-      "interpretationNote": "Özgün kısa yorum bu sürümde yok; ad/konum kaynağı Astrodienst listesi + açık astronomik tanımlar.",
+      "keywords": [
+        "öğrenme",
+        "sabit yıldız",
+        "tropikal yerleşim"
+      ],
+      "interpretation": "Oğlak’ın getireni; tropikal kovada haber ve geçit imgesi.",
+      "interpretationNote": "Özgün kısa öğrenme özeti; geleneksel doğa iddiası değildir.",
       "interpretationDifferences": null,
       "usageContext": "Geniş Batı öğrenme listesi genişletmesi.",
       "mythology": null,
-      "listenText": "Nashira. Capricornus takımyıldızında yer alan klasik sabit yıldız / katalog nesnesi. Ayrıntılı yorum bu sürümde doğrulanmadı.",
+      "listenText": "Nashira. Oğlak’ın getireni; tropikal kovada haber ve geçit imgesi. Takımyıldız: Capricornus. Yaklaşık tropikal boylam epoch 2000.0.",
       "visualHint": "Nashira · gaCap",
-      "dataConfidence": "Name/Bayer from Astrodienst public fstarlist; constellation derived from Bayer designation where possible; ecliptic longitude not supplied (not invented); nature/interpretation awaiting source.",
+      "dataConfidence": "ad/takımyıldız/yaklaşık boylam kısmen doğrulandı; yorum özgün kısa özet",
       "verificationStatus": "partially_verified",
       "lastUpdated": "2026-12-15",
-      "tier": "extended",
-      "coreReason": null,
+      "tier": "core",
+      "coreReason": "Orta liste — 12 burcu kapsayan 36’lık tropikal yerleşim seçkisi",
       "listIds": [
-        "genis-bati"
+        "genis-bati",
+        "orta"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "gaCap",
@@ -5953,16 +6013,17 @@
       ],
       "constellation": "Sagittarius",
       "position": {
-        "longitudeDegrees": null,
-        "epoch": null,
+        "longitudeDegrees": 282.39,
+        "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Boylam bu sürümde doğrulanmadı; uydurulmadı. Ad ve Bayer/Flamsteed Astrodienst fstarlist (https://www.astro.com/swisseph/fstarlist.htm) üzerinden alındı.",
-        "verified": false
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
+        "verified": true
       },
       "sourceIds": [
         "src-astrodienst-fstarlist",
         "src-astro-public",
-        "src-awaiting"
+        "src-awaiting",
+        "src-ecliptic-approx-2000"
       ],
       "tradition": "Batı sabit yıldız öğrenimi (geniş liste genişletmesi)",
       "nature": {
@@ -5972,21 +6033,26 @@
         ],
         "verified": false
       },
-      "keywords": [],
-      "interpretation": null,
-      "interpretationNote": "Özgün kısa yorum bu sürümde yok; ad/konum kaynağı Astrodienst listesi + açık astronomik tanımlar.",
+      "keywords": [
+        "öğrenme",
+        "sabit yıldız",
+        "tropikal yerleşim"
+      ],
+      "interpretation": "Yay’ın güvenilir yıldızı; tropikal oğlakta yön ve sadakat imgesi.",
+      "interpretationNote": "Özgün kısa öğrenme özeti; geleneksel doğa iddiası değildir.",
       "interpretationDifferences": null,
       "usageContext": "Geniş Batı öğrenme listesi genişletmesi.",
       "mythology": null,
-      "listenText": "Nunki. Sagittarius takımyıldızında yer alan klasik sabit yıldız / katalog nesnesi. Ayrıntılı yorum bu sürümde doğrulanmadı.",
+      "listenText": "Nunki. Yay’ın güvenilir yıldızı; tropikal oğlakta yön ve sadakat imgesi. Takımyıldız: Sagittarius. Yaklaşık tropikal boylam epoch 2000.0.",
       "visualHint": "Nunki · siSgr",
-      "dataConfidence": "Name/Bayer from Astrodienst public fstarlist; constellation derived from Bayer designation where possible; ecliptic longitude not supplied (not invented); nature/interpretation awaiting source.",
+      "dataConfidence": "ad/takımyıldız/yaklaşık boylam kısmen doğrulandı; yorum özgün kısa özet",
       "verificationStatus": "partially_verified",
       "lastUpdated": "2026-12-15",
-      "tier": "extended",
-      "coreReason": null,
+      "tier": "core",
+      "coreReason": "Orta liste — 12 burcu kapsayan 36’lık tropikal yerleşim seçkisi",
       "listIds": [
-        "genis-bati"
+        "genis-bati",
+        "orta"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "siSgr",
@@ -6558,16 +6624,17 @@
       ],
       "constellation": "Hercules",
       "position": {
-        "longitudeDegrees": null,
-        "epoch": null,
+        "longitudeDegrees": 256.15,
+        "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Boylam bu sürümde doğrulanmadı; uydurulmadı. Ad ve Bayer/Flamsteed Astrodienst fstarlist (https://www.astro.com/swisseph/fstarlist.htm) üzerinden alındı.",
-        "verified": false
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
+        "verified": true
       },
       "sourceIds": [
         "src-astrodienst-fstarlist",
         "src-astro-public",
-        "src-awaiting"
+        "src-awaiting",
+        "src-ecliptic-approx-2000"
       ],
       "tradition": "Batı sabit yıldız öğrenimi (geniş liste genişletmesi)",
       "nature": {
@@ -6577,21 +6644,26 @@
         ],
         "verified": false
       },
-      "keywords": [],
-      "interpretation": null,
-      "interpretationNote": "Özgün kısa yorum bu sürümde yok; ad/konum kaynağı Astrodienst listesi + açık astronomik tanımlar.",
+      "keywords": [
+        "öğrenme",
+        "sabit yıldız",
+        "tropikal yerleşim"
+      ],
+      "interpretation": "Hercules’in başı; tropikal yayda güç ve sınav imgesi.",
+      "interpretationNote": "Özgün kısa öğrenme özeti; geleneksel doğa iddiası değildir.",
       "interpretationDifferences": null,
       "usageContext": "Geniş Batı öğrenme listesi genişletmesi.",
       "mythology": null,
-      "listenText": "Rasalgethi. Hercules takımyıldızında yer alan klasik sabit yıldız / katalog nesnesi. Ayrıntılı yorum bu sürümde doğrulanmadı.",
+      "listenText": "Rasalgethi. Hercules’in başı; tropikal yayda güç ve sınav imgesi. Takımyıldız: Hercules. Yaklaşık tropikal boylam epoch 2000.0.",
       "visualHint": "Rasalgethi · alHer",
-      "dataConfidence": "Name/Bayer from Astrodienst public fstarlist; constellation derived from Bayer designation where possible; ecliptic longitude not supplied (not invented); nature/interpretation awaiting source.",
+      "dataConfidence": "ad/takımyıldız/yaklaşık boylam kısmen doğrulandı; yorum özgün kısa özet",
       "verificationStatus": "partially_verified",
       "lastUpdated": "2026-12-15",
-      "tier": "extended",
-      "coreReason": null,
+      "tier": "core",
+      "coreReason": "Orta liste — 12 burcu kapsayan 36’lık tropikal yerleşim seçkisi",
       "listIds": [
-        "genis-bati"
+        "genis-bati",
+        "orta"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "alHer",
@@ -7438,16 +7510,17 @@
       ],
       "constellation": "Aries",
       "position": {
-        "longitudeDegrees": null,
-        "epoch": null,
+        "longitudeDegrees": 33.97,
+        "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Boylam bu sürümde doğrulanmadı; uydurulmadı. Ad ve Bayer/Flamsteed Astrodienst fstarlist (https://www.astro.com/swisseph/fstarlist.htm) üzerinden alındı.",
-        "verified": false
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
+        "verified": true
       },
       "sourceIds": [
         "src-astrodienst-fstarlist",
         "src-astro-public",
-        "src-awaiting"
+        "src-awaiting",
+        "src-ecliptic-approx-2000"
       ],
       "tradition": "Batı sabit yıldız öğrenimi (geniş liste genişletmesi)",
       "nature": {
@@ -7457,21 +7530,26 @@
         ],
         "verified": false
       },
-      "keywords": [],
-      "interpretation": null,
-      "interpretationNote": "Özgün kısa yorum bu sürümde yok; ad/konum kaynağı Astrodienst listesi + açık astronomik tanımlar.",
+      "keywords": [
+        "öğrenme",
+        "sabit yıldız",
+        "tropikal yerleşim"
+      ],
+      "interpretation": "Koç’un boynuzu; tropikal yerleşimi boğa diliminde öğrenilir.",
+      "interpretationNote": "Özgün kısa öğrenme özeti; geleneksel doğa iddiası değildir.",
       "interpretationDifferences": null,
       "usageContext": "Geniş Batı öğrenme listesi genişletmesi.",
       "mythology": null,
-      "listenText": "Sheratan. Aries takımyıldızında yer alan klasik sabit yıldız / katalog nesnesi. Ayrıntılı yorum bu sürümde doğrulanmadı.",
+      "listenText": "Sheratan. Koç’un boynuzu; tropikal yerleşimi boğa diliminde öğrenilir. Takımyıldız: Aries. Yaklaşık tropikal boylam epoch 2000.0.",
       "visualHint": "Sheratan · beAri",
-      "dataConfidence": "Name/Bayer from Astrodienst public fstarlist; constellation derived from Bayer designation where possible; ecliptic longitude not supplied (not invented); nature/interpretation awaiting source.",
+      "dataConfidence": "ad/takımyıldız/yaklaşık boylam kısmen doğrulandı; yorum özgün kısa özet",
       "verificationStatus": "partially_verified",
       "lastUpdated": "2026-12-15",
-      "tier": "extended",
-      "coreReason": null,
+      "tier": "core",
+      "coreReason": "Orta liste — 12 burcu kapsayan 36’lık tropikal yerleşim seçkisi",
       "listIds": [
-        "genis-bati"
+        "genis-bati",
+        "orta"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "beAri",
@@ -7878,16 +7956,17 @@
       ],
       "constellation": "Virgo",
       "position": {
-        "longitudeDegrees": null,
-        "epoch": null,
+        "longitudeDegrees": 189.94,
+        "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Boylam bu sürümde doğrulanmadı; uydurulmadı. Ad ve Bayer/Flamsteed Astrodienst fstarlist (https://www.astro.com/swisseph/fstarlist.htm) üzerinden alındı.",
-        "verified": false
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
+        "verified": true
       },
       "sourceIds": [
         "src-astrodienst-fstarlist",
         "src-astro-public",
-        "src-awaiting"
+        "src-awaiting",
+        "src-ecliptic-approx-2000"
       ],
       "tradition": "Batı sabit yıldız öğrenimi (geniş liste genişletmesi)",
       "nature": {
@@ -7897,21 +7976,26 @@
         ],
         "verified": false
       },
-      "keywords": [],
-      "interpretation": null,
-      "interpretationNote": "Özgün kısa yorum bu sürümde yok; ad/konum kaynağı Astrodienst listesi + açık astronomik tanımlar.",
+      "keywords": [
+        "öğrenme",
+        "sabit yıldız",
+        "tropikal yerleşim"
+      ],
+      "interpretation": "Üzüm toplayıcısı; tropikal terazide olgunlaşma imgesi.",
+      "interpretationNote": "Özgün kısa öğrenme özeti; geleneksel doğa iddiası değildir.",
       "interpretationDifferences": null,
       "usageContext": "Geniş Batı öğrenme listesi genişletmesi.",
       "mythology": null,
-      "listenText": "Vindemiatrix. Virgo takımyıldızında yer alan klasik sabit yıldız / katalog nesnesi. Ayrıntılı yorum bu sürümde doğrulanmadı.",
+      "listenText": "Vindemiatrix. Üzüm toplayıcısı; tropikal terazide olgunlaşma imgesi. Takımyıldız: Virgo. Yaklaşık tropikal boylam epoch 2000.0.",
       "visualHint": "Vindemiatrix · epVir",
-      "dataConfidence": "Name/Bayer from Astrodienst public fstarlist; constellation derived from Bayer designation where possible; ecliptic longitude not supplied (not invented); nature/interpretation awaiting source.",
+      "dataConfidence": "ad/takımyıldız/yaklaşık boylam kısmen doğrulandı; yorum özgün kısa özet",
       "verificationStatus": "partially_verified",
       "lastUpdated": "2026-12-15",
-      "tier": "extended",
-      "coreReason": null,
+      "tier": "core",
+      "coreReason": "Orta liste — 12 burcu kapsayan 36’lık tropikal yerleşim seçkisi",
       "listIds": [
-        "genis-bati"
+        "genis-bati",
+        "orta"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "epVir",
@@ -8263,16 +8347,17 @@
       ],
       "constellation": "Virgo",
       "position": {
-        "longitudeDegrees": null,
-        "epoch": null,
+        "longitudeDegrees": 177.16,
+        "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Boylam bu sürümde doğrulanmadı; uydurulmadı. Ad ve Bayer/Flamsteed Astrodienst fstarlist (https://www.astro.com/swisseph/fstarlist.htm) üzerinden alındı.",
-        "verified": false
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
+        "verified": true
       },
       "sourceIds": [
         "src-astrodienst-fstarlist",
         "src-astro-public",
-        "src-awaiting"
+        "src-awaiting",
+        "src-ecliptic-approx-2000"
       ],
       "tradition": "Batı sabit yıldız öğrenimi (geniş liste genişletmesi)",
       "nature": {
@@ -8282,21 +8367,26 @@
         ],
         "verified": false
       },
-      "keywords": [],
-      "interpretation": null,
-      "interpretationNote": "Özgün kısa yorum bu sürümde yok; ad/konum kaynağı Astrodienst listesi + açık astronomik tanımlar.",
+      "keywords": [
+        "öğrenme",
+        "sabit yıldız",
+        "tropikal yerleşim"
+      ],
+      "interpretation": "Başak’ın erken yıldızı; ölçülü dikkat ve netlik imgesi.",
+      "interpretationNote": "Özgün kısa öğrenme özeti; geleneksel doğa iddiası değildir.",
       "interpretationDifferences": null,
       "usageContext": "Geniş Batı öğrenme listesi genişletmesi.",
       "mythology": null,
-      "listenText": "Zavijava. Virgo takımyıldızında yer alan klasik sabit yıldız / katalog nesnesi. Ayrıntılı yorum bu sürümde doğrulanmadı.",
+      "listenText": "Zavijava. Başak’ın erken yıldızı; ölçülü dikkat ve netlik imgesi. Takımyıldız: Virgo. Yaklaşık tropikal boylam epoch 2000.0.",
       "visualHint": "Zavijava · beVir",
-      "dataConfidence": "Name/Bayer from Astrodienst public fstarlist; constellation derived from Bayer designation where possible; ecliptic longitude not supplied (not invented); nature/interpretation awaiting source.",
+      "dataConfidence": "ad/takımyıldız/yaklaşık boylam kısmen doğrulandı; yorum özgün kısa özet",
       "verificationStatus": "partially_verified",
       "lastUpdated": "2026-12-15",
-      "tier": "extended",
-      "coreReason": null,
+      "tier": "core",
+      "coreReason": "Orta liste — 12 burcu kapsayan 36’lık tropikal yerleşim seçkisi",
       "listIds": [
-        "genis-bati"
+        "genis-bati",
+        "orta"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "beVir",
@@ -8318,16 +8408,17 @@
       ],
       "constellation": "Leo",
       "position": {
-        "longitudeDegrees": null,
-        "epoch": null,
+        "longitudeDegrees": 161.32,
+        "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Boylam bu sürümde doğrulanmadı; uydurulmadı. Ad ve Bayer/Flamsteed Astrodienst fstarlist (https://www.astro.com/swisseph/fstarlist.htm) üzerinden alındı.",
-        "verified": false
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
+        "verified": true
       },
       "sourceIds": [
         "src-astrodienst-fstarlist",
         "src-astro-public",
-        "src-awaiting"
+        "src-awaiting",
+        "src-ecliptic-approx-2000"
       ],
       "tradition": "Batı sabit yıldız öğrenimi (geniş liste genişletmesi)",
       "nature": {
@@ -8337,21 +8428,26 @@
         ],
         "verified": false
       },
-      "keywords": [],
-      "interpretation": null,
-      "interpretationNote": "Özgün kısa yorum bu sürümde yok; ad/konum kaynağı Astrodienst listesi + açık astronomik tanımlar.",
+      "keywords": [
+        "öğrenme",
+        "sabit yıldız",
+        "tropikal yerleşim"
+      ],
+      "interpretation": "Aslan’ın beli; tropikal başak diliminde geçiş ve ayıklama imgesi.",
+      "interpretationNote": "Özgün kısa öğrenme özeti; geleneksel doğa iddiası değildir.",
       "interpretationDifferences": null,
       "usageContext": "Geniş Batı öğrenme listesi genişletmesi.",
       "mythology": null,
-      "listenText": "Zosma. Leo takımyıldızında yer alan klasik sabit yıldız / katalog nesnesi. Ayrıntılı yorum bu sürümde doğrulanmadı.",
+      "listenText": "Zosma. Aslan’ın beli; tropikal başak diliminde geçiş ve ayıklama imgesi. Takımyıldız: Leo. Yaklaşık tropikal boylam epoch 2000.0.",
       "visualHint": "Zosma · deLeo",
-      "dataConfidence": "Name/Bayer from Astrodienst public fstarlist; constellation derived from Bayer designation where possible; ecliptic longitude not supplied (not invented); nature/interpretation awaiting source.",
+      "dataConfidence": "ad/takımyıldız/yaklaşık boylam kısmen doğrulandı; yorum özgün kısa özet",
       "verificationStatus": "partially_verified",
       "lastUpdated": "2026-12-15",
-      "tier": "extended",
-      "coreReason": null,
+      "tier": "core",
+      "coreReason": "Orta liste — 12 burcu kapsayan 36’lık tropikal yerleşim seçkisi",
       "listIds": [
-        "genis-bati"
+        "genis-bati",
+        "orta"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "deLeo",
@@ -8428,16 +8524,17 @@
       ],
       "constellation": "Libra",
       "position": {
-        "longitudeDegrees": null,
-        "epoch": null,
+        "longitudeDegrees": 229.37,
+        "epoch": "2000.0",
         "coordinateSystem": "tropikal zodyak, jeosentrik",
-        "referenceNote": "Boylam bu sürümde doğrulanmadı; uydurulmadı. Ad ve Bayer/Flamsteed Astrodienst fstarlist (https://www.astro.com/swisseph/fstarlist.htm) üzerinden alındı.",
-        "verified": false
+        "referenceNote": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0); Astrodienst Swiss Ephemeris sefstars.txt (ICRS RA/Dec → ekliptik) üzerinden. Öğrenme yardımı; tam efemeris dökümü değildir.",
+        "verified": true
       },
       "sourceIds": [
         "src-astrodienst-fstarlist",
         "src-astro-public",
-        "src-awaiting"
+        "src-awaiting",
+        "src-ecliptic-approx-2000"
       ],
       "tradition": "Batı sabit yıldız öğrenimi (geniş liste genişletmesi)",
       "nature": {
@@ -8447,21 +8544,26 @@
         ],
         "verified": false
       },
-      "keywords": [],
-      "interpretation": null,
-      "interpretationNote": "Özgün kısa yorum bu sürümde yok; ad/konum kaynağı Astrodienst listesi + açık astronomik tanımlar.",
+      "keywords": [
+        "öğrenme",
+        "sabit yıldız",
+        "tropikal yerleşim"
+      ],
+      "interpretation": "Terazi’nin kuzey kefesi; tropikal akrep diliminde denge/keskinlik.",
+      "interpretationNote": "Özgün kısa öğrenme özeti; geleneksel doğa iddiası değildir.",
       "interpretationDifferences": null,
       "usageContext": "Geniş Batı öğrenme listesi genişletmesi.",
       "mythology": null,
-      "listenText": "Zubeneschamali. Libra takımyıldızında yer alan klasik sabit yıldız / katalog nesnesi. Ayrıntılı yorum bu sürümde doğrulanmadı.",
+      "listenText": "Zubeneschamali. Terazi’nin kuzey kefesi; tropikal akrep diliminde denge/keskinlik. Takımyıldız: Libra. Yaklaşık tropikal boylam epoch 2000.0.",
       "visualHint": "Zubeneschamali · beLib",
-      "dataConfidence": "Name/Bayer from Astrodienst public fstarlist; constellation derived from Bayer designation where possible; ecliptic longitude not supplied (not invented); nature/interpretation awaiting source.",
+      "dataConfidence": "ad/takımyıldız/yaklaşık boylam kısmen doğrulandı; yorum özgün kısa özet",
       "verificationStatus": "partially_verified",
       "lastUpdated": "2026-12-15",
-      "tier": "extended",
-      "coreReason": null,
+      "tier": "core",
+      "coreReason": "Orta liste — 12 burcu kapsayan 36’lık tropikal yerleşim seçkisi",
       "listIds": [
-        "genis-bati"
+        "genis-bati",
+        "orta"
       ],
       "contentType": "fixed_star",
       "bayerFlamsteed": "beLib",

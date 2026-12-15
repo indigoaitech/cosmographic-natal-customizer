@@ -75,7 +75,7 @@ fun SignExploreScreen(
             }
         } else if (selected == null) {
             Text(stringResource(R.string.explore_signs), color = TextPrimary)
-            Text("Koç’tan Balık’a. " + epochNote, color = TextMuted, modifier = Modifier.padding(vertical = 8.dp))
+            Text(stringResource(R.string.explore_signs_hint) + " " + epochNote, color = TextMuted, modifier = Modifier.padding(vertical = 8.dp))
             if (listDef?.contentType == ContentType.comparative) {
                 Text(
                     text = stringResource(R.string.show_nakshatras_comparative),

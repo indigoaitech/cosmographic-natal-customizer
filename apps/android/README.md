@@ -9,7 +9,7 @@ Offline fixed-star learning cards for personal use.
 English is the default language. Turkish is fully supported (Settings → Language).  
 Varsayılan dil İngilizce. Türkçe tam desteklenir (Ayarlar → Dil).
 
-Version 3.2: full-screen Cosmographic cards with per-sign frames, name/sigil-first hierarchy, HorizontalPager + haptics, gesture coach, position indicators, filters, sign jump, a11y controls, last-position resume, WebP cache/preload, ~150 records.
+Version 3.3: 36-star medium list covering all 12 tropical signs; Aries-first browse; sequential ↔/↕ and random ↔ with tap→details; brighter per-sign frames; ~150 named records.
 
 ## Requirements
 
@@ -35,7 +35,8 @@ cd apps/android
 - Tap (normal): opens full details page (interpretation, audio, sources, links)
 - Horizontal swipe: previous / next star card
 - Vertical swipe: previous / next zodiac-sign section
-- Random mode: tap card = next random; **Details** button = full page; swipe right = previous random
+- Browse cards: always opens the first ordered Aries placement (resume last card is optional)
+- Random mode: horizontal swipe only; tap opens details; recent repeats avoided
 
 ## Card backgrounds
 

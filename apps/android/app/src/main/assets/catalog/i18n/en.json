@@ -1,19 +1,17 @@
 {
   "language": "en",
   "meta": {
-    "framework": "Cosmographic Fixed Star Cards — multi-list offline learning (Western fixed stars + Vedic nakshatras)",
+    "framework": "Cosmographic Fixed Star Cards — offline learning (Western fixed stars + Vedic nakshatras)",
     "disclaimer": "Astrological interpretations are traditional/symbolic; not scientific claims. Catalogs are not a universal single list. Unverified data is not invented.",
-    "scopeNote": "v3 Cosmographic Fixed Star Cards: ~150 named records. Medium list: 24 with approximate tropical longitudes. Wide Western: Astrodienst public fstarlist names; longitudes only where previously sourced — not invented. Not Brady 176 complete. Narrow Western awaits Robson. Vedic 27 nakshatras ready."
+    "scopeNote": "v3.3 Cosmographic Fixed Star Cards: terminology is fixed stars (sabit yıldızlar) and Vedic nakshatras (not Rahu). Medium list (orta): 36 named fixed stars with approximate tropical longitudes (epoch 2000.0) from Astrodienst sefstars.txt, covering all 12 tropical signs (3 each). Wide Western: 150 names; longitudes only where computed from sefstars. No invented coordinates. Not Brady 176 / full SE dump."
   },
   "learningLists": {
     "orta": {
       "nameTr": "Medium list",
       "shortLabel": "Medium",
-      "description": "A shorter learning subset: four royal stars, common Behenian members, and bright stars often taught in basic study. Not an official shared curriculum of any school.",
-      "selectionCriteria": "Royal stars + frequent Behenian members + bright/widely used major stars (about 20–30).",
-      "claimNote": "This is a learning selection; not a universal syllabus.",
-      "zodiacSystem": "tropical zodiac, geocentric",
-      "defaultEpoch": "2000.0"
+      "description": "A 36-star medium learning set covering all twelve tropical signs. Cards are ordered by tropical longitude; start on the first Aries placement.",
+      "selectionCriteria": "36 fixed stars: three tropical placements per sign (epoch 2000.0, sefstars.txt). A learning selection — not a universal curriculum. No Rahu/Ketu content.",
+      "claimNote": "Learning selection only. Placements are tropical fixed-star longitudes (not nakshatras or Rahu)."
     },
     "dar-bati": {
       "nameTr": "Narrow Western list — source pending",
@@ -340,6 +338,132 @@
       "coreReason": "Parlak ve yaygın kullanılan; Summer Triangle",
       "symbolNote": "Traditional symbol not verified in this release; not invented.",
       "natureText": null
+    },
+    "diphda": {
+      "interpretation": "Bright point of Cetus; a quiet opening marker in tropical Aries.",
+      "interpretationNote": "Short original learning blurb; not a traditional nature claim.",
+      "listenText": "Bright point of Cetus; a quiet opening marker in tropical Aries.",
+      "dataConfidence": "Name/constellation/approx. longitude partially verified; blurb is original short text",
+      "coreReason": "Medium list — 36 tropical placements covering 12 signs"
+    },
+    "algenib": {
+      "interpretation": "Wingtip of Pegasus; motion and opening in tropical Aries.",
+      "interpretationNote": "Short original learning blurb; not a traditional nature claim.",
+      "listenText": "Wingtip of Pegasus; motion and opening in tropical Aries.",
+      "dataConfidence": "Name/constellation/approx. longitude partially verified; blurb is original short text",
+      "coreReason": "Medium list — 36 tropical placements covering 12 signs"
+    },
+    "alpheratz": {
+      "interpretation": "Head of Andromeda; among the first ordered cards in tropical Aries.",
+      "interpretationNote": "Short original learning blurb; not a traditional nature claim.",
+      "listenText": "Head of Andromeda; among the first ordered cards in tropical Aries.",
+      "dataConfidence": "Name/constellation/approx. longitude partially verified; blurb is original short text",
+      "coreReason": "Medium list — 36 tropical placements covering 12 signs"
+    },
+    "hamal": {
+      "interpretation": "Heart of the Ram constellation; tropical longitude falls in Taurus (precession).",
+      "interpretationNote": "Short original learning blurb; not a traditional nature claim.",
+      "listenText": "Heart of the Ram constellation; tropical longitude falls in Taurus (precession).",
+      "dataConfidence": "Name/constellation/approx. longitude partially verified; blurb is original short text",
+      "coreReason": "Medium list — 36 tropical placements covering 12 signs"
+    },
+    "sheratan": {
+      "interpretation": "Horn of the Ram; learned in the tropical Taurus span.",
+      "interpretationNote": "Short original learning blurb; not a traditional nature claim.",
+      "listenText": "Horn of the Ram; learned in the tropical Taurus span.",
+      "dataConfidence": "Name/constellation/approx. longitude partially verified; blurb is original short text",
+      "coreReason": "Medium list — 36 tropical placements covering 12 signs"
+    },
+    "dubhe": {
+      "interpretation": "Pointer of the Great Bear; orientation image in tropical Leo.",
+      "interpretationNote": "Short original learning blurb; not a traditional nature claim.",
+      "listenText": "Pointer of the Great Bear; orientation image in tropical Leo.",
+      "dataConfidence": "Name/constellation/approx. longitude partially verified; blurb is original short text",
+      "coreReason": "Medium list — 36 tropical placements covering 12 signs"
+    },
+    "zosma": {
+      "interpretation": "Lion’s hip; transition and sorting in tropical Virgo.",
+      "interpretationNote": "Short original learning blurb; not a traditional nature claim.",
+      "listenText": "Lion’s hip; transition and sorting in tropical Virgo.",
+      "dataConfidence": "Name/constellation/approx. longitude partially verified; blurb is original short text",
+      "coreReason": "Medium list — 36 tropical placements covering 12 signs"
+    },
+    "denebola": {
+      "interpretation": "Lion’s tail; completion and distance in tropical Virgo.",
+      "interpretationNote": "Short original learning blurb; not a traditional nature claim.",
+      "listenText": "Lion’s tail; completion and distance in tropical Virgo.",
+      "dataConfidence": "Name/constellation/approx. longitude partially verified; blurb is original short text",
+      "coreReason": "Medium list — 36 tropical placements covering 12 signs"
+    },
+    "zavijava": {
+      "interpretation": "Early Virgo star; measured attention and clarity.",
+      "interpretationNote": "Short original learning blurb; not a traditional nature claim.",
+      "listenText": "Early Virgo star; measured attention and clarity.",
+      "dataConfidence": "Name/constellation/approx. longitude partially verified; blurb is original short text",
+      "coreReason": "Medium list — 36 tropical placements covering 12 signs"
+    },
+    "vindemiatrix": {
+      "interpretation": "The grape-gatherer; ripening image in tropical Libra.",
+      "interpretationNote": "Short original learning blurb; not a traditional nature claim.",
+      "listenText": "The grape-gatherer; ripening image in tropical Libra.",
+      "dataConfidence": "Name/constellation/approx. longitude partially verified; blurb is original short text",
+      "coreReason": "Medium list — 36 tropical placements covering 12 signs"
+    },
+    "zubeneschamali": {
+      "interpretation": "Northern scale of Libra; balance/edge in tropical Scorpio.",
+      "interpretationNote": "Short original learning blurb; not a traditional nature claim.",
+      "listenText": "Northern scale of Libra; balance/edge in tropical Scorpio.",
+      "dataConfidence": "Name/constellation/approx. longitude partially verified; blurb is original short text",
+      "coreReason": "Medium list — 36 tropical placements covering 12 signs"
+    },
+    "alphecca": {
+      "interpretation": "Northern Crown; corona and bond in tropical Scorpio.",
+      "interpretationNote": "Short original learning blurb; not a traditional nature claim.",
+      "listenText": "Northern Crown; corona and bond in tropical Scorpio.",
+      "dataConfidence": "Name/constellation/approx. longitude partially verified; blurb is original short text",
+      "coreReason": "Medium list — 36 tropical placements covering 12 signs"
+    },
+    "dschubba": {
+      "interpretation": "Forehead of Scorpius; focus in tropical Sagittarius.",
+      "interpretationNote": "Short original learning blurb; not a traditional nature claim.",
+      "listenText": "Forehead of Scorpius; focus in tropical Sagittarius.",
+      "dataConfidence": "Name/constellation/approx. longitude partially verified; blurb is original short text",
+      "coreReason": "Medium list — 36 tropical placements covering 12 signs"
+    },
+    "rasalgethi": {
+      "interpretation": "Head of Hercules; strength and trial in tropical Sagittarius.",
+      "interpretationNote": "Short original learning blurb; not a traditional nature claim.",
+      "listenText": "Head of Hercules; strength and trial in tropical Sagittarius.",
+      "dataConfidence": "Name/constellation/approx. longitude partially verified; blurb is original short text",
+      "coreReason": "Medium list — 36 tropical placements covering 12 signs"
+    },
+    "nunki": {
+      "interpretation": "Steady star of Sagittarius; direction in tropical Capricorn.",
+      "interpretationNote": "Short original learning blurb; not a traditional nature claim.",
+      "listenText": "Steady star of Sagittarius; direction in tropical Capricorn.",
+      "dataConfidence": "Name/constellation/approx. longitude partially verified; blurb is original short text",
+      "coreReason": "Medium list — 36 tropical placements covering 12 signs"
+    },
+    "kaus-australis": {
+      "interpretation": "Southern bow of Sagittarius; aim in tropical Capricorn.",
+      "interpretationNote": "Short original learning blurb; not a traditional nature claim.",
+      "listenText": "Southern bow of Sagittarius; aim in tropical Capricorn.",
+      "dataConfidence": "Name/constellation/approx. longitude partially verified; blurb is original short text",
+      "coreReason": "Medium list — 36 tropical placements covering 12 signs"
+    },
+    "nashira": {
+      "interpretation": "The bringer in Capricornus; news and passage in tropical Aquarius.",
+      "interpretationNote": "Short original learning blurb; not a traditional nature claim.",
+      "listenText": "The bringer in Capricornus; news and passage in tropical Aquarius.",
+      "dataConfidence": "Name/constellation/approx. longitude partially verified; blurb is original short text",
+      "coreReason": "Medium list — 36 tropical placements covering 12 signs"
+    },
+    "enif": {
+      "interpretation": "Nose of Pegasus; threshold image in tropical Pisces.",
+      "interpretationNote": "Short original learning blurb; not a traditional nature claim.",
+      "listenText": "Nose of Pegasus; threshold image in tropical Pisces.",
+      "dataConfidence": "Name/constellation/approx. longitude partially verified; blurb is original short text",
+      "coreReason": "Medium list — 36 tropical placements covering 12 signs"
     }
   },
   "nakshatras": {

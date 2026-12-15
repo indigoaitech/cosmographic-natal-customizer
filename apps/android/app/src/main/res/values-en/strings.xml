@@ -14,7 +14,7 @@
     <string name="favorites_learned">Favorites / Learned</string>
     <string name="learning_list">My learning list</string>
     <string name="learning_list_hint">Saved on device; daily cards and catalog follow this choice.</string>
-    <string name="version_offline">Version 3.2 · Cosmographic Fixed Star Cards</string>
+    <string name="version_offline">Version 3.3 · Cosmographic Fixed Star Cards</string>
     <string name="daily_section">1 · Daily learning card</string>
     <string name="daily_hint">Today’s learning cards — deterministic from local date + selected list. No transit activity claim.</string>
     <string name="daily_badge">Today’s learning card</string>
@@ -130,7 +130,7 @@
     <string name="element_earth">Earth</string>
     <string name="element_air">Air</string>
     <string name="element_water">Water</string>
-    <string name="swipe_hint">Swipe ←→ stars · ↑↓ signs · Random: tap next, swipe → back</string>
+    <string name="swipe_hint">Swipe ←→ stars · ↑↓ signs · Random: ←→ cards, tap for details</string>
     <string name="unplaced_sign">Unplaced</string>
     <string name="card_basic_info">Basics</string>
     <string name="sigil_label">Sigil / nature</string>
@@ -138,14 +138,14 @@
     <string name="tap_for_details">Tap for details</string>
     <string name="open_details">Details</string>
     <string name="back_to_card">← Card</string>
-    <string name="random_tap_hint">Tap card for next random · Details opens the full page</string>
+    <string name="random_tap_hint">Tap opens details · Swipe ←→ for random cards</string>
     <string name="swipe_hint_short">←→ stars · ↑↓ signs</string>
 
     <string name="coach_title">Card gestures</string>
     <string name="coach_swipe_horizontal">Swipe left/right for previous/next star.</string>
     <string name="coach_swipe_vertical">Swipe up/down to jump by zodiac sign.</string>
     <string name="coach_tap_details">Tap the card to open full details.</string>
-    <string name="coach_random">Random mode: tap advances; use Details for the full page; swipe right to go back.</string>
+    <string name="coach_random">Random mode: swipe left/right for cards; tap opens details. Return to sequential from the mode control.</string>
     <string name="coach_buttons">Prev/Next buttons and TalkBack actions work without swiping.</string>
     <string name="coach_reopen_hint">Reopen anytime from Settings → Card gestures.</string>
     <string name="coach_got_it">Got it</string>
@@ -168,5 +168,16 @@
     <string name="cd_sign_jump">Jump to zodiac sign</string>
     <string name="resume_last_card">Continue last card</string>
     <string name="unplaced_section">Unplaced</string>
+
+
+    <string name="browse_cards">Browse cards</string>
+    <string name="browse_cards_hint">Starts on the first Aries placement in order. Resume last card is optional.</string>
+    <string name="mode_random">Random</string>
+    <string name="mode_sequential">Sequential</string>
+    <string name="random_progress_hint">Random trail · swipe ←→ · tap for details</string>
+    <string name="swipe_hint_random">←→ random · tap details</string>
+    <string name="explore_signs_hint">Aries through Pisces.</string>
+    <string name="about_short_title">About</string>
+    <string name="about_fallback">Cosmographic Fixed Star Cards — offline fixed-star learning cards.</string>
 
 </resources>

@@ -34,6 +34,13 @@ ICE = (125, 211, 252)
 GOLD = (251, 191, 36)
 GOLD2 = (245, 158, 11)
 STAR_WHITE = (232, 238, 255)
+# Brighter sign accents (still Cosmographic; break monochrome neon)
+CORAL = (251, 113, 133)      # rose for contrast frames
+APRICOT = (253, 186, 116)    # warm light
+MINT = (110, 231, 183)
+LILAC = (196, 181, 253)
+SKY = (56, 189, 248)
+AMBER = (252, 211, 77)
 
 W, H = 720, 1280
 SIGNS = [
@@ -89,23 +96,50 @@ def sign_from_longitude(lon: float | None) -> str:
     return SIGNS[int(n // 30.0)]
 
 
+SIGN_TINT = {
+    "Aries": APRICOT,
+    "Taurus": lerp(AMBER, MINT, 0.35),
+    "Gemini": SKY,
+    "Cancer": ICE,
+    "Leo": AMBER,
+    "Virgo": lerp(MINT, ICE, 0.4),
+    "Libra": lerp(SKY, LILAC, 0.35),
+    "Scorpio": lerp(CORAL, INDIGO2, 0.45),
+    "Sagittarius": lerp(APRICOT, GOLD, 0.5),
+    "Capricorn": lerp(MINT, INDIGO, 0.4),
+    "Aquarius": SKY,
+    "Pisces": lerp(LILAC, CYAN, 0.45),
+    "Neutral": CYAN,
+}
+
+# Contrasting frame pairs: (outer accent, inner secondary)
+SIGN_FRAME = {
+    "Aries": (CORAL, AMBER),
+    "Taurus": (MINT, GOLD),
+    "Gemini": (SKY, LILAC),
+    "Cancer": (ICE, CORAL),
+    "Leo": (AMBER, CORAL),
+    "Virgo": (MINT, SKY),
+    "Libra": (LILAC, GOLD),
+    "Scorpio": (CORAL, ICE),
+    "Sagittarius": (APRICOT, SKY),
+    "Capricorn": (MINT, APRICOT),
+    "Aquarius": (SKY, AMBER),
+    "Pisces": (LILAC, MINT),
+    "Neutral": (GOLD, CYAN),
+}
+
+
 def paint_base(draw: ImageDraw.ImageDraw, sign: str, rand):
-    """Sign-tinted vertical space wash — still Cosmographic navy family."""
-    tint = {
-        "Aries": GOLD2, "Leo": GOLD, "Sagittarius": GOLD2,
-        "Taurus": lerp(GOLD, INDIGO, 0.55), "Virgo": lerp(ICE, GOLD, 0.35),
-        "Capricorn": lerp(INDIGO, GOLD, 0.4),
-        "Gemini": ICE, "Libra": CYAN, "Aquarius": ICE,
-        "Cancer": ICE, "Scorpio": INDIGO2, "Pisces": lerp(INDIGO, CYAN, 0.5),
-        "Neutral": CYAN,
-    }.get(sign, CYAN)
+    """Brighter per-sign wash on Cosmographic navy — readable, not monochrome neon."""
+    tint = SIGN_TINT.get(sign, CYAN)
     for y in range(H):
         t = y / (H - 1)
-        c = lerp(NAVY, NAVY2, t * 0.75 + 0.1 * math.sin(t * math.pi))
-        # mid indigo + sign tint
+        c = lerp(NAVY, NAVY2, t * 0.7 + 0.08 * math.sin(t * math.pi))
         mid = math.sin(t * math.pi)
-        c = lerp(c, INDIGO, 0.16 * mid)
-        c = lerp(c, tint, 0.10 * mid + 0.04 * rand())
+        # Lift mid-field brightness for sign identity
+        c = lerp(c, tint, 0.22 * mid + 0.06 * rand())
+        c = lerp(c, STAR_WHITE, 0.04 * mid)
         draw.line([(0, y), (W, y)], fill=c)
 
 
@@ -132,15 +166,13 @@ def add_stardust(img: Image.Image, rand, randint, n: int = 140):
 
 
 def draw_double_frame(draw: ImageDraw.ImageDraw, accent=GOLD, secondary=CYAN):
-    """Outer border + inner frame — shared mystic card language."""
-    # outer
+    """Outer border + inner frame — contrasting pair for card/frame separation."""
     m1 = 18
-    draw.rectangle([m1, m1, W - 1 - m1, H - 1 - m1], outline=mute(accent, amount=0.15), width=2)
-    draw.rectangle([m1 + 3, m1 + 3, W - 4 - m1, H - 4 - m1], outline=mute(secondary, amount=0.35), width=1)
-    # inner
+    draw.rectangle([m1, m1, W - 1 - m1, H - 1 - m1], outline=mute(accent, amount=0.05), width=3)
+    draw.rectangle([m1 + 4, m1 + 4, W - 5 - m1, H - 5 - m1], outline=mute(secondary, amount=0.2), width=1)
     m2 = 42
-    draw.rectangle([m2, m2, W - 1 - m2, H - 1 - m2], outline=mute(secondary, amount=0.25), width=2)
-    draw.rectangle([m2 + 4, m2 + 4, W - 5 - m2, H - 5 - m2], outline=mute(accent, amount=0.4), width=1)
+    draw.rectangle([m2, m2, W - 1 - m2, H - 1 - m2], outline=mute(secondary, amount=0.12), width=2)
+    draw.rectangle([m2 + 5, m2 + 5, W - 6 - m2, H - 6 - m2], outline=mute(accent, amount=0.28), width=1)
 
 
 def corner_delta(draw, x, y, size, fill=GOLD, flip_x=1, flip_y=1):
@@ -424,10 +456,10 @@ MOTIFS = {
 }
 
 CORE_ACCENT = {
-    "Aries": GOLD, "Leo": GOLD, "Sagittarius": GOLD2,
-    "Taurus": GOLD, "Virgo": ICE, "Capricorn": GOLD2,
-    "Gemini": ICE, "Libra": CYAN, "Aquarius": ICE,
-    "Cancer": ICE, "Scorpio": CYAN, "Pisces": lerp(ICE, INDIGO2, 0.4),
+    "Aries": APRICOT, "Leo": AMBER, "Sagittarius": GOLD,
+    "Taurus": MINT, "Virgo": lerp(MINT, ICE, 0.5), "Capricorn": APRICOT,
+    "Gemini": SKY, "Libra": LILAC, "Aquarius": SKY,
+    "Cancer": ICE, "Scorpio": CORAL, "Pisces": LILAC,
     "Neutral": CYAN,
 }
 
@@ -436,7 +468,7 @@ def render_star(star: dict) -> Image.Image:
     sid = star["id"]
     lon = star.get("position", {}).get("longitudeDegrees")
     sign = sign_from_longitude(lon)
-    rand, randint = rng(f"cosmographic-sign-v2:{sign}:{sid}")
+    rand, randint = rng(f"cosmographic-sign-v33:{sign}:{sid}")
 
     img = Image.new("RGB", (W, H), NAVY)
     draw = ImageDraw.Draw(img)
@@ -447,18 +479,19 @@ def render_star(star: dict) -> Image.Image:
 
     MOTIFS[sign](draw, cx, cy, rand)
     draw_star_core(draw, cx, cy, rand, accent=CORE_ACCENT[sign])
-    draw_double_frame(draw, accent=GOLD, secondary=CYAN)
+    outer, inner = SIGN_FRAME.get(sign, (GOLD, CYAN))
+    draw_double_frame(draw, accent=outer, secondary=inner)
     draw_corners(draw, sign)
     add_stardust(img, rand, randint, n=120 + randint(0, 60))
 
-    # soft vignette — keeps text readable
+    # lighter vignette — keep contrast without crushing sign color
     vig = Image.new("RGB", (W, H), NAVY)
     vdraw = ImageDraw.Draw(vig)
     for i in range(36):
         t = i / 36
         inset = int(t * 70)
-        vdraw.rectangle([inset, inset, W - 1 - inset, H - 1 - inset], outline=lerp(NAVY, (0, 0, 0), 0.4 * t))
-    img = Image.blend(img, vig.filter(ImageFilter.GaussianBlur(10)), 0.22)
+        vdraw.rectangle([inset, inset, W - 1 - inset, H - 1 - inset], outline=lerp(NAVY, (0, 0, 0), 0.35 * t))
+    img = Image.blend(img, vig.filter(ImageFilter.GaussianBlur(10)), 0.16)
     return img
 
 

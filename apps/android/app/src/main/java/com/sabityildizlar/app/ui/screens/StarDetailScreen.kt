@@ -102,8 +102,9 @@ fun StarDetailScreen(
     onToggleLearned: (String) -> Unit,
     onPageChanged: (String) -> Unit,
     onOpenDetails: (String) -> Unit,
-    onRandomTap: (() -> Unit)? = null,
+    onRandomNext: (() -> Unit)? = null,
     onRandomBack: (() -> Unit)? = null,
+    onExitRandom: (() -> Unit)? = null,
     onDismissCoach: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -160,7 +161,7 @@ fun StarDetailScreen(
             state = pagerState,
             modifier = Modifier.fillMaxSize(),
             key = { deck[it].id },
-            userScrollEnabled = !randomMode
+            userScrollEnabled = true
         ) { page ->
             val item = deck[page]
             val preload = listOfNotNull(
@@ -176,7 +177,6 @@ fun StarDetailScreen(
                 onOpenDetails = { onOpenDetails(item.id) },
                 onToggleFavorite = { onToggleFavorite(item.id) },
                 onToggleLearned = { onToggleLearned(item.id) },
-                onRandomTap = onRandomTap,
                 verticalSwipe = if (!randomMode) {
                     { deltaSign ->
                         val target = neighborSignIndex(deck, page, deltaSign)
@@ -203,122 +203,136 @@ fun StarDetailScreen(
                     Text(stringResource(R.string.back), color = NeonCyan)
                 }
                 Spacer(modifier = Modifier.weight(1f))
+                if (randomMode) {
+                    Text(
+                        stringResource(R.string.mode_random),
+                        color = CosmoGold,
+                        style = MaterialTheme.typography.labelLarge,
+                        modifier = Modifier.padding(end = 8.dp)
+                    )
+                    onExitRandom?.let { exit ->
+                        TextButton(onClick = exit) {
+                            Text(stringResource(R.string.mode_sequential), color = NeonCyan)
+                        }
+                    }
+                }
                 Text(
                     stringResource(R.string.position_indicator, page + 1, deck.size),
                     color = TextPrimary.copy(alpha = 0.9f),
                     style = MaterialTheme.typography.labelLarge
                 )
-                if (randomMode) {
-                    TextButton(onClick = {
-                        deck.getOrNull(pagerState.currentPage)?.id?.let(onOpenDetails)
-                    }) {
-                        Text(stringResource(R.string.open_details), color = CosmoGold)
-                    }
-                }
             }
             Text(
-                text = if (signName != null && signTotal > 0) {
-                    stringResource(
+                text = when {
+                    randomMode -> stringResource(R.string.random_progress_hint)
+                    signName != null && signTotal > 0 -> stringResource(
                         R.string.sign_progress,
                         localizedSignName(ZodiacSign.entries.find { it.name == signName }),
                         signPos,
                         signTotal
                     )
-                } else stringResource(R.string.unplaced_section),
+                    else -> stringResource(R.string.unplaced_section)
+                },
                 color = TextMuted,
                 style = MaterialTheme.typography.labelSmall,
                 modifier = Modifier.padding(start = 12.dp, bottom = 4.dp)
             )
 
-            // Filters
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                modifier = Modifier.padding(horizontal = 8.dp)
-            ) {
-                FilterChipCompact(stringResource(R.string.filter_all), cardFilter == CardFilter.ALL) {
-                    onFilterChange(CardFilter.ALL)
-                }
-                FilterChipCompact(stringResource(R.string.filter_favorites), cardFilter == CardFilter.FAVORITES) {
-                    onFilterChange(CardFilter.FAVORITES)
-                }
-                FilterChipCompact(stringResource(R.string.filter_learned), cardFilter == CardFilter.LEARNED) {
-                    onFilterChange(CardFilter.LEARNED)
-                }
-                Box {
-                    TextButton(onClick = { signMenuOpen = true }) {
-                        Icon(Icons.Outlined.Menu, contentDescription = stringResource(R.string.cd_sign_jump), tint = CosmoGold)
-                        Text(stringResource(R.string.jump_sign), color = CosmoGold, modifier = Modifier.padding(start = 4.dp))
+            if (!randomMode) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier.padding(horizontal = 8.dp)
+                ) {
+                    FilterChipCompact(stringResource(R.string.filter_all), cardFilter == CardFilter.ALL) {
+                        onFilterChange(CardFilter.ALL)
                     }
-                    DropdownMenu(expanded = signMenuOpen, onDismissRequest = { signMenuOpen = false }) {
-                        ZodiacSign.entries.forEach { sign ->
-                            val target = deck.indexOfFirst { it.sign == sign }
-                            DropdownMenuItem(
-                                text = { Text(localizedSignName(sign) + if (target < 0) " —" else "") },
-                                enabled = target >= 0,
-                                onClick = {
-                                    signMenuOpen = false
-                                    if (target >= 0) scope.launch { pagerState.animateScrollToPage(target) }
-                                }
-                            )
+                    FilterChipCompact(stringResource(R.string.filter_favorites), cardFilter == CardFilter.FAVORITES) {
+                        onFilterChange(CardFilter.FAVORITES)
+                    }
+                    FilterChipCompact(stringResource(R.string.filter_learned), cardFilter == CardFilter.LEARNED) {
+                        onFilterChange(CardFilter.LEARNED)
+                    }
+                    Box {
+                        TextButton(onClick = { signMenuOpen = true }) {
+                            Icon(Icons.Outlined.Menu, contentDescription = stringResource(R.string.cd_sign_jump), tint = CosmoGold)
+                            Text(stringResource(R.string.jump_sign), color = CosmoGold, modifier = Modifier.padding(start = 4.dp))
+                        }
+                        DropdownMenu(expanded = signMenuOpen, onDismissRequest = { signMenuOpen = false }) {
+                            ZodiacSign.entries.forEach { sign ->
+                                val target = deck.indexOfFirst { it.sign == sign }
+                                DropdownMenuItem(
+                                    text = { Text(localizedSignName(sign) + if (target < 0) " —" else "") },
+                                    enabled = target >= 0,
+                                    onClick = {
+                                        signMenuOpen = false
+                                        if (target >= 0) scope.launch { pagerState.animateScrollToPage(target) }
+                                    }
+                                )
+                            }
                         }
                     }
                 }
             }
         }
 
-        // Non-gesture prev/next
-        if (!randomMode) {
-            Row(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .navigationBarsPadding()
-                    .padding(bottom = 12.dp)
-                    .fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                IconButton(
-                    onClick = {
+        // Visible prev/next for gesture-averse users
+        Row(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
+                .padding(bottom = 12.dp)
+                .fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            IconButton(
+                onClick = {
+                    if (randomMode) {
+                        if (pagerState.currentPage > 0) {
+                            scope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1) }
+                        } else {
+                            onRandomBack?.invoke()
+                        }
+                    } else {
                         scope.launch {
                             val p = (pagerState.currentPage - 1).mod(deck.size)
                             pagerState.animateScrollToPage(p)
                         }
-                    },
-                    modifier = Modifier.semantics { contentDescription = "" }
-                ) {
-                    Icon(
-                        Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = stringResource(R.string.cd_prev),
-                        tint = NeonCyan
-                    )
+                    }
                 }
-                IconButton(
-                    onClick = {
+            ) {
+                Icon(
+                    Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = stringResource(R.string.cd_prev),
+                    tint = NeonCyan
+                )
+            }
+            Text(
+                if (randomMode) stringResource(R.string.swipe_hint_random)
+                else stringResource(R.string.swipe_hint_short),
+                color = TextMuted.copy(alpha = 0.75f),
+                style = MaterialTheme.typography.labelSmall,
+                modifier = Modifier.align(Alignment.CenterVertically)
+            )
+            IconButton(
+                onClick = {
+                    if (randomMode) {
+                        if (pagerState.currentPage < deck.lastIndex) {
+                            scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1) }
+                        } else {
+                            onRandomNext?.invoke()
+                        }
+                    } else {
                         scope.launch {
                             val p = (pagerState.currentPage + 1).mod(deck.size)
                             pagerState.animateScrollToPage(p)
                         }
                     }
-                ) {
-                    Icon(
-                        Icons.AutoMirrored.Filled.ArrowForward,
-                        contentDescription = stringResource(R.string.cd_next),
-                        tint = NeonCyan
-                    )
                 }
-            }
-        } else if (onRandomBack != null) {
-            // subtle back affordance in random
-            IconButton(
-                onClick = onRandomBack,
-                modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .navigationBarsPadding()
-                    .padding(12.dp)
             ) {
                 Icon(
-                    Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = stringResource(R.string.cd_prev),
-                    tint = NeonCyan.copy(alpha = 0.8f)
+                    Icons.AutoMirrored.Filled.ArrowForward,
+                    contentDescription = stringResource(R.string.cd_next),
+                    tint = NeonCyan
                 )
             }
         }
@@ -339,7 +353,6 @@ private fun CardFacePage(
     onOpenDetails: () -> Unit,
     onToggleFavorite: () -> Unit,
     onToggleLearned: () -> Unit,
-    onRandomTap: (() -> Unit)?,
     verticalSwipe: ((Int) -> Unit)?
 ) {
     var dragAcc by remember { mutableStateOf(Offset.Zero) }
@@ -377,13 +390,7 @@ private fun CardFacePage(
                     }
                 } else Modifier
             )
-            .then(
-                if (randomMode && onRandomTap != null) {
-                    Modifier.clickable(role = Role.Button) { onRandomTap() }
-                } else {
-                    Modifier.clickable(role = Role.Button) { onOpenDetails() }
-                }
-            )
+            .clickable(role = Role.Button) { onOpenDetails() }
     ) {
         CardBackground(
             starId = item.id.takeIf { item.contentType == ContentType.fixed_star },
@@ -489,20 +496,10 @@ private fun CardFacePage(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            if (!randomMode) {
-                TapHintGlow(
-                    label = stringResource(R.string.tap_for_details),
-                    modifier = Modifier.align(Alignment.CenterHorizontally)
-                )
-            } else {
-                Text(
-                    stringResource(R.string.random_tap_hint),
-                    color = TextMuted.copy(alpha = 0.7f),
-                    style = MaterialTheme.typography.labelSmall,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
+            TapHintGlow(
+                label = stringResource(R.string.tap_for_details),
+                modifier = Modifier.align(Alignment.CenterHorizontally)
+            )
         }
     }
 }

@@ -62,6 +62,7 @@ fun HomeScreen(
     onDismissTips: () -> Unit,
     onShowTips: () -> Unit,
     onOpenItem: (String) -> Unit,
+    onBrowseCards: () -> Unit,
     onExplore: () -> Unit,
     onRandom: () -> Unit,
     onCatalog: () -> Unit,
@@ -94,6 +95,15 @@ fun HomeScreen(
                     Text(stringResource(R.string.version_offline), color = NeonCyan, modifier = Modifier.padding(top = 6.dp))
                 }
             }
+        }
+
+        item {
+            PrimaryAction(stringResource(R.string.browse_cards), onBrowseCards)
+            Text(
+                stringResource(R.string.browse_cards_hint),
+                color = TextMuted,
+                modifier = Modifier.padding(top = 6.dp)
+            )
         }
 
         if (lastCardId != null && onResumeLast != null) {

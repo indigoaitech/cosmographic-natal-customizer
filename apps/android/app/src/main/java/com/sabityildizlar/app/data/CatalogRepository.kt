@@ -35,6 +35,7 @@ class CatalogRepository(private val context: Context) {
     private var languageCode: String = "en"
 
     private var lastRandomId: String? = null
+    private val recentRandomIds: ArrayDeque<String> = ArrayDeque()
 
     fun load(): LearningContent {
         cached?.let { return it }
@@ -323,17 +324,31 @@ class CatalogRepository(private val context: Context) {
         return indices.map { pool[it] }
     }
 
-    fun randomItem(listId: String): LearningItem? {
+    fun randomItem(listId: String, avoidIds: Collection<String> = emptyList()): LearningItem? {
         val pool = itemsForList(listId).filter {
             it.verificationStatus != VerificationStatus.awaiting_source
         }
         if (pool.isEmpty()) return null
-        val candidates = if (lastRandomId != null && pool.size > 1) {
-            pool.filter { it.id != lastRandomId }
-        } else pool
+        val recent = (recentRandomIds + avoidIds + listOfNotNull(lastRandomId)).toSet()
+        val fresh = pool.filter { it.id !in recent }
+        val candidates = when {
+            fresh.isNotEmpty() -> fresh
+            pool.size > 1 && lastRandomId != null -> pool.filter { it.id != lastRandomId }
+            else -> pool
+        }
         val pick = candidates.random()
         lastRandomId = pick.id
+        recentRandomIds.addLast(pick.id)
+        while (recentRandomIds.size > 8) recentRandomIds.removeFirst()
         return pick
+    }
+
+    /** First ordered tropical-Aries card, else first placed, else first deck card. */
+    fun firstAriesCardId(listId: String): String? {
+        val deck = cardDeck(listId)
+        return deck.firstOrNull { it.sign == ZodiacSign.Aries }?.id
+            ?: deck.firstOrNull { it.longitudeDegrees != null }?.id
+            ?: deck.firstOrNull()?.id
     }
 
     /** Ordered deck for card swiping: placed stars by longitude, then unplaced by name. */

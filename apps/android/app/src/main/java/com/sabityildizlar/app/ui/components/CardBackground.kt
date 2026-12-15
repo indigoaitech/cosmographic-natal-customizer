@@ -31,14 +31,14 @@ private val FallbackBrush = Brush.verticalGradient(
     listOf(SpaceBg, Color(0xFF0B1536), SpaceBgAlt, Color(0xFF15204A), SpaceBg)
 )
 
-/** Soft WCAG-oriented scrim so light text stays readable over every sign frame. */
+/** WCAG-oriented scrim: keep light text readable without crushing brighter sign washes. */
 private val ReadabilityScrim = Brush.verticalGradient(
     listOf(
-        Color(0xE6070B18),
-        Color(0x99070B18),
-        Color(0xA6070B18),
-        Color(0xCC070B18),
-        Color(0xF2070B18)
+        Color(0xD9070B18),
+        Color(0x80070B18),
+        Color(0x90070B18),
+        Color(0xB8070B18),
+        Color(0xE8070B18)
     )
 )
 

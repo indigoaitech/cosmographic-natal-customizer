@@ -31,9 +31,9 @@
   },
   {
     "id": "alcyone",
-    "sign": "Gemini",
-    "element": "Air",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alcyone (Eta Tauri) in the Gemini Cosmographic card design (Air). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Gemini corner sigils. See PROMPT_TEMPLATE.md § Gemini. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
+    "sign": "Taurus",
+    "element": "Earth",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alcyone (Eta Tauri) in the Taurus Cosmographic card design (Earth). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Taurus corner sigils. See PROMPT_TEMPLATE.md § Taurus. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "sirius",
@@ -115,9 +115,9 @@
   },
   {
     "id": "algorab",
-    "sign": "Scorpio",
-    "element": "Water",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Algorab (Delta Corvi) in the Scorpio Cosmographic card design (Water). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Scorpio corner sigils. See PROMPT_TEMPLATE.md § Scorpio. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
+    "sign": "Libra",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Algorab (Delta Corvi) in the Libra Cosmographic card design (Air). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Libra corner sigils. See PROMPT_TEMPLATE.md § Libra. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "alphard",
@@ -139,9 +139,9 @@
   },
   {
     "id": "deneb",
-    "sign": "Aquarius",
-    "element": "Air",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Deneb (Alpha Cygni) in the Aquarius Cosmographic card design (Air). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Aquarius corner sigils. See PROMPT_TEMPLATE.md § Aquarius. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
+    "sign": "Pisces",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Deneb (Alpha Cygni) in the Pisces Cosmographic card design (Water). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Pisces corner sigils. See PROMPT_TEMPLATE.md § Pisces. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "achernar",
@@ -211,9 +211,9 @@
   },
   {
     "id": "algenib",
-    "sign": "Neutral",
-    "element": "Cosmos",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Algenib (gaPeg) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
+    "sign": "Aries",
+    "element": "Fire",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Algenib (gaPeg) in the Aries Cosmographic card design (Fire). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Aries corner sigils. See PROMPT_TEMPLATE.md § Aries. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "algieba",
@@ -277,15 +277,15 @@
   },
   {
     "id": "alphecca",
-    "sign": "Neutral",
-    "element": "Cosmos",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alphecca (alCrB) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
+    "sign": "Scorpio",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alphecca (alCrB) in the Scorpio Cosmographic card design (Water). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Scorpio corner sigils. See PROMPT_TEMPLATE.md § Scorpio. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "alpheratz",
-    "sign": "Neutral",
-    "element": "Cosmos",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alpheratz (alAnd) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
+    "sign": "Aries",
+    "element": "Fire",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alpheratz (alAnd) in the Aries Cosmographic card design (Fire). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Aries corner sigils. See PROMPT_TEMPLATE.md § Aries. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "alrescha",
@@ -367,27 +367,27 @@
   },
   {
     "id": "denebola",
-    "sign": "Neutral",
-    "element": "Cosmos",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Denebola (beLeo) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
+    "sign": "Virgo",
+    "element": "Earth",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Denebola (beLeo) in the Virgo Cosmographic card design (Earth). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Virgo corner sigils. See PROMPT_TEMPLATE.md § Virgo. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "diphda",
-    "sign": "Neutral",
-    "element": "Cosmos",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Diphda (beCet) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
+    "sign": "Aries",
+    "element": "Fire",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Diphda (beCet) in the Aries Cosmographic card design (Fire). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Aries corner sigils. See PROMPT_TEMPLATE.md § Aries. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "dschubba",
-    "sign": "Neutral",
-    "element": "Cosmos",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Dschubba (deSco) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
+    "sign": "Sagittarius",
+    "element": "Fire",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Dschubba (deSco) in the Sagittarius Cosmographic card design (Fire). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Sagittarius corner sigils. See PROMPT_TEMPLATE.md § Sagittarius. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "dubhe",
-    "sign": "Neutral",
-    "element": "Cosmos",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Dubhe (alUMa) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
+    "sign": "Leo",
+    "element": "Fire",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Dubhe (alUMa) in the Leo Cosmographic card design (Fire). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Leo corner sigils. See PROMPT_TEMPLATE.md § Leo. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "el-nath",
@@ -403,9 +403,9 @@
   },
   {
     "id": "enif",
-    "sign": "Neutral",
-    "element": "Cosmos",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Enif (epPeg) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
+    "sign": "Pisces",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Enif (epPeg) in the Pisces Cosmographic card design (Water). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Pisces corner sigils. See PROMPT_TEMPLATE.md § Pisces. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "etamin",
@@ -445,9 +445,9 @@
   },
   {
     "id": "hamal",
-    "sign": "Neutral",
-    "element": "Cosmos",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Hamal (alAri) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
+    "sign": "Taurus",
+    "element": "Earth",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Hamal (alAri) in the Taurus Cosmographic card design (Earth). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Taurus corner sigils. See PROMPT_TEMPLATE.md § Taurus. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "hassaleh",
@@ -475,9 +475,9 @@
   },
   {
     "id": "kaus-australis",
-    "sign": "Neutral",
-    "element": "Cosmos",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Kaus Australis (epSgr) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
+    "sign": "Capricorn",
+    "element": "Earth",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Kaus Australis (epSgr) in the Capricorn Cosmographic card design (Earth). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Capricorn corner sigils. See PROMPT_TEMPLATE.md § Capricorn. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "kaus-borealis",
@@ -619,15 +619,15 @@
   },
   {
     "id": "nashira",
-    "sign": "Neutral",
-    "element": "Cosmos",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Nashira (gaCap) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
+    "sign": "Aquarius",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Nashira (gaCap) in the Aquarius Cosmographic card design (Air). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Aquarius corner sigils. See PROMPT_TEMPLATE.md § Aquarius. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "nunki",
-    "sign": "Neutral",
-    "element": "Cosmos",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Nunki (siSgr) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
+    "sign": "Capricorn",
+    "element": "Earth",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Nunki (siSgr) in the Capricorn Cosmographic card design (Earth). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Capricorn corner sigils. See PROMPT_TEMPLATE.md § Capricorn. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "nusakan",
@@ -691,9 +691,9 @@
   },
   {
     "id": "rasalgethi",
-    "sign": "Neutral",
-    "element": "Cosmos",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Rasalgethi (alHer) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
+    "sign": "Sagittarius",
+    "element": "Fire",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Rasalgethi (alHer) in the Sagittarius Cosmographic card design (Fire). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Sagittarius corner sigils. See PROMPT_TEMPLATE.md § Sagittarius. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "rasalhague",
@@ -787,9 +787,9 @@
   },
   {
     "id": "sheratan",
-    "sign": "Neutral",
-    "element": "Cosmos",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Sheratan (beAri) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
+    "sign": "Taurus",
+    "element": "Earth",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Sheratan (beAri) in the Taurus Cosmographic card design (Earth). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Taurus corner sigils. See PROMPT_TEMPLATE.md § Taurus. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "skat",
@@ -835,9 +835,9 @@
   },
   {
     "id": "vindemiatrix",
-    "sign": "Neutral",
-    "element": "Cosmos",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Vindemiatrix (epVir) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
+    "sign": "Libra",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Vindemiatrix (epVir) in the Libra Cosmographic card design (Air). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Libra corner sigils. See PROMPT_TEMPLATE.md § Libra. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "wasat",
@@ -877,15 +877,15 @@
   },
   {
     "id": "zavijava",
-    "sign": "Neutral",
-    "element": "Cosmos",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Zavijava (beVir) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
+    "sign": "Virgo",
+    "element": "Earth",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Zavijava (beVir) in the Virgo Cosmographic card design (Earth). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Virgo corner sigils. See PROMPT_TEMPLATE.md § Virgo. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "zosma",
-    "sign": "Neutral",
-    "element": "Cosmos",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Zosma (deLeo) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
+    "sign": "Virgo",
+    "element": "Earth",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Zosma (deLeo) in the Virgo Cosmographic card design (Earth). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Virgo corner sigils. See PROMPT_TEMPLATE.md § Virgo. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "zuben-elakrab",
@@ -895,8 +895,8 @@
   },
   {
     "id": "zubeneschamali",
-    "sign": "Neutral",
-    "element": "Cosmos",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Zubeneschamali (beLib) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
+    "sign": "Scorpio",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Zubeneschamali (beLib) in the Scorpio Cosmographic card design (Water). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Scorpio corner sigils. See PROMPT_TEMPLATE.md § Scorpio. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   }
 ]
