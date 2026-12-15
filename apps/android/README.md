@@ -1,23 +1,23 @@
-# Sabit Yıldızlar / Fixed Stars (Android)
+# Cosmographic Fixed Star Cards (Android)
 
-Kişisel kullanım için çevrimdışı sabit yıldız öğrenme uygulaması.  
-Offline fixed-star learning app for personal use.
+Offline fixed-star learning cards for personal use.  
+Çevrimdışı sabit yıldız öğrenme kartları (kişisel kullanım).
 
-**Play Store dağıtımı yok / No Play Store distribution.**  
-Açık kaynak GitHub paylaşımı için uygundur; lisans dosyası eklenmedi — lisans seçimi repo sahibine aittir.
+**Brand / Marka:** Cosmographic Fixed Star Cards  
+**Play Store distribution:** none / yok.
 
-Türkçe varsayılan dildir. İngilizce arayüz ve içerik katmanı desteklenir (Ayarlar → Dil).  
-Turkish is the default language. English UI + content overlay are supported (Settings → Language).
+English is the default language. Turkish is fully supported (Settings → Language).  
+Varsayılan dil İngilizce. Türkçe tam desteklenir (Ayarlar → Dil).
 
-Sürüm 2.1: çoklu öğrenme listesi + EN i18n. Orta listede 24 sabit yıldız. Tam katalog değildir.
+Version 3.0: full-screen Cosmographic star cards, swipe navigation, ~150 named catalog records, card background assets (WebP) with gradient fallback.
 
-## Gereksinimler / Requirements
+## Requirements
 
-- Android Studio Hedgehog+ (veya Ladybug/Koala)
+- Android Studio Hedgehog+ (or Ladybug/Koala)
 - JDK 17
 - Android SDK 34
 
-## Açma / Open
+## Open / Build
 
 1. Android Studio → **Open**
 2. Folder: `apps/android`
@@ -29,29 +29,35 @@ cd apps/android
 # APK: app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## İçerik dürüstlüğü / Content honesty
+## Card navigation
 
-- Katalog: `app/src/main/assets/catalog/learning_content.json`
-- İngilizce içerik katmanı: `app/src/main/assets/catalog/i18n/en.json`
-- Orta liste hazır (24); Dar Batı kaynak bekliyor; Geniş Batı kısmi (Brady 176 tamam değil)
-- Doğrulanmayan alanlar uydurulmaz (“kaynak bekleniyor / unverified”)
-- Medium list ready (24); Narrow Western source pending; Wide Western partial (not a completed Brady 176)
+- Horizontal swipe: previous / next star card
+- Vertical swipe: previous / next zodiac-sign section
+- Random mode: tap card (or button) for next random; swipe right to go back
+
+## Card backgrounds
+
+Procedural Cosmographic-palette WebP assets live in `app/src/main/assets/catalog/card_backgrounds/`.  
+Regenerate / AI-prompt batch:
+
+```bash
+python3 tools/card-backgrounds/generate_card_backgrounds.py
+# see tools/card-backgrounds/PROMPT_TEMPLATE.md
+```
+
+Missing images fall back to a vector-style navy/cyan/gold gradient.
+
+## Content honesty
+
+- Catalog: `app/src/main/assets/catalog/learning_content.json`
+- English overlay: `app/src/main/assets/catalog/i18n/en.json`
+- Medium list: 24 stars with approximate tropical longitudes (learning aids)
+- Wide Western: ~150 Astrodienst fstarlist names; longitudes only where previously sourced — not invented
 - Unverified fields are not invented
 
-## Dil / Language
-
-- Varsayılan: sistem diline uy; TR dışı ve EN olmayan sistem dillerinde Türkçe
-- Elle: Ayarlar → Sistem / Türkçe / English (DataStore, çevrimdışı)
-- TTS seçili dile göre; ses yoksa kullanıcıya bildirilir
-- Latin arayüz paketi yok; yıldızların Latin yazımı `nameLatin` alanında zaten vardır (`i18n/la.README.json` gelecek yapı notu)
-
-## Logo / ikon
-
-Uygulama ikonu ve ana ekran logosu, ikosahedron yıldızlaşması geometrisinden esinlenen **özgün** tek renkli (cyan `#22D3EE`) VectorDrawable’dır. Wikimedia’daki PNG kopyalanmamıştır (CC BY-SA 3.0 share-alike nedeniyle). Dosyalar: `drawable/ic_launcher_foreground.xml`, `ic_launcher_monochrome.xml`, `ic_app_logo.xml`.
-
-## Mimari
+## Architecture
 
 - Kotlin + Jetpack Compose
-- `values` / `values-en` UI strings
-- DataStore: favoriler, öğrendim, liste, dil
+- `values` (EN default) / `values-tr` / `values-en` UI strings
+- DataStore: favorites, learned, list, language
 - Android TextToSpeech

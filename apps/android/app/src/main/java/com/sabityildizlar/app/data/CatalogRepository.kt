@@ -32,7 +32,7 @@ class CatalogRepository(private val context: Context) {
     private var enOverlay: EnOverlay? = null
 
     @Volatile
-    private var languageCode: String = "tr"
+    private var languageCode: String = "en"
 
     private var lastRandomId: String? = null
 
@@ -131,11 +131,13 @@ class CatalogRepository(private val context: Context) {
         val secondary = star.constellation?.let {
             if (languageCode == "en") "Constellation: $it" else "Takımyıldız: $it"
         }
+        val primaryName = if (languageCode == "en") star.nameLatin else star.nameTr
+        val altName = if (languageCode == "en") star.nameTr else star.nameLatin
         return LearningItem(
             id = star.id,
             contentType = ContentType.fixed_star,
-            nameTr = star.nameTr,
-            nameAlt = star.nameLatin,
+            nameTr = primaryName,
+            nameAlt = altName,
             alternateNames = star.alternateNames,
             positionLabel = label,
             secondaryLabel = secondary,
@@ -173,11 +175,13 @@ class CatalogRepository(private val context: Context) {
         } else {
             "Nakşatra #${n.order} · ay konağı (sabit yıldız değil)"
         }
+        val primaryName = if (languageCode == "en") n.nameSanskrit else n.nameTr
+        val altName = if (languageCode == "en") n.nameTr else n.nameSanskrit
         return LearningItem(
             id = n.id,
             contentType = ContentType.nakshatra,
-            nameTr = n.nameTr,
-            nameAlt = n.nameSanskrit,
+            nameTr = primaryName,
+            nameAlt = altName,
             alternateNames = n.alternateNames,
             positionLabel = ov?.spanLabel ?: n.spanLabel,
             secondaryLabel = secondary,
@@ -330,6 +334,51 @@ class CatalogRepository(private val context: Context) {
         val pick = candidates.random()
         lastRandomId = pick.id
         return pick
+    }
+
+    /** Ordered deck for card swiping: placed stars by longitude, then unplaced by name. */
+    fun cardDeck(listId: String): List<LearningItem> {
+        val items = itemsForList(listId).filter { it.contentType == ContentType.fixed_star }
+        val placed = items.filter { it.longitudeDegrees != null }
+            .sortedBy { it.longitudeDegrees }
+        val unplaced = items.filter { it.longitudeDegrees == null }
+            .sortedBy { it.nameTr.lowercase() }
+        val stars = placed + unplaced
+        if (stars.isNotEmpty()) return stars
+        // Nakshatra / comparative decks keep list order
+        return itemsForList(listId)
+    }
+
+    fun neighborId(listId: String, currentId: String, delta: Int): String? {
+        val deck = cardDeck(listId)
+        if (deck.isEmpty()) return null
+        val idx = deck.indexOfFirst { it.id == currentId }
+        if (idx < 0) return deck.first().id
+        val next = (idx + delta).mod(deck.size)
+        return deck[next].id
+    }
+
+    fun neighborSignId(listId: String, currentId: String, delta: Int): String? {
+        val deck = cardDeck(listId)
+        val current = deck.find { it.id == currentId } ?: return neighborId(listId, currentId, delta)
+        if (current.contentType != ContentType.fixed_star) return neighborId(listId, currentId, delta)
+
+        val currentSign = current.sign
+        if (currentSign == null) {
+            // Jump toward first placed star of next/prev sign that exists in deck
+            val placedSigns = deck.mapNotNull { it.sign }.distinct().sortedBy { it.order }
+            if (placedSigns.isEmpty()) return neighborId(listId, currentId, delta)
+            val target = if (delta > 0) placedSigns.first() else placedSigns.last()
+            return deck.firstOrNull { it.sign == target }?.id
+        }
+        var order = currentSign.order
+        repeat(12) {
+            order = (order + delta).mod(12)
+            val sign = ZodiacSign.fromOrder(order)
+            val hit = deck.firstOrNull { it.sign == sign }
+            if (hit != null) return hit.id
+        }
+        return null
     }
 
     fun settingsSummary(listId: String): SettingsSummary {

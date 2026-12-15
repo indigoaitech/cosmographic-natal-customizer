@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Fixed Stars</string>
+    <string name="app_name">Cosmographic Fixed Star Cards</string>
     <string name="language_system">System language</string>
     <string name="language_turkish">Türkçe</string>
     <string name="language_english">English</string>
@@ -8,13 +8,13 @@
     <string name="back_home">← Home</string>
     <string name="back">← Back</string>
     <string name="settings">Settings</string>
-    <string name="about">About Fixed Stars</string>
+    <string name="about">About Cosmographic Fixed Star Cards</string>
     <string name="help_howto">Help / How to use</string>
     <string name="catalog_search">Catalog / search</string>
     <string name="favorites_learned">Favorites / Learned</string>
     <string name="learning_list">My learning list</string>
     <string name="learning_list_hint">Saved on device; daily cards and catalog follow this choice.</string>
-    <string name="version_offline">Version 2 · offline learning</string>
+    <string name="version_offline">Version 3 · Cosmographic Fixed Star Cards</string>
     <string name="daily_section">1 · Daily learning card</string>
     <string name="daily_hint">Today’s learning cards — deterministic from local date + selected list. No transit activity claim.</string>
     <string name="daily_badge">Today’s learning card</string>
@@ -29,6 +29,7 @@
     <string name="no_transit">No live transit provider. This area is not filled with sample data.</string>
     <string name="no_daily_cards">No suitable learning card for today in this list, or source still pending.</string>
     <string name="records_count">%1$d records</string>
+    <string name="records_count_named">%1$s · %2$d records</string>
     <string name="sort_by_name">Sort by name</string>
     <string name="search_label">Search</string>
     <string name="all">All</string>
@@ -124,4 +125,13 @@
     <string name="nak_secondary">Nakshatra #%1$d · lunar mansion (not a fixed star)</string>
     <string name="list_awaiting">This list’s primary source is not verified yet.</string>
     <string name="list_partial">This list is only partially ready.</string>
+
+    <string name="element_fire">Fire</string>
+    <string name="element_earth">Earth</string>
+    <string name="element_air">Air</string>
+    <string name="element_water">Water</string>
+    <string name="swipe_hint">Swipe ←→ stars · ↑↓ signs · Random: tap next, swipe → back</string>
+    <string name="unplaced_sign">Unplaced</string>
+    <string name="card_basic_info">Basics</string>
+    <string name="sigil_label">Sigil / nature</string>
 </resources>

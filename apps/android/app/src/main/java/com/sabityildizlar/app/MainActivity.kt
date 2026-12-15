@@ -9,6 +9,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -89,6 +90,7 @@ private fun SabitYildizlarApp(
     var speaking by remember { mutableStateOf(false) }
     var ttsMessage by remember { mutableStateOf<String?>(null) }
     var fromRandom by remember { mutableStateOf(false) }
+    val randomHistory = remember { mutableStateListOf<String>() }
 
     LaunchedEffect(effectiveLang) {
         tts.setLanguageCode(effectiveLang)
@@ -123,6 +125,20 @@ private fun SabitYildizlarApp(
         listDef?.defaultEpoch ?: "?"
     )
 
+    fun openItem(id: String, random: Boolean) {
+        fromRandom = random
+        if (!random) randomHistory.clear()
+        tts.stop()
+        nav.navigate("item/$id")
+    }
+
+    fun replaceItem(id: String) {
+        tts.stop()
+        nav.navigate("item/$id") {
+            popUpTo("item/{id}") { inclusive = true }
+        }
+    }
+
     NavHost(navController = nav, startDestination = "home") {
         composable("home") {
             HomeScreen(
@@ -140,16 +156,16 @@ private fun SabitYildizlarApp(
                     scope.launch { prefs.setTipsDismissed(true) }
                 },
                 onShowTips = { forceTips.value = true },
-                onOpenItem = {
-                    fromRandom = false
-                    tts.stop()
-                    nav.navigate("item/$it")
-                },
+                onOpenItem = { openItem(it, random = false) },
                 onExplore = { tts.stop(); nav.navigate("explore") },
                 onRandom = {
                     fromRandom = true
+                    randomHistory.clear()
                     tts.stop()
-                    catalog.randomItem(listId)?.let { nav.navigate("item/${it.id}") }
+                    catalog.randomItem(listId)?.let {
+                        randomHistory.add(it.id)
+                        nav.navigate("item/${it.id}")
+                    }
                 },
                 onCatalog = { tts.stop(); nav.navigate("catalog") },
                 onFavorites = { tts.stop(); nav.navigate("favorites") },
@@ -169,7 +185,7 @@ private fun SabitYildizlarApp(
                     )
                     if (sortName) catalog.sortedByName(list) else list
                 },
-                onOpenItem = { fromRandom = false; tts.stop(); nav.navigate("item/$it") },
+                onOpenItem = { openItem(it, random = false) },
                 onBack = { tts.stop(); nav.popBackStack() }
             )
         }
@@ -182,7 +198,7 @@ private fun SabitYildizlarApp(
                     if (listDef?.contentType == ContentType.comparative) "vedik-naksatra" else listId
                 ),
                 epochNote = epochNote,
-                onOpenItem = { fromRandom = false; tts.stop(); nav.navigate("item/$it") },
+                onOpenItem = { openItem(it, random = false) },
                 onBack = { tts.stop(); nav.popBackStack() }
             )
         }
@@ -194,7 +210,7 @@ private fun SabitYildizlarApp(
                 learned = learned.mapNotNull { id ->
                     catalog.findById(id, listId)?.copy(inCurrentList = catalog.isInList(id, listId))
                 },
-                onOpenItem = { fromRandom = false; tts.stop(); nav.navigate("item/$it") },
+                onOpenItem = { openItem(it, random = false) },
                 onBack = { tts.stop(); nav.popBackStack() }
             )
         }
@@ -229,6 +245,7 @@ private fun SabitYildizlarApp(
                 isLearned = id != null && id in learned,
                 isSpeaking = speaking,
                 ttsMessage = ttsMessage,
+                randomMode = fromRandom,
                 onToggleFavorite = { id?.let { scope.launch { prefs.toggleFavorite(it) } } },
                 onToggleLearned = { id?.let { scope.launch { prefs.toggleLearned(it) } } },
                 onListen = {
@@ -236,16 +253,35 @@ private fun SabitYildizlarApp(
                     tts.speak(text)
                 },
                 onStop = { tts.stop() },
-                onAnotherRandom = if (fromRandom) {
+                onNextStar = if (!fromRandom && id != null) {
+                    { catalog.neighborId(listId, id, +1)?.let { replaceItem(it) } }
+                } else null,
+                onPrevStar = if (!fromRandom && id != null) {
+                    { catalog.neighborId(listId, id, -1)?.let { replaceItem(it) } }
+                } else null,
+                onNextSign = if (!fromRandom && id != null) {
+                    { catalog.neighborSignId(listId, id, +1)?.let { replaceItem(it) } }
+                } else null,
+                onPrevSign = if (!fromRandom && id != null) {
+                    { catalog.neighborSignId(listId, id, -1)?.let { replaceItem(it) } }
+                } else null,
+                onRandomTap = if (fromRandom) {
                     {
-                        catalog.randomItem(listId)?.let {
-                            nav.navigate("item/${it.id}") {
-                                popUpTo("item/{id}") { inclusive = true }
-                            }
+                        catalog.randomItem(listId)?.let { next ->
+                            randomHistory.add(next.id)
+                            replaceItem(next.id)
                         }
                     }
                 } else null,
-                onBack = { tts.stop(); nav.popBackStack() }
+                onRandomBack = if (fromRandom) {
+                    {
+                        if (randomHistory.size > 1) {
+                            randomHistory.removeAt(randomHistory.lastIndex)
+                            replaceItem(randomHistory.last())
+                        }
+                    }
+                } else null,
+                onBack = { tts.stop(); fromRandom = false; randomHistory.clear(); nav.popBackStack() }
             )
         }
     }

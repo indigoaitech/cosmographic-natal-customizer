@@ -1,9 +1,9 @@
 {
   "language": "en",
   "meta": {
-    "framework": "multi learning lists (Western fixed stars + Vedic nakshatras)",
+    "framework": "Cosmographic Fixed Star Cards — multi-list offline learning (Western fixed stars + Vedic nakshatras)",
     "disclaimer": "Astrological interpretations are traditional/symbolic; not scientific claims. Catalogs are not a universal single list. Unverified data is not invented.",
-    "scopeNote": "Version 2: Medium list ready (24). Wide Western partial (Brady 176 target, no Brady verification). Narrow Western source pending. Vedic 27 nakshatras ready. Hybrid comparative ready. No Astrodienst data import."
+    "scopeNote": "v3 Cosmographic Fixed Star Cards: ~150 named records. Medium list: 24 with approximate tropical longitudes. Wide Western: Astrodienst public fstarlist names; longitudes only where previously sourced — not invented. Not Brady 176 complete. Narrow Western awaits Robson. Vedic 27 nakshatras ready."
   },
   "learningLists": {
     "orta": {
@@ -27,9 +27,9 @@
     "genis-bati": {
       "nameTr": "Wide Western list",
       "shortLabel": "Wide West",
-      "description": "Scope target: Bernadette Brady, Brady’s Book of Fixed Stars (publisher materials mention 176 stars). App records are not page-verified from Brady; for now the Medium-list stars appear here temporarily.",
-      "selectionCriteria": "Brady 176 target; no verified Brady membership. Temporary content = Medium list.",
-      "claimNote": "No claim that 176 stars are complete. Not an Astrodienst list.",
+      "description": "Named fixed-star / catalog objects drawn from the Astrodienst public fstarlist and open astronomy names. Publisher materials for Brady’s Book of Fixed Stars mention 176 stars; this app does not claim a completed Brady 176.",
+      "selectionCriteria": "Astrodienst fstarlist names + open astronomy; Medium-list members remain included. Brady page verification is not claimed.",
+      "claimNote": "Expanded name catalog; positions only where previously sourced. Not Brady 176 complete. Not an imported Swiss Ephemeris dump.",
       "zodiacSystem": "tropical zodiac, geocentric",
       "defaultEpoch": "2000.0 (temporary records)"
     },
@@ -617,6 +617,15 @@
   "about": {
     "sections": [
       {
+        "id": "brand",
+        "title": "Cosmographic Fixed Star Cards",
+        "paragraphs": [
+          "This app is Cosmographic Fixed Star Cards: offline fixed-star learning cards.",
+          "The brand name is English. The default interface language is English; Turkish is supported with in-app switching.",
+          "On full-screen cards, swipe horizontally between stars and vertically between zodiac-sign sections. In random mode, tap for the next random card; swipe right to return to the previous card."
+        ]
+      },
+      {
         "id": "what-is",
         "title": "What are fixed stars?",
         "paragraphs": [
@@ -658,8 +667,8 @@
         "name": "Astrodienst / astro.com",
         "work": "Fixed-star catalog and charting platform",
         "tradition": "platform",
-        "approxScope": "Platform catalog; the app does not import this data.",
-        "appMapping": "Informational links only. App lists are not named “Astrodienst list”."
+        "approxScope": "Public fixed-star selection list (names / designations).",
+        "appMapping": "Wide Western name expansion cites Astrodienst fstarlist for names/Bayer; longitudes are not imported en masse."
       },
       {
         "id": "vedic",
@@ -678,7 +687,7 @@
         "appMapping": "Not a separate list option; tradition tag inside Medium list."
       }
     ],
-    "offlineNote": "External source links need internet; catalog and core learning content work offline.",
+    "offlineNote": "External source links need internet; catalog, cards, and procedural backgrounds work offline.",
     "howToTips": [
       "First choose Narrow, Medium, Wide, Vedic, or Hybrid under “My learning list”.",
       "Tap Daily learning card to open today’s selected star.",
@@ -687,7 +696,10 @@
       "On a card, review source, sign degree, constellation, and external links when available.",
       "Use Listen for device TTS; if the voice for the selected language is missing, keep reading on screen.",
       "External links need internet; catalog and core learning stay offline.",
-      "Change your list anytime; daily cards and catalog refresh for the new choice."
+      "Change your list anytime; daily cards and catalog refresh for the new choice.",
+      "On a card, swipe left/right for previous/next star.",
+      "Swipe up/down to jump to the previous/next zodiac-sign section.",
+      "In random mode, tap the card for the next random star; swipe right to go back."
     ]
   },
   "notes": "English overlay only. Source IDs, verificationStatus, coordinates, and URLs stay in the base catalog. No invented facts."
