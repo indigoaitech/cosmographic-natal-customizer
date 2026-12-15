@@ -1,5 +1,6 @@
 package com.sabityildizlar.app.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -23,7 +25,9 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
@@ -68,13 +72,22 @@ fun HomeScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item {
-            Text(
-                text = "Sabit Yıldızlar",
-                color = TextPrimary,
-                modifier = Modifier.semantics { heading() },
-                style = androidx.compose.material3.MaterialTheme.typography.displayLarge
-            )
-            Text(stringResource(R.string.version_offline), color = NeonCyan, modifier = Modifier.padding(top = 6.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Image(
+                    painter = painterResource(R.drawable.ic_app_logo),
+                    contentDescription = null,
+                    modifier = Modifier.size(48.dp).padding(end = 12.dp)
+                )
+                Column {
+                    Text(
+                        text = "Sabit Yıldızlar",
+                        color = TextPrimary,
+                        modifier = Modifier.semantics { heading() },
+                        style = androidx.compose.material3.MaterialTheme.typography.displayLarge
+                    )
+                    Text(stringResource(R.string.version_offline), color = NeonCyan, modifier = Modifier.padding(top = 6.dp))
+                }
+            }
         }
 
         item {

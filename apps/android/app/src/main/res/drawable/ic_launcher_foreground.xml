@@ -1,21 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Original monochrome mark inspired by the geometry of an icosahedron stellation.
+  Not a copy of Wikimedia File:Sixth_stellation_of_icosahedron.png (CC BY-SA 3.0).
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Soft glow -->
     <path
-        android:fillColor="#3322D3EE"
-        android:pathData="M54,30a24,24 0 1,1 0,48a24,24 0 1,1 0,-48z" />
-    <!-- Polar star -->
+        android:fillColor="#22D3EE"
+        android:fillType="evenOdd"
+        android:pathData="M54.00,20.00 L57.24,41.93 L65.75,33.65 L62.84,45.16 L83.44,37.00 L66.07,50.76 L77.50,54.00 L66.07,57.24 L83.44,71.00 L62.84,62.84 L65.75,74.35 L57.24,66.07 L54.00,88.00 L50.76,66.07 L42.25,74.35 L45.16,62.84 L24.56,71.00 L41.93,57.24 L30.50,54.00 L41.93,50.76 L24.56,37.00 L45.16,45.16 L42.25,33.65 L50.76,41.93 Z M54.00,46.00 L60.93,50.00 L60.93,58.00 L54.00,62.00 L47.07,58.00 L47.07,50.00 Z" />
     <path
-        android:fillColor="#E0F2FE"
-        android:pathData="M54,24 L58.5,45 L80,45 L62.5,57 L69,78 L54,65 L39,78 L45.5,57 L28,45 L49.5,45 Z" />
+        android:fillColor="#22D3EE"
+        android:pathData="M54.00,27.00 L56.67,40.26 L54.00,47.50 L51.33,40.26 Z" />
     <path
-        android:fillColor="#A78BFA"
-        android:pathData="M54,40 L56,50 L66,50 L58,56 L61,66 L54,60 L47,66 L50,56 L42,50 L52,50 Z" />
+        android:fillColor="#22D3EE"
+        android:pathData="M77.38,40.50 L67.24,49.44 L59.63,50.75 L64.57,44.82 Z" />
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M52,52a2,2 0 1,0 4,0a2,2 0 1,0 -4,0z" />
+        android:fillColor="#22D3EE"
+        android:pathData="M77.38,67.50 L64.57,63.18 L59.63,57.25 L67.24,58.56 Z" />
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M54.00,81.00 L51.33,67.74 L54.00,60.50 L56.67,67.74 Z" />
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M30.62,67.50 L40.76,58.56 L48.37,57.25 L43.43,63.18 Z" />
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M30.62,40.50 L43.43,44.82 L48.37,50.75 L40.76,49.44 Z" />
 </vector>

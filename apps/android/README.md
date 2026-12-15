@@ -45,6 +45,10 @@ cd apps/android
 - TTS seçili dile göre; ses yoksa kullanıcıya bildirilir
 - Latin arayüz paketi yok; yıldızların Latin yazımı `nameLatin` alanında zaten vardır (`i18n/la.README.json` gelecek yapı notu)
 
+## Logo / ikon
+
+Uygulama ikonu ve ana ekran logosu, ikosahedron yıldızlaşması geometrisinden esinlenen **özgün** tek renkli (cyan `#22D3EE`) VectorDrawable’dır. Wikimedia’daki PNG kopyalanmamıştır (CC BY-SA 3.0 share-alike nedeniyle). Dosyalar: `drawable/ic_launcher_foreground.xml`, `ic_launcher_monochrome.xml`, `ic_app_logo.xml`.
+
 ## Mimari
 
 - Kotlin + Jetpack Compose
