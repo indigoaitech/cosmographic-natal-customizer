@@ -37,6 +37,7 @@ import com.sabityildizlar.app.ui.screens.HomeScreen
 import com.sabityildizlar.app.ui.screens.SettingsScreen
 import com.sabityildizlar.app.ui.screens.SignExploreScreen
 import com.sabityildizlar.app.ui.screens.StarDetailScreen
+import com.sabityildizlar.app.ui.screens.StarDetailsPageScreen
 import com.sabityildizlar.app.ui.theme.SabitYildizlarTheme
 import kotlinx.coroutines.launch
 
@@ -241,18 +242,7 @@ private fun SabitYildizlarApp(
             }
             StarDetailScreen(
                 item = item,
-                isFavorite = id != null && id in favorites,
-                isLearned = id != null && id in learned,
-                isSpeaking = speaking,
-                ttsMessage = ttsMessage,
                 randomMode = fromRandom,
-                onToggleFavorite = { id?.let { scope.launch { prefs.toggleFavorite(it) } } },
-                onToggleLearned = { id?.let { scope.launch { prefs.toggleLearned(it) } } },
-                onListen = {
-                    val text = item?.listenText ?: item?.interpretation ?: noListen
-                    tts.speak(text)
-                },
-                onStop = { tts.stop() },
                 onNextStar = if (!fromRandom && id != null) {
                     { catalog.neighborId(listId, id, +1)?.let { replaceItem(it) } }
                 } else null,
@@ -281,7 +271,37 @@ private fun SabitYildizlarApp(
                         }
                     }
                 } else null,
+                onOpenDetails = {
+                    id?.let {
+                        tts.stop()
+                        nav.navigate("item/$it/details")
+                    }
+                },
                 onBack = { tts.stop(); fromRandom = false; randomHistory.clear(); nav.popBackStack() }
+            )
+        }
+        composable(
+            route = "item/{id}/details",
+            arguments = listOf(navArgument("id") { type = NavType.StringType })
+        ) { entry ->
+            val id = entry.arguments?.getString("id")
+            val item = id?.let {
+                catalog.findById(it)?.copy(inCurrentList = catalog.isInList(it, listId))
+            }
+            StarDetailsPageScreen(
+                item = item,
+                isFavorite = id != null && id in favorites,
+                isLearned = id != null && id in learned,
+                isSpeaking = speaking,
+                ttsMessage = ttsMessage,
+                onToggleFavorite = { id?.let { scope.launch { prefs.toggleFavorite(it) } } },
+                onToggleLearned = { id?.let { scope.launch { prefs.toggleLearned(it) } } },
+                onListen = {
+                    val text = item?.listenText ?: item?.interpretation ?: noListen
+                    tts.speak(text)
+                },
+                onStop = { tts.stop() },
+                onBack = { tts.stop(); nav.popBackStack() }
             )
         }
     }

@@ -14,7 +14,7 @@
     <string name="favorites_learned">Favorites / Learned</string>
     <string name="learning_list">My learning list</string>
     <string name="learning_list_hint">Saved on device; daily cards and catalog follow this choice.</string>
-    <string name="version_offline">Version 3 · Cosmographic Fixed Star Cards</string>
+    <string name="version_offline">Version 3.1 · Cosmographic Fixed Star Cards</string>
     <string name="daily_section">1 · Daily learning card</string>
     <string name="daily_hint">Today’s learning cards — deterministic from local date + selected list. No transit activity claim.</string>
     <string name="daily_badge">Today’s learning card</string>
@@ -134,4 +134,10 @@
     <string name="unplaced_sign">Unplaced</string>
     <string name="card_basic_info">Basics</string>
     <string name="sigil_label">Sigil / nature</string>
+
+    <string name="tap_for_details">Tap for details</string>
+    <string name="open_details">Details</string>
+    <string name="back_to_card">← Card</string>
+    <string name="random_tap_hint">Tap card for next random · Details opens the full page</string>
+    <string name="swipe_hint_short">←→ stars · ↑↓ signs</string>
 </resources>

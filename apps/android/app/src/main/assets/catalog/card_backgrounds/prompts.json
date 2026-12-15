@@ -1,602 +1,902 @@
 [
   {
     "id": "aldebaran",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Aldebaran (Alpha Tauri).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Taurus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Gemini",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Aldebaran (Alpha Tauri) in the Gemini Cosmographic card design (Air). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Gemini corner sigils. See PROMPT_TEMPLATE.md § Gemini. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "regulus",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Regulus (Alpha Leonis).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Leo without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Leo",
+    "element": "Fire",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Regulus (Alpha Leonis) in the Leo Cosmographic card design (Fire). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Leo corner sigils. See PROMPT_TEMPLATE.md § Leo. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "antares",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Antares (Alpha Scorpii).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Scorpius without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Sagittarius",
+    "element": "Fire",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Antares (Alpha Scorpii) in the Sagittarius Cosmographic card design (Fire). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Sagittarius corner sigils. See PROMPT_TEMPLATE.md § Sagittarius. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "fomalhaut",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Fomalhaut (Alpha Piscis Austrini).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Piscis Austrinus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Pisces",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Fomalhaut (Alpha Piscis Austrini) in the Pisces Cosmographic card design (Water). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Pisces corner sigils. See PROMPT_TEMPLATE.md § Pisces. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "algol",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Algol (Beta Persei).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Perseus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Taurus",
+    "element": "Earth",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Algol (Beta Persei) in the Taurus Cosmographic card design (Earth). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Taurus corner sigils. See PROMPT_TEMPLATE.md § Taurus. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "alcyone",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Alcyone (Eta Tauri).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Taurus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Gemini",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alcyone (Eta Tauri) in the Gemini Cosmographic card design (Air). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Gemini corner sigils. See PROMPT_TEMPLATE.md § Gemini. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "sirius",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Sirius (Alpha Canis Majoris).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Canis Major without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Cancer",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Sirius (Alpha Canis Majoris) in the Cancer Cosmographic card design (Water). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Cancer corner sigils. See PROMPT_TEMPLATE.md § Cancer. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "spica",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Spica (Alpha Virginis).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Virgo without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Libra",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Spica (Alpha Virginis) in the Libra Cosmographic card design (Air). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Libra corner sigils. See PROMPT_TEMPLATE.md § Libra. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "arcturus",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Arcturus (Alpha Boötis).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Boötes without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Libra",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Arcturus (Alpha Boötis) in the Libra Cosmographic card design (Air). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Libra corner sigils. See PROMPT_TEMPLATE.md § Libra. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "vega",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Vega (Alpha Lyrae).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Lyra without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Capricorn",
+    "element": "Earth",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Vega (Alpha Lyrae) in the Capricorn Cosmographic card design (Earth). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Capricorn corner sigils. See PROMPT_TEMPLATE.md § Capricorn. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "capella",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Capella (Alpha Aurigae).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Auriga without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Gemini",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Capella (Alpha Aurigae) in the Gemini Cosmographic card design (Air). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Gemini corner sigils. See PROMPT_TEMPLATE.md § Gemini. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "betelgeuse",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Betelgeuse (Alpha Orionis).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Orion without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Gemini",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Betelgeuse (Alpha Orionis) in the Gemini Cosmographic card design (Air). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Gemini corner sigils. See PROMPT_TEMPLATE.md § Gemini. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "rigel",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Rigel (Beta Orionis).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Orion without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Gemini",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Rigel (Beta Orionis) in the Gemini Cosmographic card design (Air). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Gemini corner sigils. See PROMPT_TEMPLATE.md § Gemini. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "procyon",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Procyon (Alpha Canis Minoris).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Canis Minor without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Cancer",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Procyon (Alpha Canis Minoris) in the Cancer Cosmographic card design (Water). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Cancer corner sigils. See PROMPT_TEMPLATE.md § Cancer. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "castor",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Castor (Alpha Geminorum).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Gemini without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Cancer",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Castor (Alpha Geminorum) in the Cancer Cosmographic card design (Water). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Cancer corner sigils. See PROMPT_TEMPLATE.md § Cancer. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "pollux",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Pollux (Beta Geminorum).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Gemini without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Cancer",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Pollux (Beta Geminorum) in the Cancer Cosmographic card design (Water). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Cancer corner sigils. See PROMPT_TEMPLATE.md § Cancer. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "polaris",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Polaris (Alpha Ursae Minoris).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Ursa Minor without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Gemini",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Polaris (Alpha Ursae Minoris) in the Gemini Cosmographic card design (Air). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Gemini corner sigils. See PROMPT_TEMPLATE.md § Gemini. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "canopus",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Canopus (Alpha Carinae).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Carina without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Cancer",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Canopus (Alpha Carinae) in the Cancer Cosmographic card design (Water). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Cancer corner sigils. See PROMPT_TEMPLATE.md § Cancer. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "deneb-algedi",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Deneb Algedi (Delta Capricorni).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Capricornus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Aquarius",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Deneb Algedi (Delta Capricorni) in the Aquarius Cosmographic card design (Air). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Aquarius corner sigils. See PROMPT_TEMPLATE.md § Aquarius. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "algorab",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Algorab (Delta Corvi).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Corvus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Scorpio",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Algorab (Delta Corvi) in the Scorpio Cosmographic card design (Water). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Scorpio corner sigils. See PROMPT_TEMPLATE.md § Scorpio. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "alphard",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Alphard (Alpha Hydrae).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Hydra without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Leo",
+    "element": "Fire",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alphard (Alpha Hydrae) in the Leo Cosmographic card design (Fire). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Leo corner sigils. See PROMPT_TEMPLATE.md § Leo. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "zubenelgenubi",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Zubenelgenubi (Alpha Librae).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Libra without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Scorpio",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Zubenelgenubi (Alpha Librae) in the Scorpio Cosmographic card design (Water). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Scorpio corner sigils. See PROMPT_TEMPLATE.md § Scorpio. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "altair",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Altair (Alpha Aquilae).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Aquila without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Aquarius",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Altair (Alpha Aquilae) in the Aquarius Cosmographic card design (Air). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Aquarius corner sigils. See PROMPT_TEMPLATE.md § Aquarius. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "deneb",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Deneb (Alpha Cygni).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Cygnus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Aquarius",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Deneb (Alpha Cygni) in the Aquarius Cosmographic card design (Air). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Aquarius corner sigils. See PROMPT_TEMPLATE.md § Aquarius. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "achernar",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Achernar (alEri).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Eridanus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Achernar (alEri) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "acrux",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Acrux (alCru).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Crux without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Acrux (alCru) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "aculeus",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Aculeus (M6).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Scorpius without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Aculeus (M6) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "acumen",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Acumen (M7).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Scorpius without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Acumen (M7) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "adhara",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Adhara (epCMa).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Canis Major without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Adhara (epCMa) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "agena",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Agena (beCen).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Centaurus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Agena (beCen) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "ain",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Ain (epTau).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Taurus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Ain (epTau) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "al-hecka",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Al Hecka (zeTau).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Taurus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Al Hecka (zeTau) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "al-nair",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Al Na'ir (alGru).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Grus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Al Na'ir (alGru) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "albireo",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Albireo (be-1Cyg).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Cygnus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Albireo (be-1Cyg) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "alchiba",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Alchiba (alCrv).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Corvus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alchiba (alCrv) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "algenib",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Algenib (gaPeg).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Pegasus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Algenib (gaPeg) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "algieba",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Algieba (ga-1Leo).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Leo without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Algieba (ga-1Leo) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "alhena",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Alhena (gaGem).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Gemini without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alhena (gaGem) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "alioth",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Alioth (epUMa).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Ursa Major without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alioth (epUMa) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "alkaid",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Alkaid (etUMa).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Ursa Major without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alkaid (etUMa) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "alkes",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Alkes (alCrt).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Crater without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alkes (alCrt) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "almach",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Almach (ga-1And).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Andromeda without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Almach (ga-1And) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "alnair",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Alnair (alGru).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Grus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alnair (alGru) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "alnasl",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Alnasl (gaSgr).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Sagittarius without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alnasl (gaSgr) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "alnilam",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Alnilam (epOri).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Orion without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alnilam (epOri) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "alnitak",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Alnitak (zeOri).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Orion without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alnitak (zeOri) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "alphecca",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Alphecca (alCrB).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Corona Borealis without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alphecca (alCrB) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "alpheratz",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Alpheratz (alAnd).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Andromeda without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alpheratz (alAnd) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "alrescha",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Alrescha (alPsc).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Pisces without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alrescha (alPsc) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "alshain",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Alshain (beAql).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Aquila without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alshain (beAql) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "ankaa",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Ankaa (alPhe).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Phoenix without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Ankaa (alPhe) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "ascella",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Ascella (zeSgr).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Sagittarius without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Ascella (zeSgr) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "asellus-australis",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Asellus Australis (deCnc).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Cancer without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Asellus Australis (deCnc) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "asellus-borealis",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Asellus Borealis (gaCnc).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Cancer without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Asellus Borealis (gaCnc) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "bellatrix",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Bellatrix (gaOri).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Orion without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Bellatrix (gaOri) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "benetnash",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Benetnash (etUMa).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Ursa Major without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Benetnash (etUMa) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "botein",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Botein (deAri).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Aries without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Botein (deAri) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "caph",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Caph (beCas).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Cassiopeia without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Caph (beCas) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "cebalrai",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Cebalrai (beOph).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Ophiuchus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Cebalrai (beOph) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "cor-caroli",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Cor Caroli (al-2CVn).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Canes Venatici without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Cor Caroli (al-2CVn) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "dabih",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Dabih (beCap).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Capricornus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Dabih (beCap) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "denebola",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Denebola (beLeo).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Leo without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Denebola (beLeo) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "diphda",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Diphda (beCet).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Cetus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Diphda (beCet) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "dschubba",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Dschubba (deSco).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Scorpius without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Dschubba (deSco) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "dubhe",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Dubhe (alUMa).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Ursa Major without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Dubhe (alUMa) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "el-nath",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star El Nath (beTau).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Taurus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star El Nath (beTau) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "eltanin",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Eltanin (gaDra).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Draco without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Eltanin (gaDra) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "enif",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Enif (epPeg).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Pegasus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Enif (epPeg) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "etamin",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Etamin (gaDra).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Draco without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Etamin (gaDra) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "facies",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Facies (M22).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Sagittarius without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Facies (M22) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "gacrux",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Gacrux (gaCru).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Crux without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Gacrux (gaCru) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "gienah",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Gienah (gaCrv).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Corvus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Gienah (gaCrv) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "gomeisa",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Gomeisa (beCMi).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Canis Minor without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Gomeisa (beCMi) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "hadar",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Hadar (beCen).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Centaurus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Hadar (beCen) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "hamal",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Hamal (alAri).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Aries without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Hamal (alAri) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "hassaleh",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Hassaleh (ioAur).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Auriga without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Hassaleh (ioAur) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "heze",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Heze (zeVir).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Virgo without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Heze (zeVir) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "homam",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Homam (zePeg).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Pegasus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Homam (zePeg) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "izar",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Izar (epBoo).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Boötes without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Izar (epBoo) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "kaus-australis",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Kaus Australis (epSgr).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Sagittarius without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Kaus Australis (epSgr) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "kaus-borealis",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Kaus Borealis (laSgr).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Sagittarius without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Kaus Borealis (laSgr) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "kaus-media",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Kaus Media (deSgr).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Sagittarius without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Kaus Media (deSgr) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "kochab",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Kochab (beUMi).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Ursa Minor without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Kochab (beUMi) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "kornephoros",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Kornephoros (beHer).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Hercules without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Kornephoros (beHer) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "labrum",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Labrum (deCrt).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Crater without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Labrum (deCrt) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "lesath",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Lesath (upSco).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Scorpius without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Lesath (upSco) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "manubrium",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Manubrium (omiSgr).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Sagittarius without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Manubrium (omiSgr) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "markab",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Markab (alPeg).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Pegasus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Markab (alPeg) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "marsic",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Marsic (kaHer).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Hercules without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Marsic (kaHer) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "menkalinan",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Menkalinan (beAur).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Auriga without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Menkalinan (beAur) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "menkar",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Menkar (alCet).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Cetus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Menkar (alCet) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "menkent",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Menkent (thCen).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Centaurus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Menkent (thCen) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "merak",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Merak (beUMa).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Ursa Major without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Merak (beUMa) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "mesarthim",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Mesarthim (gaAri).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Aries without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Mesarthim (gaAri) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "miaplacidus",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Miaplacidus (beCar).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Carina without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Miaplacidus (beCar) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "mimosa",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Mimosa (beCru).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Crux without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Mimosa (beCru) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "mintaka",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Mintaka (deOri).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Orion without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Mintaka (deOri) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "mirach",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Mirach (beAnd).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Andromeda without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Mirach (beAnd) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "mirfak",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Mirfak (alPer).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Perseus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Mirfak (alPer) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "mirzam",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Mirzam (beCMa).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Canis Major without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Mirzam (beCMa) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "mizar",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Mizar (zeUMa).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Ursa Major without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Mizar (zeUMa) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "muphrid",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Muphrid (etBoo).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Boötes without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Muphrid (etBoo) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "naos",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Naos (zePup).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Puppis without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Naos (zePup) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "nashira",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Nashira (gaCap).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Capricornus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Nashira (gaCap) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "nunki",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Nunki (siSgr).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Sagittarius without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Nunki (siSgr) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "nusakan",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Nusakan (beCrB).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Corona Borealis without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Nusakan (beCrB) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "peacock",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Peacock (alPav).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Pavo without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Peacock (alPav) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "phact",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Phact (alCol).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Columba without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Phact (alCol) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "phecda",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Phecda (gaUMa).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Ursa Major without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Phecda (gaUMa) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "pherkad",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Pherkad (gaUMi).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Ursa Minor without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Pherkad (gaUMi) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "porrima",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Porrima (gaVir).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Virgo without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Porrima (gaVir) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "praesepe",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Praesepe (M44).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Cancer without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Praesepe (M44) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "propus",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Propus (etGem).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Gemini without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Propus (etGem) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "ras-elased-australis",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Ras Elased Australis (epLeo).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Leo without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Ras Elased Australis (epLeo) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "rasalas",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Rasalas (muLeo).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Leo without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Rasalas (muLeo) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "rasalgethi",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Rasalgethi (alHer).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Hercules without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Rasalgethi (alHer) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "rasalhague",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Rasalhague (alOph).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Ophiuchus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Rasalhague (alOph) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "rastaban",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Rastaban (beDra).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Draco without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Rastaban (beDra) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "rigel-kentaurus",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Rigel Kentaurus (alCen).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Centaurus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Rigel Kentaurus (alCen) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "rukbat",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Rukbat (alSgr).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Sagittarius without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Rukbat (alSgr) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "sabik",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Sabik (etOph).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Ophiuchus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Sabik (etOph) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "sadalmelik",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Sadalmelik (alAqr).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Aquarius without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Sadalmelik (alAqr) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "sadalsuud",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Sadalsuud (beAqr).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Aquarius without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Sadalsuud (beAqr) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "sadr",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Sadr (gaCyg).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Cygnus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Sadr (gaCyg) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "saiph",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Saiph (kaOri).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Orion without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Saiph (kaOri) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "sargas",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Sargas (thSco).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Scorpius without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Sargas (thSco) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "scheat",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Scheat (bePeg).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Pegasus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Scheat (bePeg) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "schedar",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Schedar (alCas).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Cassiopeia without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Schedar (alCas) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "seginus",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Seginus (gaBoo).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Boötes without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Seginus (gaBoo) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "shaula",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Shaula (laSco).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Scorpius without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Shaula (laSco) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "sheliak",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Sheliak (beLyr).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Lyra without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Sheliak (beLyr) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "sheratan",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Sheratan (beAri).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Aries without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Sheratan (beAri) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "skat",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Skat (deAqr).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Aquarius without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Skat (deAqr) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "suhail",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Suhail (laVel).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Vela without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Suhail (laVel) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "sulaphat",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Sulaphat (gaLyr).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Lyra without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Sulaphat (gaLyr) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "tarazed",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Tarazed (gaAql).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Aquila without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Tarazed (gaAql) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "terebellum",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Terebellum (omeSgr).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Sagittarius without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Terebellum (omeSgr) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "thuban",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Thuban (alDra).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Draco without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Thuban (alDra) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "unukalhai",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Unukalhai (alSer).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Serpens without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Unukalhai (alSer) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "vindemiatrix",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Vindemiatrix (epVir).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Virgo without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Vindemiatrix (epVir) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "wasat",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Wasat (deGem).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Gemini without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Wasat (deGem) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "wezen",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Wezen (deCMa).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Canis Major without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Wezen (deCMa) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "yed-posterior",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Yed Posterior (epOph).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Ophiuchus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Yed Posterior (epOph) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "yed-prior",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Yed Prior (deOph).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Ophiuchus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Yed Prior (deOph) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "zaniah",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Zaniah (etVir).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Virgo without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Zaniah (etVir) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "zaurak",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Zaurak (gaEri).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Eridanus without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Zaurak (gaEri) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "zavijava",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Zavijava (beVir).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Virgo without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Zavijava (beVir) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "zosma",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Zosma (deLeo).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Leo without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Zosma (deLeo) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "zuben-elakrab",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Zuben Elakrab (gaLib).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Libra without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Zuben Elakrab (gaLib) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   },
   {
     "id": "zubeneschamali",
-    "prompt": "Full-screen vertical phone wallpaper (9:16) for the fixed star Zubeneschamali (beLib).\nDeep midnight navy space background with indigo depth.\nClean-contour layered semi-illustrative geometric orbital rings and constellation-suggestion lines referencing Libra without literal sky-map clutter.\nA luminous ice-blue and electric-cyan core glow for the star, warm gold/yellow spark accents and one small gold delta motif.\nSoft stardust, high contrast, elegant Cosmographic brand look, no text, no watermark."
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Zubeneschamali (beLib) in the Neutral Cosmographic card design (Cosmos). Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. Double mystic frame: outer border + inner ornamental frame with Neutral corner sigils. See PROMPT_TEMPLATE.md § Neutral. Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
   }
 ]

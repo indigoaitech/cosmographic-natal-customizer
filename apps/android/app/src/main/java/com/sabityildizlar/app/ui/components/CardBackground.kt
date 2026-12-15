@@ -62,17 +62,18 @@ fun CardBackground(starId: String?, modifier: Modifier = Modifier) {
                     )
             )
         }
-        // Readability scrim
+        // Readability scrim — stronger mid/lower wash so framed art doesn't hide text
         Box(
             Modifier
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
                         listOf(
-                            Color(0xCC070B18),
-                            Color(0x66070B18),
-                            Color(0xB3070B18),
-                            Color(0xE6070B18)
+                            Color(0xD1070B18),
+                            Color(0x73070B18),
+                            Color(0x99070B18),
+                            Color(0xC2070B18),
+                            Color(0xEE070B18)
                         )
                     )
                 )

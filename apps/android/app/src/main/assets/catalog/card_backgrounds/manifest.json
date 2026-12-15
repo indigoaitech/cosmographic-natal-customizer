@@ -1,6 +1,22 @@
 {
   "count": 150,
   "mode": "procedural",
+  "version": "sign-frames-v2",
+  "bySign": {
+    "Aries": 0,
+    "Taurus": 1,
+    "Gemini": 6,
+    "Cancer": 5,
+    "Leo": 2,
+    "Virgo": 0,
+    "Libra": 2,
+    "Scorpio": 2,
+    "Sagittarius": 1,
+    "Capricorn": 1,
+    "Aquarius": 3,
+    "Pisces": 1,
+    "Neutral": 126
+  },
   "prompt_template": "tools/card-backgrounds/PROMPT_TEMPLATE.md",
   "stars": [
     "aldebaran",

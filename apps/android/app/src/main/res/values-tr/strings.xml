@@ -134,4 +134,10 @@
     <string name="unplaced_sign">Yerleşmemiş</string>
     <string name="card_basic_info">Temel bilgi</string>
     <string name="sigil_label">Sigil / doğa</string>
+
+    <string name="tap_for_details">Ayrıntı için dokun</string>
+    <string name="open_details">Ayrıntı</string>
+    <string name="back_to_card">← Kart</string>
+    <string name="random_tap_hint">Dokun: sonraki rastgele · Ayrıntı tam sayfayı açar</string>
+    <string name="swipe_hint_short">←→ yıldız · ↑↓ burç</string>
 </resources>

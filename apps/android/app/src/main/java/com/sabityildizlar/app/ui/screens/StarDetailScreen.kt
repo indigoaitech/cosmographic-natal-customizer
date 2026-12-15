@@ -1,9 +1,7 @@
 package com.sabityildizlar.app.ui.screens
 
-import android.content.Intent
-import android.net.Uri
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -16,14 +14,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -34,52 +28,50 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sabityildizlar.app.R
 import com.sabityildizlar.app.domain.ContentType
 import com.sabityildizlar.app.domain.LearningItem
+import com.sabityildizlar.app.domain.ZodiacSign
 import com.sabityildizlar.app.ui.components.CardBackground
 import com.sabityildizlar.app.ui.components.ZodiacStyle
 import com.sabityildizlar.app.ui.theme.CosmoGold
 import com.sabityildizlar.app.ui.theme.NeonCyan
 import com.sabityildizlar.app.ui.theme.NeonMint
-import com.sabityildizlar.app.ui.theme.NeonViolet
 import com.sabityildizlar.app.ui.theme.TextMuted
 import com.sabityildizlar.app.ui.theme.TextPrimary
-import com.sabityildizlar.app.ui.theme.WarningAmber
 import kotlin.math.abs
 
+/**
+ * Full-screen card face: name + sigils dominate.
+ * Normal mode: tap opens details. Random mode: tap = next card; use Details button for full page.
+ */
 @Composable
 fun StarDetailScreen(
     item: LearningItem?,
-    isFavorite: Boolean,
-    isLearned: Boolean,
-    isSpeaking: Boolean,
-    ttsMessage: String?,
     randomMode: Boolean = false,
-    onToggleFavorite: () -> Unit,
-    onToggleLearned: () -> Unit,
-    onListen: () -> Unit,
-    onStop: () -> Unit,
     onNextStar: (() -> Unit)? = null,
     onPrevStar: (() -> Unit)? = null,
     onNextSign: (() -> Unit)? = null,
     onPrevSign: (() -> Unit)? = null,
     onRandomTap: (() -> Unit)? = null,
     onRandomBack: (() -> Unit)? = null,
+    onOpenDetails: () -> Unit,
     onBack: () -> Unit
 ) {
-    val context = LocalContext.current
-    var showDetails by remember(item?.id) { mutableStateOf(false) }
     var dragAcc by remember { mutableStateOf(Offset.Zero) }
     val swipeThreshold = 90f
 
@@ -95,7 +87,6 @@ fun StarDetailScreen(
                         if (abs(dx) < swipeThreshold && abs(dy) < swipeThreshold) return@detectDragGestures
                         if (abs(dx) >= abs(dy)) {
                             if (randomMode) {
-                                // Only left→right returns to previous random card
                                 if (dx > 0) onRandomBack?.invoke()
                             } else {
                                 if (dx < 0) onNextStar?.invoke() else onPrevStar?.invoke()
@@ -113,8 +104,10 @@ fun StarDetailScreen(
             }
             .then(
                 if (randomMode && onRandomTap != null) {
-                    Modifier.clickable { onRandomTap() }
-                } else Modifier
+                    Modifier.clickable(role = Role.Button) { onRandomTap() }
+                } else {
+                    Modifier.clickable(role = Role.Button) { onOpenDetails() }
+                }
             )
     ) {
         CardBackground(starId = item?.id?.takeIf { item.contentType == ContentType.fixed_star })
@@ -124,292 +117,212 @@ fun StarDetailScreen(
                 .fillMaxSize()
                 .statusBarsPadding()
                 .navigationBarsPadding()
-                .padding(horizontal = 20.dp, vertical = 12.dp)
+                .padding(horizontal = 22.dp, vertical = 10.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                TextButton(onClick = { onStop(); onBack() }) {
+                TextButton(onClick = onBack) {
                     Text(stringResource(R.string.back), color = NeonCyan)
                 }
-                Text(
-                    stringResource(R.string.swipe_hint),
-                    color = TextMuted,
-                    style = MaterialTheme.typography.labelSmall,
-                    modifier = Modifier.weight(1f).padding(start = 8.dp),
-                    textAlign = TextAlign.End
-                )
+                if (randomMode) {
+                    // Clear separate path to details while tap advances random cards
+                    TextButton(onClick = onOpenDetails) {
+                        Text(
+                            stringResource(R.string.open_details),
+                            color = CosmoGold,
+                            style = MaterialTheme.typography.labelLarge
+                        )
+                    }
+                }
             }
 
             if (item == null) {
                 InfoBanner(stringResource(R.string.item_missing))
                 return@Column
             }
-
             if (!item.inCurrentList) {
                 InfoBanner(stringResource(R.string.not_in_list))
             }
 
-            Spacer(modifier = Modifier.weight(0.18f))
+            Spacer(modifier = Modifier.weight(0.22f))
 
-            // Hero name block
             val sigil = ZodiacStyle.natureSigil(item.natureText, item.symbol)
             val glyph = ZodiacStyle.glyph(item.sign)
             val element = ZodiacStyle.element(item.sign)
 
+            // --- Hero hierarchy: sigils + name first ---------------------------------
             Text(
                 text = sigil,
                 color = CosmoGold,
-                fontSize = 42.sp,
-                modifier = Modifier.align(Alignment.CenterHorizontally)
+                fontSize = 56.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
             )
+            Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = item.nameTr,
                 color = TextPrimary,
-                style = MaterialTheme.typography.displayLarge.copy(fontSize = 40.sp, lineHeight = 46.sp),
+                style = MaterialTheme.typography.displayLarge.copy(
+                    fontSize = 48.sp,
+                    lineHeight = 52.sp,
+                    fontWeight = FontWeight.Bold
+                ),
                 textAlign = TextAlign.Center,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
                     .fillMaxWidth()
                     .semantics { heading() }
             )
             Text(
                 text = item.nameAlt,
-                color = NeonCyan,
+                color = NeonCyan.copy(alpha = 0.85f),
                 style = MaterialTheme.typography.titleMedium,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
             )
 
+            Spacer(modifier = Modifier.height(22.dp))
+
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 16.dp),
+                modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(glyph, color = CosmoGold, fontSize = 34.sp)
-                Column(modifier = Modifier.padding(start = 12.dp)) {
+                Text(
+                    text = glyph,
+                    color = CosmoGold,
+                    fontSize = 52.sp,
+                    modifier = Modifier.padding(end = 14.dp)
+                )
+                Column(horizontalAlignment = Alignment.Start) {
                     Text(
-                        item.sign?.let { localizedSign(it) } ?: stringResource(R.string.unplaced_sign),
+                        text = item.sign?.let { localizedSign(it) }
+                            ?: stringResource(R.string.unplaced_sign),
                         color = TextPrimary,
-                        style = MaterialTheme.typography.titleMedium
+                        style = MaterialTheme.typography.headlineMedium.copy(fontSize = 26.sp)
                     )
                     element?.let {
-                        Text(stringResource(it.labelRes), color = NeonMint)
+                        Text(
+                            text = stringResource(it.labelRes),
+                            color = NeonMint,
+                            style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp)
+                        )
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(18.dp))
+            Spacer(modifier = Modifier.weight(0.28f))
 
-            Column(
+            // --- Subdued teaser (curiosity, not the focus) ---------------------------
+            val teaser = item.interpretation
+                ?: item.interpretationNote
+                ?: item.positionLabel
+            Text(
+                text = teaser.take(90) + if (teaser.length > 90) "…" else "",
+                color = TextMuted.copy(alpha = 0.72f),
+                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp, lineHeight = 18.sp),
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(Color(0x66121A33), RoundedCornerShape(16.dp))
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text(stringResource(R.string.card_basic_info), color = NeonCyan)
+                    .padding(horizontal = 12.dp)
+            )
+
+            if (item.positionLabel.isNotBlank() && item.interpretation != null) {
                 Text(
-                    when (item.contentType) {
-                        ContentType.fixed_star -> stringResource(R.string.content_fixed_star)
-                        ContentType.nakshatra -> stringResource(R.string.content_nakshatra)
-                        ContentType.comparative -> stringResource(R.string.content_comparative)
-                    },
-                    color = NeonMint
+                    text = item.positionLabel,
+                    color = TextMuted.copy(alpha = 0.55f),
+                    style = MaterialTheme.typography.labelSmall,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp)
                 )
-                Text(item.positionLabel, color = TextPrimary)
-                item.secondaryLabel?.let { Text(it, color = TextMuted) }
-                item.bayerFlamsteed?.let {
-                    Text(stringResource(R.string.bayer, it), color = TextMuted)
-                }
+            }
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            // Subtle tap affordance (glow chip) — not competing with the hero
+            if (!randomMode) {
+                TapHintGlow(
+                    label = stringResource(R.string.tap_for_details),
+                    modifier = Modifier.align(Alignment.CenterHorizontally)
+                )
+            } else {
                 Text(
-                    stringResource(R.string.sigil_label) + ": " +
-                        (item.symbol ?: item.natureText ?: stringResource(R.string.symbol_unverified)),
-                    color = TextMuted
-                )
-                val blurb = item.interpretation
-                    ?: item.interpretationNote
-                    ?: stringResource(R.string.content_unverified_short)
-                Text(
-                    blurb.take(220) + if (blurb.length > 220) "…" else "",
-                    color = TextPrimary,
-                    style = MaterialTheme.typography.bodyLarge
+                    text = stringResource(R.string.random_tap_hint),
+                    color = TextMuted.copy(alpha = 0.65f),
+                    style = MaterialTheme.typography.labelSmall,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
                 )
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
-
-            TextButton(onClick = { showDetails = !showDetails }) {
-                Text(
-                    if (showDetails) stringResource(R.string.dismiss) else stringResource(R.string.more_info),
-                    color = CosmoGold
-                )
-            }
-
-            AnimatedVisibility(visible = showDetails) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(280.dp)
-                        .verticalScroll(rememberScrollState())
-                        .padding(bottom = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    DetailBlock(
-                        stringResource(R.string.short_intro),
-                        item.interpretation
-                            ?: (stringResource(R.string.source_pending) + " / " + stringResource(R.string.unverified))
-                    )
-                    DetailBlock(
-                        stringResource(R.string.interp_note),
-                        listOfNotNull(item.interpretationNote, stringResource(R.string.interp_symbolic))
-                            .joinToString(" ")
-                    )
-                    item.interpretationDifferences?.let {
-                        DetailBlock(stringResource(R.string.interp_diff), it)
-                    }
-                    if (item.contentType == ContentType.fixed_star) {
-                        DetailBlock(
-                            stringResource(R.string.nature_label),
-                            item.natureText ?: stringResource(R.string.source_pending)
-                        )
-                    }
-                    if (item.keywords.isNotEmpty()) {
-                        DetailBlock(stringResource(R.string.keywords), item.keywords.joinToString(" · "))
-                    }
-                    DetailBlock(
-                        stringResource(R.string.mythology),
-                        item.mythology ?: stringResource(R.string.unverified)
-                    )
-                    DetailBlock(
-                        stringResource(R.string.sources),
-                        if (item.sources.isEmpty()) stringResource(R.string.source_pending)
-                        else item.sources.joinToString("\n") { src ->
-                            buildString {
-                                append("• ${src.title}")
-                                src.tradition?.let { append(" [$it]") }
-                                src.notes?.let { append(" — $it") }
-                            }
-                        }
-                    )
-                    DetailBlock(stringResource(R.string.data_confidence), item.dataConfidence)
-                    Text(
-                        stringResource(
-                            R.string.verification_line,
-                            item.verificationStatus.toString(),
-                            item.lastUpdated ?: "—"
-                        ),
-                        color = TextMuted
-                    )
-                    val links = buildList {
-                        addAll(item.externalLinks)
-                        item.sources.mapNotNull { s ->
-                            s.url?.let { url -> com.sabityildizlar.app.domain.ExternalLink(s.title, url) }
-                        }.forEach { add(it) }
-                    }.distinctBy { it.url }
-                    if (links.isNotEmpty()) {
-                        Text(stringResource(R.string.external_links_offline), color = TextMuted)
-                        links.forEach { link ->
-                            TextButton(onClick = {
-                                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link.url)))
-                            }) { Text(link.label, color = NeonMint) }
-                        }
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.weight(0.08f))
-
-            ttsMessage?.let { Text(it, color = WarningAmber, modifier = Modifier.padding(bottom = 4.dp)) }
-
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(
-                    selected = isLearned,
-                    onClick = onToggleLearned,
-                    label = {
-                        Text(
-                            if (isLearned) stringResource(R.string.mark_learned_done)
-                            else stringResource(R.string.mark_learned)
-                        )
-                    },
-                    colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = NeonMint.copy(alpha = 0.3f),
-                        labelColor = TextPrimary
-                    )
-                )
-                FilterChip(
-                    selected = isFavorite,
-                    onClick = onToggleFavorite,
-                    label = {
-                        Text(
-                            if (isFavorite) stringResource(R.string.favorite_done)
-                            else stringResource(R.string.favorite)
-                        )
-                    },
-                    colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = NeonViolet.copy(alpha = 0.3f),
-                        labelColor = TextPrimary
-                    )
-                )
-            }
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 8.dp)
-            ) {
-                Button(
-                    onClick = { if (isSpeaking) onStop() else onListen() },
-                    modifier = Modifier.weight(1f),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = NeonCyan.copy(alpha = 0.25f),
-                        contentColor = TextPrimary
-                    )
-                ) {
-                    Text(if (isSpeaking) stringResource(R.string.stop) else stringResource(R.string.listen))
-                }
-                if (randomMode && onRandomTap != null) {
-                    Button(
-                        onClick = { onStop(); onRandomTap() },
-                        modifier = Modifier.weight(1f),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = CosmoGold.copy(alpha = 0.28f),
-                            contentColor = TextPrimary
-                        )
-                    ) {
-                        Text(stringResource(R.string.another_star))
-                    }
-                }
-            }
+            Spacer(modifier = Modifier.height(12.dp))
+            Text(
+                text = stringResource(R.string.swipe_hint_short),
+                color = TextMuted.copy(alpha = 0.45f),
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(modifier = Modifier.height(8.dp))
         }
     }
 }
 
 @Composable
-private fun DetailBlock(title: String, body: String) {
-    Column {
-        Text(title, color = NeonCyan)
-        Text(body, color = TextPrimary, modifier = Modifier.padding(top = 2.dp))
+private fun TapHintGlow(label: String, modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier
+            .shadow(10.dp, CircleShape, ambientColor = CosmoGold.copy(alpha = 0.45f), spotColor = NeonCyan.copy(alpha = 0.4f))
+            .background(
+                brush = Brush.radialGradient(
+                    colors = listOf(
+                        CosmoGold.copy(alpha = 0.22f),
+                        NeonCyan.copy(alpha = 0.10f),
+                        Color.Transparent
+                    )
+                ),
+                shape = RoundedCornerShape(24.dp)
+            )
+            .border(1.dp, CosmoGold.copy(alpha = 0.35f), RoundedCornerShape(24.dp))
+            .padding(horizontal = 18.dp, vertical = 8.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(
+                modifier = Modifier
+                    .size(7.dp)
+                    .background(CosmoGold.copy(alpha = 0.85f), CircleShape)
+            )
+            Text(
+                text = label,
+                color = TextPrimary.copy(alpha = 0.82f),
+                style = MaterialTheme.typography.labelMedium
+            )
+        }
     }
 }
 
 @Composable
-private fun localizedSign(sign: com.sabityildizlar.app.domain.ZodiacSign): String {
-    return stringResource(
-        when (sign) {
-            com.sabityildizlar.app.domain.ZodiacSign.Aries -> R.string.sign_aries
-            com.sabityildizlar.app.domain.ZodiacSign.Taurus -> R.string.sign_taurus
-            com.sabityildizlar.app.domain.ZodiacSign.Gemini -> R.string.sign_gemini
-            com.sabityildizlar.app.domain.ZodiacSign.Cancer -> R.string.sign_cancer
-            com.sabityildizlar.app.domain.ZodiacSign.Leo -> R.string.sign_leo
-            com.sabityildizlar.app.domain.ZodiacSign.Virgo -> R.string.sign_virgo
-            com.sabityildizlar.app.domain.ZodiacSign.Libra -> R.string.sign_libra
-            com.sabityildizlar.app.domain.ZodiacSign.Scorpio -> R.string.sign_scorpio
-            com.sabityildizlar.app.domain.ZodiacSign.Sagittarius -> R.string.sign_sagittarius
-            com.sabityildizlar.app.domain.ZodiacSign.Capricorn -> R.string.sign_capricorn
-            com.sabityildizlar.app.domain.ZodiacSign.Aquarius -> R.string.sign_aquarius
-            com.sabityildizlar.app.domain.ZodiacSign.Pisces -> R.string.sign_pisces
-        }
-    )
-}
+private fun localizedSign(sign: ZodiacSign): String = stringResource(
+    when (sign) {
+        ZodiacSign.Aries -> R.string.sign_aries
+        ZodiacSign.Taurus -> R.string.sign_taurus
+        ZodiacSign.Gemini -> R.string.sign_gemini
+        ZodiacSign.Cancer -> R.string.sign_cancer
+        ZodiacSign.Leo -> R.string.sign_leo
+        ZodiacSign.Virgo -> R.string.sign_virgo
+        ZodiacSign.Libra -> R.string.sign_libra
+        ZodiacSign.Scorpio -> R.string.sign_scorpio
+        ZodiacSign.Sagittarius -> R.string.sign_sagittarius
+        ZodiacSign.Capricorn -> R.string.sign_capricorn
+        ZodiacSign.Aquarius -> R.string.sign_aquarius
+        ZodiacSign.Pisces -> R.string.sign_pisces
+    }
+)
