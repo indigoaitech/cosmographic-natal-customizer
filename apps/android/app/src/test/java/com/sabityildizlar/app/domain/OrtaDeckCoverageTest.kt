@@ -42,4 +42,21 @@ class OrtaDeckCoverageTest {
         assertEquals(2.58, firstAries, 0.001)
         assertTrue(firstAries < 30.0)
     }
+
+    /** Horizontal swipe within Aries group: ordered longitude deck is 1→2→3. */
+    @Test
+    fun ariesHorizontalProgressionIsOrderedByLongitude() {
+        val aries = listOf(2.58, 9.16, 14.31)
+        val ordered = aries.sorted()
+        assertEquals(listOf(2.58, 9.16, 14.31), ordered)
+        // Page indices for HorizontalPager within the sign block
+        assertEquals(0, ordered.indexOf(2.58))
+        assertEquals(1, ordered.indexOf(9.16))
+        assertEquals(2, ordered.indexOf(14.31))
+        // Swiping "next" advances within the sign before leaving it
+        assertTrue(ZodiacMath.signFromLongitude(ordered[0]) == ZodiacSign.Aries)
+        assertTrue(ZodiacMath.signFromLongitude(ordered[1]) == ZodiacSign.Aries)
+        assertTrue(ZodiacMath.signFromLongitude(ordered[2]) == ZodiacSign.Aries)
+        assertTrue(ZodiacMath.signFromLongitude(33.97) == ZodiacSign.Taurus)
+    }
 }

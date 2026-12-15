@@ -5,7 +5,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,7 +32,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -40,10 +40,11 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
@@ -56,6 +57,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sabityildizlar.app.R
@@ -78,8 +80,10 @@ import kotlin.math.abs
 /**
  * Full-screen learning card — reference-model layout.
  *
- * Sequential: swipe left = next star, right = previous; swipe up = next sign’s first card,
- * down = previous sign’s first card. Random: ↔ only among random picks; ↕ disabled.
+ * Sequential: HorizontalPager owns ↔ (next/prev star in ordered deck).
+ * Vertical-only gesture detector owns ↕ (adjacent sign’s first card).
+ * Random: ↔ among random picks; ↕ disabled. Overscroll at history ends loads next/prev pick.
+ * Tap (clickable, no drag conflict) opens details.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -120,7 +124,7 @@ fun StarDetailScreen(
     }
     val pagerState = rememberPagerState(initialPage = startIndex, pageCount = { deck.size })
 
-    LaunchedEffect(pagerState, deck) {
+    LaunchedEffect(pagerState) {
         snapshotFlow { pagerState.currentPage }
             .distinctUntilChanged()
             .collect { page ->
@@ -130,9 +134,28 @@ fun StarDetailScreen(
             }
     }
 
-    LaunchedEffect(deck, initialId) {
-        val idx = deck.indexOfFirst { it.id == initialId }.takeIf { it >= 0 } ?: return@LaunchedEffect
-        if (pagerState.currentPage != idx) pagerState.scrollToPage(idx)
+    // Sync only when the caller forces a new id (list change / random toggle),
+    // not on every page-changed echo — that would fight the pager mid-swipe.
+    LaunchedEffect(initialId, deck.size, randomMode) {
+        val idx = deck.indexOfFirst { it.id == initialId }
+        if (idx >= 0 && abs(pagerState.currentPage - idx) > 0 && !pagerState.isScrollInProgress) {
+            pagerState.scrollToPage(idx)
+        }
+    }
+
+    // Random: overscroll past first/last page loads a new pick
+    val edgeScroll = remember(randomMode, onRandomNext, onRandomBack) {
+        object : NestedScrollConnection {
+            override suspend fun onPostFling(consumed: Velocity, available: Velocity): Velocity {
+                if (!randomMode) return Velocity.Zero
+                if (available.x < -400f && pagerState.currentPage >= deck.lastIndex) {
+                    onRandomNext?.invoke()
+                } else if (available.x > 400f && pagerState.currentPage <= 0) {
+                    onRandomBack?.invoke()
+                }
+                return Velocity.Zero
+            }
+        }
     }
 
     Column(
@@ -140,7 +163,6 @@ fun StarDetailScreen(
             .fillMaxSize()
             .background(Color(0xFF05080F))
     ) {
-        // TOP ONLY: catalog switcher + tiny random pulse
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -159,10 +181,7 @@ fun StarDetailScreen(
                         selected = list.id == selectedListId,
                         onClick = { onSelectList(list.id) },
                         label = {
-                            Text(
-                                list.shortLabel,
-                                style = MaterialTheme.typography.labelMedium
-                            )
+                            Text(list.shortLabel, style = MaterialTheme.typography.labelMedium)
                         },
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = CosmoGold.copy(alpha = 0.28f),
@@ -186,7 +205,8 @@ fun StarDetailScreen(
                 .weight(1f)
                 .fillMaxWidth()
                 .navigationBarsPadding()
-                .padding(horizontal = 10.dp, vertical = 4.dp),
+                .padding(horizontal = 10.dp, vertical = 4.dp)
+                .nestedScroll(edgeScroll),
             key = { deck[it].id },
             userScrollEnabled = true
         ) { page ->
@@ -200,10 +220,6 @@ fun StarDetailScreen(
                 cardNumber = page + 1,
                 preloadIds = preload,
                 onOpenDetails = { onOpenDetails(item.id) },
-                atRandomStart = randomMode && page <= 0,
-                atRandomEnd = randomMode && page >= deck.lastIndex,
-                onRandomEdgeNext = onRandomNext,
-                onRandomEdgeBack = onRandomBack,
                 verticalSwipe = if (!randomMode) {
                     { deltaSign ->
                         val target = neighborSignIndex(deck, page, deltaSign)
@@ -221,13 +237,9 @@ private fun ReferenceCardFace(
     cardNumber: Int,
     preloadIds: List<String>,
     onOpenDetails: () -> Unit,
-    atRandomStart: Boolean,
-    atRandomEnd: Boolean,
-    onRandomEdgeNext: (() -> Unit)?,
-    onRandomEdgeBack: (() -> Unit)?,
     verticalSwipe: ((Int) -> Unit)?
 ) {
-    var dragAcc by remember { mutableStateOf(Offset.Zero) }
+    var dragY by remember { mutableFloatStateOf(0f) }
     val sigil = ZodiacStyle.natureSigil(item.natureText, item.symbol)
     val glyph = ZodiacStyle.glyph(item.sign)
     val fullTeaser = item.interpretation ?: item.interpretationNote ?: item.positionLabel
@@ -244,36 +256,29 @@ private fun ReferenceCardFace(
                 )
             )
             .semantics { contentDescription = cardCd }
-            .pointerInput(item.id, atRandomStart, atRandomEnd) {
-                detectDragGestures(
-                    onDragEnd = {
-                        val dy = dragAcc.y
-                        val dx = dragAcc.x
-                        dragAcc = Offset.Zero
-                        if (verticalSwipe != null && abs(dy) > abs(dx) && abs(dy) > 90f) {
-                            verticalSwipe(if (dy < 0) +1 else -1)
-                        } else if (abs(dx) > abs(dy) && abs(dx) > 100f) {
-                            // At random history edges, load next/prev pick
-                            if (dx < 0 && atRandomEnd) onRandomEdgeNext?.invoke()
-                            if (dx > 0 && atRandomStart) onRandomEdgeBack?.invoke()
-                        }
-                    },
-                    onDragCancel = { dragAcc = Offset.Zero },
-                    onDrag = { change, a ->
-                        dragAcc += a
-                        // Consume only clearly-vertical moves so HorizontalPager keeps ↔
-                        if (verticalSwipe != null &&
-                            abs(dragAcc.y) > abs(dragAcc.x) * 1.35f &&
-                            abs(dragAcc.y) > 28f
-                        ) {
-                            change.consume()
-                        }
+            // Vertical-only detector — does NOT claim horizontal, so HorizontalPager keeps ↔
+            .then(
+                if (verticalSwipe != null) {
+                    Modifier.pointerInput(item.id) {
+                        detectVerticalDragGestures(
+                            onDragEnd = {
+                                val dy = dragY
+                                dragY = 0f
+                                if (abs(dy) > 90f) {
+                                    verticalSwipe(if (dy < 0) +1 else -1)
+                                }
+                            },
+                            onDragCancel = { dragY = 0f },
+                            onVerticalDrag = { change, amount ->
+                                dragY += amount
+                                change.consume()
+                            }
+                        )
                     }
-                )
-            }
+                } else Modifier
+            )
             .clickable(role = Role.Button, onClick = onOpenDetails)
     ) {
-        // Soft mystic wash behind frame
         CardBackground(
             starId = item.id.takeIf { item.contentType == ContentType.fixed_star },
             preloadIds = preloadIds,
@@ -288,7 +293,6 @@ private fun ReferenceCardFace(
                 .padding(horizontal = 34.dp, vertical = 36.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Top: left glyph · number badge · right glyph
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -297,37 +301,36 @@ private fun ReferenceCardFace(
                 Text(
                     text = sigil,
                     color = CosmoGold,
-                    fontSize = 28.sp,
-                    modifier = Modifier.width(40.dp),
+                    fontSize = 30.sp,
+                    modifier = Modifier.width(44.dp),
                     textAlign = TextAlign.Center
                 )
                 NumberBadge(cardNumber)
+                // Prominent zodiac glyph
                 Text(
                     text = glyph,
                     color = CosmoGold,
-                    fontSize = 28.sp,
-                    modifier = Modifier.width(40.dp),
+                    fontSize = 40.sp,
+                    modifier = Modifier.width(48.dp),
                     textAlign = TextAlign.Center
                 )
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
-            // Central illustration panel
             Box(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
                     .padding(vertical = 4.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .border(1.dp, CosmoGold.copy(alpha = 0.35f), RoundedCornerShape(16.dp))
+                    .border(1.dp, CosmoGold.copy(alpha = 0.4f), RoundedCornerShape(16.dp))
             ) {
                 CardBackground(
                     starId = item.id.takeIf { item.contentType == ContentType.fixed_star },
                     preloadIds = emptyList(),
                     modifier = Modifier.fillMaxSize()
                 )
-                // Gentle vignette so art reads as a panel
                 Box(
                     Modifier
                         .fillMaxSize()
@@ -340,9 +343,8 @@ private fun ReferenceCardFace(
                 )
             }
 
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
-            // Big gold title
             Text(
                 text = item.nameTr.uppercase(),
                 color = CosmoGold,
@@ -372,7 +374,6 @@ private fun ReferenceCardFace(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Short body / hap info
             Text(
                 text = teaser,
                 color = TextPrimary.copy(alpha = 0.88f),

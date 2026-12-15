@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Generate Cosmographic per-zodiac-sign card backgrounds for each fixed star.
+"""Generate Cosmographic v3.5 fixed-star card backgrounds.
 
-Each of the 12 signs (+ Neutral) has a distinct frame/motif family in the
-Cosmographic palette. Stars with tropical longitude use their sign design;
-stars without longitude use Neutral. Within a family, star-id seed adds
-small variation so cards are not pixel-clones.
+Raydium/Solana-inspired deep indigo + ice blue + neon accents.
+Central hero: distinct icosahedron / stellated polyhedra per star.
+Natal-chart rings + prominent zodiac glyph; 12 element atmospheres.
 """
 
 from __future__ import annotations
@@ -25,22 +24,24 @@ CATALOG = REPO / "apps/android/app/src/main/assets/catalog/learning_content.json
 OUT_DIR = REPO / "apps/android/app/src/main/assets/catalog/card_backgrounds"
 PROMPT_PATH = Path(__file__).with_name("PROMPT_TEMPLATE.md")
 
-NAVY = (7, 11, 24)
-NAVY2 = (13, 20, 48)
+# Raydium / Cosmographic palette
+NAVY = (6, 8, 22)
+DEEP_INDIGO = (18, 12, 48)
 INDIGO = (49, 46, 129)
-INDIGO2 = (67, 56, 202)
+INDIGO2 = (88, 72, 210)
+VIOLET = (124, 58, 237)
 CYAN = (34, 211, 238)
 ICE = (125, 211, 252)
+NEON = (56, 189, 248)
+NEON2 = (167, 139, 250)
 GOLD = (251, 191, 36)
-GOLD2 = (245, 158, 11)
-STAR_WHITE = (232, 238, 255)
-# Brighter sign accents (still Cosmographic; break monochrome neon)
-CORAL = (251, 113, 133)      # rose for contrast frames
-APRICOT = (253, 186, 116)    # warm light
+STAR_WHITE = (236, 242, 255)
+CORAL = (251, 113, 133)
+APRICOT = (253, 186, 116)
 MINT = (110, 231, 183)
 LILAC = (196, 181, 253)
-SKY = (56, 189, 248)
 AMBER = (252, 211, 77)
+EMERALD = (52, 211, 153)
 
 W, H = 720, 1280
 SIGNS = [
@@ -54,11 +55,22 @@ ELEMENTS = {
     "Cancer": "Water", "Scorpio": "Water", "Pisces": "Water",
     "Neutral": "Cosmos",
 }
-GLYPHS = {
-    "Aries": "♈", "Taurus": "♉", "Gemini": "♊", "Cancer": "♋",
-    "Leo": "♌", "Virgo": "♍", "Libra": "♎", "Scorpio": "♏",
-    "Sagittarius": "♐", "Capricorn": "♑", "Aquarius": "♒", "Pisces": "♓",
-    "Neutral": "✧",
+
+# Element atmospheres: (wash primary, wash secondary, neon accent, rim)
+ATMOSPHERE = {
+    "Aries": (CORAL, APRICOT, AMBER, (255, 90, 70)),
+    "Taurus": (EMERALD, MINT, GOLD, (80, 200, 140)),
+    "Gemini": (NEON, LILAC, ICE, (90, 200, 255)),
+    "Cancer": (ICE, CYAN, LILAC, (160, 220, 255)),
+    "Leo": (AMBER, APRICOT, GOLD, (255, 180, 60)),
+    "Virgo": (MINT, ICE, EMERALD, (140, 230, 190)),
+    "Libra": (LILAC, ICE, GOLD, (200, 180, 255)),
+    "Scorpio": (VIOLET, CORAL, NEON2, (180, 60, 140)),
+    "Sagittarius": (APRICOT, GOLD, NEON, (255, 140, 80)),
+    "Capricorn": (EMERALD, INDIGO2, APRICOT, (100, 160, 140)),
+    "Aquarius": (CYAN, NEON, LILAC, (60, 200, 255)),
+    "Pisces": (LILAC, CYAN, MINT, (160, 140, 255)),
+    "Neutral": (CYAN, NEON2, GOLD, (100, 180, 255)),
 }
 
 
@@ -85,7 +97,7 @@ def lerp(a, b, t):
     return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
 
-def mute(color, toward=NAVY2, amount=0.45):
+def mute(color, toward=NAVY, amount=0.45):
     return lerp(toward, color, 1.0 - amount)
 
 
@@ -96,68 +108,68 @@ def sign_from_longitude(lon: float | None) -> str:
     return SIGNS[int(n // 30.0)]
 
 
-SIGN_TINT = {
-    "Aries": APRICOT,
-    "Taurus": lerp(AMBER, MINT, 0.35),
-    "Gemini": SKY,
-    "Cancer": ICE,
-    "Leo": AMBER,
-    "Virgo": lerp(MINT, ICE, 0.4),
-    "Libra": lerp(SKY, LILAC, 0.35),
-    "Scorpio": lerp(CORAL, INDIGO2, 0.45),
-    "Sagittarius": lerp(APRICOT, GOLD, 0.5),
-    "Capricorn": lerp(MINT, INDIGO, 0.4),
-    "Aquarius": SKY,
-    "Pisces": lerp(LILAC, CYAN, 0.45),
-    "Neutral": CYAN,
-}
-
-# Contrasting frame pairs: (outer accent, inner secondary)
-SIGN_FRAME = {
-    "Aries": (CORAL, AMBER),
-    "Taurus": (MINT, GOLD),
-    "Gemini": (SKY, LILAC),
-    "Cancer": (ICE, CORAL),
-    "Leo": (AMBER, CORAL),
-    "Virgo": (MINT, SKY),
-    "Libra": (LILAC, GOLD),
-    "Scorpio": (CORAL, ICE),
-    "Sagittarius": (APRICOT, SKY),
-    "Capricorn": (MINT, APRICOT),
-    "Aquarius": (SKY, AMBER),
-    "Pisces": (LILAC, MINT),
-    "Neutral": (GOLD, CYAN),
-}
-
-
-def paint_base(draw: ImageDraw.ImageDraw, sign: str, rand):
-    """Brighter per-sign wash on Cosmographic navy — readable, not monochrome neon."""
-    tint = SIGN_TINT.get(sign, CYAN)
+def paint_atmosphere(draw: ImageDraw.ImageDraw, sign: str, rand):
+    """Deep indigo base with Raydium-style ice/neon wash themed by element."""
+    p, s, neon, _ = ATMOSPHERE.get(sign, ATMOSPHERE["Neutral"])
     for y in range(H):
         t = y / (H - 1)
-        c = lerp(NAVY, NAVY2, t * 0.7 + 0.08 * math.sin(t * math.pi))
-        mid = math.sin(t * math.pi)
-        # Lift mid-field brightness for sign identity
-        c = lerp(c, tint, 0.22 * mid + 0.06 * rand())
-        c = lerp(c, STAR_WHITE, 0.04 * mid)
+        # Vertical depth: deep indigo → navy → slight ice glow mid
+        c = lerp(DEEP_INDIGO, NAVY, t * 0.55 + 0.1 * math.sin(t * math.pi * 2))
+        mid = math.sin(t * math.pi) ** 1.2
+        c = lerp(c, INDIGO, 0.35 * mid)
+        c = lerp(c, p, 0.18 * mid + 0.04 * rand())
+        c = lerp(c, s, 0.10 * mid)
+        # Neon horizon band
+        band = math.exp(-((t - 0.42) ** 2) / 0.018)
+        c = lerp(c, neon, 0.12 * band)
         draw.line([(0, y), (W, y)], fill=c)
 
+    # Soft radial neon bloom (center-upper)
+    cx, cy = W // 2, int(H * 0.38)
+    for r in range(280, 40, -12):
+        a = 0.04 * (1 - r / 280)
+        col = mute(neon, toward=DEEP_INDIGO, amount=1 - a)
+        draw.ellipse([cx - r, cy - r, cx + r, cy + r], outline=col)
 
-def add_stardust(img: Image.Image, rand, randint, n: int = 140):
+
+def add_aurora(img: Image.Image, sign: str, rand, randint):
+    """Diagonal neon ribbons — Raydium liquidity feel."""
+    _, _, neon, rim = ATMOSPHERE.get(sign, ATMOSPHERE["Neutral"])
+    overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    od = ImageDraw.Draw(overlay)
+    for i in range(5):
+        y0 = randint(120, H - 200)
+        amp = randint(40, 90)
+        phase = rand() * math.pi * 2
+        pts = []
+        for x in range(0, W, 8):
+            yy = y0 + int(amp * math.sin(x / 90 + phase + i))
+            pts.append((x, yy))
+        col = (*lerp(neon, rim, i / 5), 28 + i * 8)
+        if len(pts) > 2:
+            od.line(pts, fill=col, width=3 + (i % 2))
+    soft = overlay.filter(ImageFilter.GaussianBlur(6))
+    composed = Image.alpha_composite(img.convert("RGBA"), soft).convert("RGB")
+    img.paste(composed)
+
+
+def add_stardust(img: Image.Image, rand, randint, n: int = 160):
     px = img.load()
     for _ in range(n):
-        x, y = randint(40, W - 41), randint(60, H - 61)
-        bright = randint(120, 240)
-        a = randint(35, 140)
-        r = STAR_WHITE[0] * a // 255
-        g = STAR_WHITE[1] * a // 255
-        b = STAR_WHITE[2] * a // 255
+        x, y = randint(30, W - 31), randint(50, H - 51)
+        bright = randint(140, 255)
+        a = randint(40, 160)
+        neonish = rand() > 0.7
+        base = CYAN if neonish else STAR_WHITE
+        r = base[0] * a // 255
+        g = base[1] * a // 255
+        b = base[2] * a // 255
         for dx in (-1, 0, 1):
             for dy in (-1, 0, 1):
                 xx, yy = x + dx, y + dy
                 if 0 <= xx < W and 0 <= yy < H:
                     o = px[xx, yy]
-                    f = 0.3 if dx or dy else 1.0
+                    f = 0.35 if dx or dy else 1.0
                     px[xx, yy] = (
                         min(255, int(o[0] + r * f * bright / 255)),
                         min(255, int(o[1] + g * f * bright / 255)),
@@ -165,333 +177,324 @@ def add_stardust(img: Image.Image, rand, randint, n: int = 140):
                     )
 
 
-def draw_double_frame(draw: ImageDraw.ImageDraw, accent=GOLD, secondary=CYAN):
-    """Outer border + inner frame — contrasting pair for card/frame separation."""
-    m1 = 18
-    draw.rectangle([m1, m1, W - 1 - m1, H - 1 - m1], outline=mute(accent, amount=0.05), width=3)
-    draw.rectangle([m1 + 4, m1 + 4, W - 5 - m1, H - 5 - m1], outline=mute(secondary, amount=0.2), width=1)
-    m2 = 42
-    draw.rectangle([m2, m2, W - 1 - m2, H - 1 - m2], outline=mute(secondary, amount=0.12), width=2)
-    draw.rectangle([m2 + 5, m2 + 5, W - 6 - m2, H - 6 - m2], outline=mute(accent, amount=0.28), width=1)
+# ---------- Icosahedron / stellations ----------
+
+def _rotate(p, ax, ay, az):
+    x, y, z = p
+    # Rx
+    cos, sin = math.cos(ax), math.sin(ax)
+    y, z = y * cos - z * sin, y * sin + z * cos
+    # Ry
+    cos, sin = math.cos(ay), math.sin(ay)
+    x, z = x * cos + z * sin, -x * sin + z * cos
+    # Rz
+    cos, sin = math.cos(az), math.sin(az)
+    x, y = x * cos - y * sin, x * sin + y * cos
+    return (x, y, z)
 
 
-def corner_delta(draw, x, y, size, fill=GOLD, flip_x=1, flip_y=1):
-    pts = [
-        (x, y),
-        (x + flip_x * size, y),
-        (x, y + flip_y * size),
-    ]
-    draw.polygon(pts, outline=fill)
-    draw.line([(x + flip_x * 4, y + flip_y * 4), (x + flip_x * (size - 6), y + flip_y * 4)], fill=fill, width=1)
-    draw.line([(x + flip_x * 4, y + flip_y * 4), (x + flip_x * 4, y + flip_y * (size - 6))], fill=fill, width=1)
+def icosahedron_verts():
+    """Regular icosahedron vertices (golden ratio)."""
+    phi = (1 + math.sqrt(5)) / 2
+    verts = []
+    for i in (-1, 1):
+        for j in (-1, 1):
+            verts.append((0, i, j * phi))
+            verts.append((i, j * phi, 0))
+            verts.append((j * phi, 0, i))
+    # normalize
+    return [(x / math.sqrt(x * x + y * y + z * z),
+             y / math.sqrt(x * x + y * y + z * z),
+             z / math.sqrt(x * x + y * y + z * z)) for x, y, z in verts]
 
 
-def corner_arc(draw, x, y, r, start, end, fill=CYAN):
-    draw.arc([x - r, y - r, x + r, y + r], start=start, end=end, fill=fill, width=2)
+def stellation_verts(variant: int):
+    """Distinct stellate forms derived from icosahedron."""
+    base = icosahedron_verts()
+    if variant == 0:
+        # classic icosa
+        return base, 1.0
+    if variant == 1:
+        # great stellated: push verts outward along radial
+        return [(1.55 * x, 1.55 * y, 1.55 * z) for x, y, z in base], 0.85
+    if variant == 2:
+        # dual-ish: mid-edge spikes (dodeca feel)
+        spikes = []
+        for i, a in enumerate(base):
+            for b in base[i + 1:]:
+                d = sum((a[k] - b[k]) ** 2 for k in range(3))
+                if 0.8 < d < 1.4:  # edge-ish
+                    m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2)
+                    n = math.sqrt(sum(c * c for c in m)) or 1
+                    spikes.append((1.8 * m[0] / n, 1.8 * m[1] / n, 1.8 * m[2] / n))
+        return base + spikes[:20], 0.9
+    if variant == 3:
+        # star tetrahedron feel: tetra subset + dual
+        idxs = [0, 2, 5, 7, 9, 11]
+        tetra = [base[i % len(base)] for i in idxs]
+        dual = [(-x, -y, -z) for x, y, z in tetra]
+        return [(1.4 * x, 1.4 * y, 1.4 * z) for x, y, z in tetra + dual], 1.05
+    if variant == 4:
+        # elongated stellate
+        return [(x * 1.2, y * 1.7, z * 1.2) for x, y, z in base], 0.95
+    # variant 5+: compound / crystalline
+    extra = []
+    for x, y, z in base:
+        extra.append((1.35 * x, 1.35 * y, 1.35 * z))
+        extra.append((0.55 * x, 0.55 * y, 0.55 * z))
+    return base + extra, 0.88
 
 
-def draw_corners(draw: ImageDraw.ImageDraw, sign: str):
-    """Distinct corner ornaments per sign."""
-    s = 28
-    inset = 22
+def project(p, cx, cy, scale, perspective=2.8):
+    x, y, z = p
+    f = perspective / (perspective + z + 1.2)
+    return (cx + x * scale * f, cy + y * scale * f, z)
+
+
+def draw_icosa_stellation(draw, cx, cy, scale, variant, accent, neon, rand, randint):
+    """Central geometric hero — original Cosmographic-style stellated icosa."""
+    verts, scale_mul = stellation_verts(variant % 6)
+    ax = 0.35 + rand() * 0.9
+    ay = 0.55 + rand() * 1.2
+    az = rand() * math.pi
+    rot = [_rotate(v, ax, ay, az) for v in verts]
+    proj = [project(v, cx, cy, scale * scale_mul) for v in rot]
+
+    # Glow disc behind
+    for r, a in ((int(scale * 1.35), 0.12), (int(scale * 1.05), 0.18), (int(scale * 0.7), 0.28)):
+        draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=mute(neon, amount=1 - a))
+
+    # Connect near neighbors (wireframe)
+    n = len(proj)
+    edges = []
+    for i in range(n):
+        dists = []
+        for j in range(i + 1, n):
+            d = (proj[i][0] - proj[j][0]) ** 2 + (proj[i][1] - proj[j][1]) ** 2
+            # also prefer closer in 3d
+            dz = abs(rot[i][2] - rot[j][2])
+            dists.append((d + dz * 40, j))
+        dists.sort()
+        for _, j in dists[: min(5, len(dists))]:
+            edges.append((i, j))
+
+    # Depth-sorted edges
+    def edge_z(e):
+        return (rot[e[0]][2] + rot[e[1]][2]) / 2
+
+    for i, j in sorted(edges, key=edge_z):
+        z = edge_z((i, j))
+        t = (z + 1.5) / 3.0
+        col = lerp(mute(accent, amount=0.35), neon, 0.35 + 0.45 * t)
+        w = 1 if z < 0 else 2
+        draw.line([(proj[i][0], proj[i][1]), (proj[j][0], proj[j][1])], fill=col, width=w)
+
+    # Facet triangles (few front-facing)
+    for i in range(0, min(n, 12), 1):
+        j = (i + 3) % n
+        k = (i + 7) % n
+        zavg = (rot[i][2] + rot[j][2] + rot[k][2]) / 3
+        if zavg < 0.15:
+            continue
+        tri = [(proj[i][0], proj[i][1]), (proj[j][0], proj[j][1]), (proj[k][0], proj[k][1])]
+        fill = mute(lerp(accent, neon, 0.4), amount=0.55 + 0.2 * rand())
+        draw.polygon(tri, fill=fill, outline=mute(STAR_WHITE, amount=0.4))
+
+    # Vertices as neon nodes
+    for i, (x, y, z) in enumerate(proj):
+        if rot[i][2] < -0.4:
+            continue
+        r = 3 if rot[i][2] > 0.3 else 2
+        draw.ellipse([x - r, y - r, x + r, y + r], fill=lerp(STAR_WHITE, neon, 0.3))
+
+    # Core star
+    core_r = int(scale * 0.12)
+    draw.ellipse([cx - core_r, cy - core_r, cx + core_r, cy + core_r], fill=STAR_WHITE)
+    draw.ellipse([cx - core_r // 2, cy - core_r // 2, cx + core_r // 2, cy + core_r // 2], fill=GOLD)
+
+
+# ---------- Natal chart rings + sign glyph ----------
+
+def draw_natal_rings(draw, cx, cy, R, accent, neon, lon, rand):
+    """Natal-chart–like concentric rings / aspect ticks (not a fake full chart)."""
+    for i, rr in enumerate((R, int(R * 0.82), int(R * 0.64), int(R * 0.48))):
+        col = mute(neon if i % 2 == 0 else accent, amount=0.15 + i * 0.08)
+        draw.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=col, width=2 if i == 0 else 1)
+
+    # House-like ticks (12)
+    for k in range(12):
+        ang = math.radians(k * 30 - 90)
+        inner = R * 0.92
+        outer = R * 1.02
+        x0, y0 = cx + inner * math.cos(ang), cy + inner * math.sin(ang)
+        x1, y1 = cx + outer * math.cos(ang), cy + outer * math.sin(ang)
+        draw.line([(x0, y0), (x1, y1)], fill=mute(GOLD, amount=0.25), width=2)
+
+    # Aspect chords (trine / square feel)
+    aspects = [120, 90, 180, 60]
+    base_ang = math.radians(((lon or 0) % 360) - 90)
+    for a in aspects:
+        ang2 = base_ang + math.radians(a)
+        r = R * 0.64
+        p1 = (cx + r * math.cos(base_ang), cy + r * math.sin(base_ang))
+        p2 = (cx + r * math.cos(ang2), cy + r * math.sin(ang2))
+        draw.line([p1, p2], fill=mute(neon, amount=0.45), width=1)
+
+    # Planet marker on outer ring
+    ang = base_ang
+    px = cx + R * 0.82 * math.cos(ang)
+    py = cy + R * 0.82 * math.sin(ang)
+    draw.ellipse([px - 5, py - 5, px + 5, py + 5], fill=GOLD, outline=STAR_WHITE)
+
+
+def draw_sign_glyph(draw, sign: str, cx, cy, size, accent, neon):
+    """Prominent geometric zodiac glyph (original linework, not font glyphs)."""
+    s = size
+    col = lerp(accent, STAR_WHITE, 0.35)
+    thick = max(3, size // 18)
+
+    def line(a, b, w=None):
+        draw.line([a, b], fill=col, width=w or thick)
+
+    def arc(bbox, start, end, w=None):
+        draw.arc(bbox, start, end, fill=col, width=w or thick)
+
     if sign == "Aries":
-        for fx, fy, ox, oy in ((1, 1, inset, inset), (-1, 1, W - inset, inset),
-                               (1, -1, inset, H - inset), (-1, -1, W - inset, H - inset)):
-            corner_delta(draw, ox, oy, s, GOLD, fx, fy)
-            draw.line([(ox, oy + fy * 14), (ox + fx * 18, oy + fy * 4)], fill=CYAN, width=1)
+        # ram horns
+        arc([cx - s, cy - s * 0.6, cx, cy + s * 0.4], 200, 20, thick + 1)
+        arc([cx, cy - s * 0.6, cx + s, cy + s * 0.4], 160, 340, thick + 1)
+        line((cx, cy - s * 0.15), (cx, cy + s * 0.55))
     elif sign == "Taurus":
-        for cx, cy in ((48, 48), (W - 48, 48), (48, H - 48), (W - 48, H - 48)):
-            draw.arc([cx - 16, cy - 10, cx + 16, cy + 14], 200, 340, fill=GOLD, width=2)
-            draw.ellipse([cx - 4, cy - 4, cx + 4, cy + 4], outline=CYAN)
+        arc([cx - s * 0.55, cy - s * 0.2, cx + s * 0.55, cy + s * 0.9], 200, 340)
+        line((cx - s * 0.7, cy - s * 0.55), (cx - s * 0.25, cy - s * 0.05))
+        line((cx + s * 0.7, cy - s * 0.55), (cx + s * 0.25, cy - s * 0.05))
     elif sign == "Gemini":
-        for cx, cy in ((46, 46), (W - 46, 46), (46, H - 46), (W - 46, H - 46)):
-            draw.line([(cx - 8, cy - 12), (cx - 8, cy + 12)], fill=ICE, width=2)
-            draw.line([(cx + 8, cy - 12), (cx + 8, cy + 12)], fill=ICE, width=2)
-            draw.line([(cx - 8, cy), (cx + 8, cy)], fill=GOLD, width=1)
+        line((cx - s * 0.35, cy - s * 0.7), (cx - s * 0.35, cy + s * 0.7))
+        line((cx + s * 0.35, cy - s * 0.7), (cx + s * 0.35, cy + s * 0.7))
+        line((cx - s * 0.55, cy - s * 0.7), (cx + s * 0.55, cy - s * 0.7))
+        line((cx - s * 0.55, cy + s * 0.7), (cx + s * 0.55, cy + s * 0.7))
     elif sign == "Cancer":
-        for cx, cy in ((50, 50), (W - 50, 50), (50, H - 50), (W - 50, H - 50)):
-            draw.arc([cx - 14, cy - 14, cx + 6, cy + 6], 40, 280, fill=ICE, width=2)
-            draw.arc([cx - 6, cy - 6, cx + 14, cy + 14], 220, 100, fill=GOLD, width=1)
+        arc([cx - s * 0.9, cy - s * 0.5, cx + s * 0.1, cy + s * 0.5], 40, 280)
+        arc([cx - s * 0.1, cy - s * 0.5, cx + s * 0.9, cy + s * 0.5], 220, 100)
+        draw.ellipse([cx - s * 0.55, cy - s * 0.15, cx - s * 0.25, cy + s * 0.15], fill=col)
+        draw.ellipse([cx + s * 0.25, cy - s * 0.15, cx + s * 0.55, cy + s * 0.15], fill=col)
     elif sign == "Leo":
-        for cx, cy in ((50, 50), (W - 50, 50), (50, H - 50), (W - 50, H - 50)):
-            for ang in range(0, 360, 45):
-                rad = math.radians(ang)
-                draw.line(
-                    [(cx, cy), (cx + int(16 * math.cos(rad)), cy + int(16 * math.sin(rad)))],
-                    fill=GOLD, width=1,
-                )
-            draw.ellipse([cx - 4, cy - 4, cx + 4, cy + 4], fill=mute(GOLD, amount=0.2))
+        arc([cx - s * 0.7, cy - s * 0.6, cx + s * 0.3, cy + s * 0.4], 200, 80)
+        arc([cx - s * 0.1, cy - s * 0.1, cx + s * 0.7, cy + s * 0.7], 250, 90)
+        draw.ellipse([cx + s * 0.35, cy + s * 0.35, cx + s * 0.65, cy + s * 0.65], outline=col, width=thick)
     elif sign == "Virgo":
-        for cx, cy in ((48, 48), (W - 48, 48), (48, H - 48), (W - 48, H - 48)):
-            for i in range(3):
-                draw.line([(cx - 10 + i * 4, cy + 10), (cx - 6 + i * 4, cy - 12)], fill=GOLD, width=1)
-            draw.ellipse([cx - 2, cy + 10, cx + 2, cy + 14], fill=CYAN)
+        line((cx - s * 0.5, cy + s * 0.7), (cx - s * 0.5, cy - s * 0.5))
+        line((cx - s * 0.15, cy + s * 0.7), (cx - s * 0.15, cy - s * 0.5))
+        line((cx + s * 0.2, cy + s * 0.7), (cx + s * 0.2, cy - s * 0.5))
+        arc([cx - s * 0.5, cy - s * 0.85, cx - s * 0.15, cy - s * 0.35], 180, 0)
+        arc([cx - s * 0.15, cy - s * 0.85, cx + s * 0.2, cy - s * 0.35], 180, 0)
+        arc([cx + s * 0.05, cy + s * 0.2, cx + s * 0.7, cy + s * 0.85], 270, 90)
+        line((cx + s * 0.7, cy + s * 0.5), (cx + s * 0.7, cy + s * 0.85))
     elif sign == "Libra":
-        for cx, cy in ((50, 48), (W - 50, 48), (50, H - 48), (W - 50, H - 48)):
-            draw.line([(cx - 16, cy), (cx + 16, cy)], fill=GOLD, width=2)
-            draw.arc([cx - 14, cy, cx - 2, cy + 12], 0, 180, fill=CYAN, width=1)
-            draw.arc([cx + 2, cy, cx + 14, cy + 12], 0, 180, fill=CYAN, width=1)
-            draw.line([(cx, cy - 10), (cx, cy)], fill=ICE, width=1)
+        line((cx - s * 0.7, cy + s * 0.35), (cx + s * 0.7, cy + s * 0.35))
+        line((cx - s * 0.7, cy + s * 0.55), (cx + s * 0.7, cy + s * 0.55))
+        arc([cx - s * 0.45, cy - s * 0.55, cx + s * 0.45, cy + s * 0.35], 200, 340)
     elif sign == "Scorpio":
-        for cx, cy, flip in ((48, 48, 1), (W - 48, 48, -1), (48, H - 48, 1), (W - 48, H - 48, -1)):
-            draw.arc([cx - 12, cy - 8, cx + 8, cy + 12], 200 if flip > 0 else 20, 40 if flip > 0 else 220, fill=CYAN, width=2)
-            draw.line([(cx + flip * 8, cy + 4), (cx + flip * 16, cy - 8)], fill=GOLD, width=2)
+        line((cx - s * 0.55, cy + s * 0.55), (cx - s * 0.55, cy - s * 0.4))
+        line((cx - s * 0.2, cy + s * 0.55), (cx - s * 0.2, cy - s * 0.4))
+        line((cx + s * 0.15, cy + s * 0.55), (cx + s * 0.15, cy - s * 0.4))
+        arc([cx - s * 0.55, cy - s * 0.75, cx - s * 0.2, cy - s * 0.25], 180, 0)
+        arc([cx - s * 0.2, cy - s * 0.75, cx + s * 0.15, cy - s * 0.25], 180, 0)
+        line((cx + s * 0.15, cy - s * 0.5), (cx + s * 0.55, cy - s * 0.15))
+        line((cx + s * 0.55, cy - s * 0.15), (cx + s * 0.35, cy + s * 0.05))
+        line((cx + s * 0.55, cy - s * 0.15), (cx + s * 0.75, cy + s * 0.05))
     elif sign == "Sagittarius":
-        for cx, cy, fx, fy in ((48, 48, 1, 1), (W - 48, 48, -1, 1), (48, H - 48, 1, -1), (W - 48, H - 48, -1, -1)):
-            draw.line([(cx, cy), (cx + fx * 20, cy + fy * 20)], fill=GOLD, width=2)
-            draw.polygon(
-                [(cx + fx * 20, cy + fy * 20), (cx + fx * 12, cy + fy * 20), (cx + fx * 20, cy + fy * 12)],
-                outline=CYAN,
-            )
+        line((cx - s * 0.55, cy + s * 0.55), (cx + s * 0.45, cy - s * 0.45))
+        line((cx + s * 0.1, cy - s * 0.55), (cx + s * 0.55, cy - s * 0.1))
+        line((cx + s * 0.1, cy - s * 0.55), (cx + s * 0.55, cy - s * 0.55))
+        line((cx + s * 0.55, cy - s * 0.55), (cx + s * 0.55, cy - s * 0.1))
+        line((cx - s * 0.15, cy - s * 0.15), (cx + s * 0.2, cy + s * 0.2))
     elif sign == "Capricorn":
-        for cx, cy in ((48, 48), (W - 48, 48), (48, H - 48), (W - 48, H - 48)):
-            draw.rectangle([cx - 14, cy - 14, cx + 14, cy + 14], outline=GOLD, width=1)
-            draw.rectangle([cx - 8, cy - 8, cx + 8, cy + 8], outline=CYAN, width=1)
-            corner_delta(draw, cx, cy - 2, 10, GOLD2, 1, -1)
+        line((cx - s * 0.5, cy + s * 0.4), (cx - s * 0.5, cy - s * 0.3))
+        arc([cx - s * 0.5, cy - s * 0.7, cx, cy - s * 0.1], 180, 0)
+        arc([cx - s * 0.1, cy - s * 0.2, cx + s * 0.7, cy + s * 0.7], 250, 50)
+        draw.ellipse([cx + s * 0.35, cy + s * 0.35, cx + s * 0.65, cy + s * 0.65], outline=col, width=thick)
     elif sign == "Aquarius":
-        for cx, cy in ((48, 48), (W - 48, 48), (48, H - 48), (W - 48, H - 48)):
-            for dy in (-4, 4):
-                pts = [(cx + i * 4 - 12, cy + dy + (4 if (i % 2) else -4)) for i in range(7)]
-                draw.line(pts, fill=ICE, width=2)
+        for dy in (-0.25, 0.25):
+            pts = []
+            for i in range(5):
+                x = cx - s * 0.7 + i * s * 0.35
+                y = cy + s * dy + (s * 0.15 if i % 2 else -s * 0.15)
+                pts.append((x, y))
+            draw.line(pts, fill=col, width=thick)
     elif sign == "Pisces":
-        for cx, cy in ((50, 50), (W - 50, 50), (50, H - 50), (W - 50, H - 50)):
-            draw.arc([cx - 16, cy - 10, cx, cy + 10], 90, 270, fill=ICE, width=2)
-            draw.arc([cx, cy - 10, cx + 16, cy + 10], 270, 90, fill=GOLD, width=2)
-            draw.line([(cx - 2, cy), (cx + 2, cy)], fill=CYAN, width=1)
-    else:  # Neutral
-        for fx, fy, ox, oy in ((1, 1, inset, inset), (-1, 1, W - inset, inset),
-                               (1, -1, inset, H - inset), (-1, -1, W - inset, H - inset)):
-            corner_delta(draw, ox, oy, 22, GOLD, fx, fy)
+        arc([cx - s * 0.85, cy - s * 0.7, cx + s * 0.05, cy + s * 0.7], 270, 90)
+        arc([cx - s * 0.05, cy - s * 0.7, cx + s * 0.85, cy + s * 0.7], 90, 270)
+        line((cx - s * 0.55, cy), (cx + s * 0.55, cy))
+    else:
+        # Neutral sparkle
+        for k in range(8):
+            ang = math.radians(k * 45)
+            line((cx, cy), (cx + s * 0.6 * math.cos(ang), cy + s * 0.6 * math.sin(ang)), 2)
+
+    # Soft neon halo
+    draw.ellipse([cx - s * 1.15, cy - s * 1.15, cx + s * 1.15, cy + s * 1.15],
+                 outline=mute(neon, amount=0.55), width=1)
 
 
-def draw_star_core(draw, cx, cy, rand, accent=CYAN):
-    for r, mix in ((70, 0.10), (42, 0.20), (22, 0.42), (10, 0.75)):
-        draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=lerp(NAVY2, accent, mix))
-    arm = 14 + int(rand() * 8)
-    draw.line([(cx - arm, cy), (cx + arm, cy)], fill=GOLD, width=2)
-    draw.line([(cx, cy - arm), (cx, cy + arm)], fill=GOLD, width=2)
-    draw.ellipse([cx - 3, cy - 3, cx + 3, cy + 3], fill=STAR_WHITE)
-
-
-# --- Sign-specific motif bodies -------------------------------------------------
-
-def motif_aries(draw, cx, cy, rand):
-    for i in range(5):
-        y = cy + 40 + i * 36
-        w = 40 + i * 28
-        draw.polygon([(cx, y - 50), (cx - w, y), (cx + w, y)], outline=mute(GOLD, amount=0.2))
-    for a in (-50, -25, 0, 25, 50):
-        rad = math.radians(a - 90)
-        draw.line([(cx, cy), (cx + int(220 * math.cos(rad)), cy + int(180 * math.sin(rad)))],
-                  fill=mute(CYAN, amount=0.35), width=1)
-
-
-def motif_taurus(draw, cx, cy, rand):
-    for i, r in enumerate((60, 100, 150, 210)):
-        col = mute(GOLD if i % 2 == 0 else CYAN, amount=0.3)
-        draw.ellipse([cx - r, cy - int(r * 0.7), cx + r, cy + int(r * 0.7)], outline=col, width=1)
-    # horn arcs
-    draw.arc([cx - 180, cy - 160, cx - 20, cy + 20], 200, 340, fill=GOLD, width=2)
-    draw.arc([cx + 20, cy - 160, cx + 180, cy + 20], 200, 340, fill=GOLD, width=2)
-    for y in (cy + 160, cy + 200, cy + 240):
-        draw.line([(80, y), (W - 80, y)], fill=mute(INDIGO2, amount=0.2), width=1)
-
-
-def motif_gemini(draw, cx, cy, rand):
-    for dx in (-90, 90):
-        draw.line([(cx + dx, 120), (cx + dx, H - 140)], fill=mute(ICE, amount=0.25), width=2)
-        draw.ellipse([cx + dx - 18, cy - 18, cx + dx + 18, cy + 18], outline=CYAN, width=1)
-    for y in range(160, H - 160, 48):
-        draw.line([(cx - 90, y), (cx + 90, y)], fill=mute(GOLD, amount=0.45), width=1)
-    draw.ellipse([cx - 12, cy - 12, cx + 12, cy + 12], outline=GOLD, width=1)
-
-
-def motif_cancer(draw, cx, cy, rand):
-    for i, r in enumerate((40, 70, 110, 160)):
-        draw.arc([cx - r, cy - r // 2, cx + r // 3, cy + r], 40, 300, fill=mute(ICE, amount=0.2 + i * 0.05), width=2)
-        draw.arc([cx - r // 3, cy - r, cx + r, cy + r // 2], 200, 100, fill=mute(CYAN, amount=0.25), width=1)
-    for i in range(4):
-        yy = 200 + i * 180
-        draw.arc([60, yy, W - 60, yy + 120], 200, 340, fill=mute(ICE, amount=0.4), width=1)
-
-
-def motif_leo(draw, cx, cy, rand):
-    cy2 = int(H * 0.32)
-    for i in range(16):
-        ang = i * (360 / 16)
-        rad = math.radians(ang)
-        r0, r1 = 50, 200 + int(40 * math.sin(i))
-        draw.line(
-            [(cx + int(r0 * math.cos(rad)), cy2 + int(r0 * math.sin(rad))),
-             (cx + int(r1 * math.cos(rad)), cy2 + int(r1 * math.sin(rad)))],
-            fill=mute(GOLD, amount=0.25), width=1,
-        )
-    draw.arc([cx - 120, cy2 - 40, cx + 120, cy2 + 80], 200, 340, fill=GOLD, width=2)
-    draw.ellipse([cx - 28, cy2 - 28, cx + 28, cy2 + 28], outline=CYAN, width=2)
-
-
-def motif_virgo(draw, cx, cy, rand):
-    for x in range(90, W - 90, 28):
-        draw.line([(x, 140), (x + 8, H - 160)], fill=mute(ICE, amount=0.5), width=1)
-    for i in range(7):
-        ang = -70 + i * 20
-        rad = math.radians(ang)
-        draw.line([(cx, cy + 80), (cx + int(160 * math.cos(rad)), cy + 80 + int(200 * math.sin(rad)))],
-                  fill=mute(GOLD, amount=0.3), width=1)
-    for i in range(12):
-        draw.ellipse([100 + i * 40, cy + 200, 104 + i * 40, cy + 204], fill=GOLD)
-
-
-def motif_libra(draw, cx, cy, rand):
-    yb = cy - 40
-    draw.line([(100, yb), (W - 100, yb)], fill=GOLD, width=3)
-    draw.line([(cx, yb - 80), (cx, yb)], fill=ICE, width=2)
-    draw.arc([120, yb, cx - 20, yb + 100], 0, 180, fill=CYAN, width=2)
-    draw.arc([cx + 20, yb, W - 120, yb + 100], 0, 180, fill=CYAN, width=2)
-    for r in (80, 140, 200):
-        draw.ellipse([cx - r, cy + 40, cx + r, cy + 40 + int(r * 0.35)], outline=mute(INDIGO2, amount=0.3), width=1)
-
-
-def motif_scorpio(draw, cx, cy, rand):
-    # spiral hook
-    pts = []
-    for i in range(40):
-        ang = i * 0.35
-        rad = 20 + i * 5.5
-        pts.append((cx + int(rad * math.cos(ang)), cy + int(rad * math.sin(ang) * 0.9)))
-    if len(pts) > 1:
-        draw.line(pts, fill=mute(CYAN, amount=0.15), width=2)
-    tip = pts[-1] if pts else (cx, cy)
-    draw.line([tip, (tip[0] + 30, tip[1] - 50)], fill=GOLD, width=2)
-    draw.polygon([tip, (tip[0] + 36, tip[1] - 40), (tip[0] + 10, tip[1] - 20)], outline=GOLD)
-    for r in (90, 150, 220):
-        draw.ellipse([cx - r, cy - r, cx + r, cy + r], outline=mute(INDIGO2, amount=0.25), width=1)
-
-
-def motif_sagittarius(draw, cx, cy, rand):
-    # bow
-    draw.arc([cx - 160, cy - 120, cx + 40, cy + 160], 300, 80, fill=GOLD, width=2)
-    draw.line([(cx - 40, cy + 160), (cx + 200, cy - 180)], fill=CYAN, width=2)
-    draw.polygon([(cx + 200, cy - 180), (cx + 160, cy - 160), (cx + 175, cy - 140)], outline=GOLD)
-    draw.line([(70, H - 220), (W - 70, H - 220)], fill=mute(GOLD, amount=0.4), width=1)
-    for i in range(5):
-        y = 180 + i * 70
-        draw.line([(80, y), (200 + i * 40, y - 40)], fill=mute(ICE, amount=0.4), width=1)
-
-
-def motif_capricorn(draw, cx, cy, rand):
-    # terraces
-    base_y = H - 180
-    for i in range(6):
-        y = base_y - i * 55
-        half = 80 + i * 45
-        draw.polygon(
-            [(cx - half, y), (cx + half, y), (cx + half - 30, y - 40), (cx - half + 30, y - 40)],
-            outline=mute(GOLD if i % 2 == 0 else CYAN, amount=0.25),
-        )
-    # spiral
-    pts = []
-    for i in range(30):
-        ang = i * 0.4 + 1.2
-        rad = 15 + i * 4
-        pts.append((cx - 40 + int(rad * math.cos(ang)), cy + 40 + int(rad * math.sin(ang))))
-    if len(pts) > 1:
-        draw.line(pts, fill=ICE, width=2)
-    corner_delta(draw, cx, 160, 24, GOLD, 1, -1)
-
-
-def motif_aquarius(draw, cx, cy, rand):
-    for band, y0 in enumerate((cy - 80, cy - 20, cy + 40, cy + 100)):
-        pts = []
-        for x in range(70, W - 70, 12):
-            wave = int(18 * math.sin(x * 0.04 + band))
-            pts.append((x, y0 + wave))
-        draw.line(pts, fill=mute(ICE if band % 2 == 0 else CYAN, amount=0.2), width=2)
-    for x in range(100, W - 100, 50):
-        for y in range(160, H - 160, 50):
-            if (x // 50 + y // 50) % 3 == 0:
-                draw.point((x, y), fill=mute(GOLD, amount=0.3))
-                draw.ellipse([x - 1, y - 1, x + 1, y + 1], fill=GOLD)
-
-
-def motif_pisces(draw, cx, cy, rand):
-    draw.arc([cx - 160, cy - 70, cx, cy + 70], 90, 270, fill=ICE, width=2)
-    draw.arc([cx, cy - 70, cx + 160, cy + 70], 270, 90, fill=GOLD, width=2)
-    draw.ellipse([cx - 50, cy - 90, cx + 50, cy + 90], outline=mute(CYAN, amount=0.3), width=1)
-    for r in (100, 160, 230):
-        draw.ellipse([cx - r, cy - int(r * 0.55), cx + r, cy + int(r * 0.55)], outline=mute(INDIGO2, amount=0.35), width=1)
-    # infinity hint
-    draw.arc([cx - 80, cy + 120, cx, cy + 200], 0, 360, fill=mute(ICE, amount=0.4), width=1)
-    draw.arc([cx, cy + 120, cx + 80, cy + 200], 0, 360, fill=mute(GOLD, amount=0.4), width=1)
-
-
-def motif_neutral(draw, cx, cy, rand):
-    for i, r in enumerate((50, 90, 140, 200, 270)):
-        col = mute(CYAN if i % 2 == 0 else GOLD, amount=0.3)
-        draw.ellipse([cx - r, cy - int(r * 1.15), cx + r, cy + int(r * 1.15)], outline=col, width=1)
-    for i in range(8):
-        ang = i * (math.tau / 8) + 0.2
-        draw.line(
-            [(cx + int(40 * math.cos(ang)), cy + int(40 * math.sin(ang))),
-             (cx + int(240 * math.cos(ang)), cy + int(260 * math.sin(ang)))],
-            fill=mute(ICE, amount=0.4), width=1,
-        )
-    corner_delta(draw, cx, cy - 120, 20, GOLD, 1, -1)
-
-
-MOTIFS = {
-    "Aries": motif_aries,
-    "Taurus": motif_taurus,
-    "Gemini": motif_gemini,
-    "Cancer": motif_cancer,
-    "Leo": motif_leo,
-    "Virgo": motif_virgo,
-    "Libra": motif_libra,
-    "Scorpio": motif_scorpio,
-    "Sagittarius": motif_sagittarius,
-    "Capricorn": motif_capricorn,
-    "Aquarius": motif_aquarius,
-    "Pisces": motif_pisces,
-    "Neutral": motif_neutral,
-}
-
-CORE_ACCENT = {
-    "Aries": APRICOT, "Leo": AMBER, "Sagittarius": GOLD,
-    "Taurus": MINT, "Virgo": lerp(MINT, ICE, 0.5), "Capricorn": APRICOT,
-    "Gemini": SKY, "Libra": LILAC, "Aquarius": SKY,
-    "Cancer": ICE, "Scorpio": CORAL, "Pisces": LILAC,
-    "Neutral": CYAN,
-}
+def draw_frame(draw, accent, neon):
+    m1 = 16
+    draw.rectangle([m1, m1, W - 1 - m1, H - 1 - m1], outline=mute(neon, amount=0.1), width=2)
+    draw.rectangle([m1 + 5, m1 + 5, W - 6 - m1, H - 6 - m1], outline=mute(accent, amount=0.25), width=1)
+    m2 = 40
+    draw.rectangle([m2, m2, W - 1 - m2, H - 1 - m2], outline=mute(GOLD, amount=0.2), width=2)
+    draw.rectangle([m2 + 6, m2 + 6, W - 7 - m2, H - 7 - m2], outline=mute(neon, amount=0.35), width=1)
+    # corner ornaments
+    for fx, fy in ((1, 1), (-1, 1), (1, -1), (-1, -1)):
+        ox = W // 2 + fx * (W // 2 - 52)
+        oy = H // 2 + fy * (H // 2 - 52)
+        draw.line([(ox, oy), (ox - fx * 28, oy), (ox, oy - fy * 28)], fill=mute(GOLD, amount=0.15), width=2)
 
 
 def render_star(star: dict) -> Image.Image:
     sid = star["id"]
     lon = star.get("position", {}).get("longitudeDegrees")
     sign = sign_from_longitude(lon)
-    rand, randint = rng(f"cosmographic-sign-v33:{sign}:{sid}")
+    rand, randint = rng(f"cosmographic-v35:{sign}:{sid}")
+    p, s_col, neon, rim = ATMOSPHERE.get(sign, ATMOSPHERE["Neutral"])
 
     img = Image.new("RGB", (W, H), NAVY)
     draw = ImageDraw.Draw(img)
-    paint_base(draw, sign, rand)
+    paint_atmosphere(draw, sign, rand)
+    add_aurora(img, sign, rand, randint)
+    draw = ImageDraw.Draw(img)
 
-    cx = W // 2 + randint(-24, 24)
-    cy = int(H * (0.40 + rand() * 0.08))
+    cx = W // 2 + randint(-18, 18)
+    cy = int(H * (0.42 + rand() * 0.05))
 
-    MOTIFS[sign](draw, cx, cy, rand)
-    draw_star_core(draw, cx, cy, rand, accent=CORE_ACCENT[sign])
-    outer, inner = SIGN_FRAME.get(sign, (GOLD, CYAN))
-    draw_double_frame(draw, accent=outer, secondary=inner)
-    draw_corners(draw, sign)
-    add_stardust(img, rand, randint, n=120 + randint(0, 60))
+    # Natal rings (outer)
+    ring_r = int(min(W, H) * 0.36)
+    draw_natal_rings(draw, cx, cy, ring_r, p, neon, lon, rand)
 
-    # lighter vignette — keep contrast without crushing sign color
+    # Icosahedron stellation hero — variant from star id hash
+    variant = int(hashlib.sha256(sid.encode()).hexdigest()[:2], 16) % 6
+    draw_icosa_stellation(draw, cx, cy, scale=155 + randint(-10, 25),
+                          variant=variant, accent=p, neon=neon, rand=rand, randint=randint)
+
+    # Prominent sign glyph (upper area, natal presentation)
+    glyph_y = int(H * 0.16)
+    draw_sign_glyph(draw, sign, W // 2, glyph_y, size=78, accent=p, neon=neon)
+
+    # Small secondary glyph watermark lower
+    draw_sign_glyph(draw, sign, W // 2, int(H * 0.88), size=36, accent=mute(s_col, amount=0.3), neon=mute(neon, amount=0.4))
+
+    draw_frame(draw, accent=p, neon=neon)
+    add_stardust(img, rand, randint, n=140 + randint(0, 50))
+
+    # Soft vignette
     vig = Image.new("RGB", (W, H), NAVY)
     vdraw = ImageDraw.Draw(vig)
-    for i in range(36):
-        t = i / 36
-        inset = int(t * 70)
-        vdraw.rectangle([inset, inset, W - 1 - inset, H - 1 - inset], outline=lerp(NAVY, (0, 0, 0), 0.35 * t))
-    img = Image.blend(img, vig.filter(ImageFilter.GaussianBlur(10)), 0.16)
+    for i in range(40):
+        t = i / 40
+        inset = int(t * 80)
+        vdraw.rectangle([inset, inset, W - 1 - inset, H - 1 - inset],
+                        outline=lerp(NAVY, (0, 0, 0), 0.4 * t))
+    img = Image.blend(img, vig.filter(ImageFilter.GaussianBlur(12)), 0.18)
     return img
 
 
@@ -503,11 +506,9 @@ def build_prompt(star: dict) -> str:
     bayer = star.get("bayerFlamsteed") or "n/a"
     return (
         f"Full-screen vertical phone wallpaper (9:16) for fixed star {name} ({bayer}) "
-        f"in the {sign} Cosmographic card design ({element}). "
-        f"Deep midnight navy with indigo depth; palette navy/ice-cyan/indigo/gold only. "
-        f"Double mystic frame: outer border + inner ornamental frame with {sign} corner sigils. "
-        f"See PROMPT_TEMPLATE.md § {sign}. "
-        f"Ice-blue/gold star core, soft stardust, esoteric geometric feel, no text, readable center."
+        f"in {sign} ({element}). Raydium/Solana deep indigo + ice blue + neon accents. "
+        f"Central original Cosmographic icosahedron-stellation hero (not Wikimedia). "
+        f"Natal-chart rings, prominent {sign} glyph, element atmosphere. No text."
     )
 
 
@@ -579,7 +580,7 @@ def main():
             {
                 "count": len(stars),
                 "mode": args.mode,
-                "version": "sign-frames-v2",
+                "version": "v35-icosa-natal",
                 "bySign": by_sign,
                 "prompt_template": str(PROMPT_PATH.relative_to(REPO)),
                 "stars": [s["id"] for s in stars],
