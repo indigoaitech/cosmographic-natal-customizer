@@ -18,9 +18,22 @@ Contact: cosmographicstore@gmail.com
 
 ```text
 apps/web                 Birth map UI + /api/chart · /api/health
+apps/android             Sabit Yıldızlar — offline Kotlin/Compose learning app
 services/ephemeris       Swiss Ephemeris microservice
 packages/shared          Shared TypeScript chart contracts
 ```
+
+### Android (Sabit Yıldızlar)
+
+Türkçe, çevrimdışı sabit yıldız öğrenme uygulaması. İlk sürüm **karma astroloji çekirdek seti** (24 yıldız); tam katalog değildir.
+
+```bash
+cd apps/android
+./gradlew :app:assembleDebug
+# APK: app/build/outputs/apk/debug/app-debug.apk
+```
+
+Ayrıntılar: [`apps/android/README.md`](apps/android/README.md)
 
 ## Quick start
 

@@ -1,0 +1,2819 @@
+{
+  "meta": {
+    "catalogVersion": "2.0.0",
+    "appVersionHint": "2.0.0",
+    "defaultLearningListId": "orta",
+    "defaultZodiacSystem": "tropikal zodyak, jeosentrik",
+    "defaultEpoch": "2000.0",
+    "framework": "çoklu öğrenme listesi (Batı sabit yıldız + Vedik nakşatra)",
+    "disclaimer": "Astrolojik yorumlar geleneksel/semboliktir; bilimsel kanıt iddiası değildir. Kataloglar evrensel tek liste değildir. Doğrulanmayan veri uydurulmaz.",
+    "scopeNote": "Sürüm 2: Orta liste hazır (24). Geniş Batı kısmi (Brady 176 hedef, Brady doğrulaması yok). Dar Batı kaynak bekliyor. Vedik 27 nakşatra hazır. Karma karşılaştırmalı hazır. Astrodienst veri içe aktarımı yok.",
+    "lastUpdated": "2026-03-15"
+  },
+  "learningLists": [
+    {
+      "id": "orta",
+      "nameTr": "Orta liste",
+      "shortLabel": "Orta",
+      "contentType": "fixed_star",
+      "status": "ready",
+      "description": "Öğrenme amacıyla seçilmiş kısa alt küme: dört kraliyet yıldızı, yaygın Behenian üyeleri ve temel eğitimde sık geçen parlak yıldızlar. Tarihsel olarak resmî bir okulun ortak listesi değildir.",
+      "selectionCriteria": "Kraliyet yıldızları + Behenian’da sık geçenler + parlak/yaygın kullanılan büyük yıldızlar (yaklaşık 20–30).",
+      "zodiacSystem": "tropikal zodyak, jeosentrik",
+      "defaultEpoch": "2000.0",
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-behenian-tradition",
+        "src-royal-stars",
+        "src-karma-summary-tr"
+      ],
+      "relatedSourceIds": [],
+      "claimNote": "Bu bir öğrenme seçkisidir; evrensel müfredat değildir."
+    },
+    {
+      "id": "dar-bati",
+      "nameTr": "Dar Batı listesi — kaynak doğrulanacak",
+      "shortLabel": "Dar Batı",
+      "contentType": "fixed_star",
+      "status": "awaiting_source",
+      "description": "Hedef başvuru: Vivian E. Robson, The Fixed Stars and Constellations in Astrology (1923). Kitap yıldızların yanı sıra bulutsu/küme gibi nesneleri de kapsayabildiğinden sayı doğrulanmadan ‘kesin 150 yıldız’ yazılmaz. Uygulamada Robson satır satır doğrulanmış kayıt yoktur.",
+      "selectionCriteria": "Robson kataloğundan doğrulama sonrası doldurulacak.",
+      "zodiacSystem": "tropikal zodyak (klasik Batı başvurusu; epoch kayıt bazında)",
+      "defaultEpoch": "kaynak doğrulanacak",
+      "sourceIds": [
+        "src-robson-astrowiki"
+      ],
+      "relatedSourceIds": [
+        "src-astrodienst-wiki-fixed"
+      ],
+      "claimNote": "Astrodienst listesi değildir. Robson kaynak eşleşmesi henüz doğrulanmadı."
+    },
+    {
+      "id": "genis-bati",
+      "nameTr": "Geniş Batı listesi",
+      "shortLabel": "Geniş Batı",
+      "contentType": "fixed_star",
+      "status": "partial",
+      "description": "Kapsam hedefi: Bernadette Brady, Brady’s Book of Fixed Stars (yayınevi tanıtımına göre 176 yıldız). Uygulamadaki kayıtlar Brady sayfa numarasıyla doğrulanmamıştır; şu an Orta listedeki kısmen kaynaklı yıldızlar geçici olarak bu listede de görünür.",
+      "selectionCriteria": "Brady 176 hedefi; doğrulanmış Brady üyeliği yok. Geçici içerik = Orta liste kayıtları.",
+      "zodiacSystem": "tropikal zodyak, jeosentrik",
+      "defaultEpoch": "2000.0 (geçici kayıtlar)",
+      "sourceIds": [
+        "src-brady-publisher"
+      ],
+      "relatedSourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000"
+      ],
+      "claimNote": "176 yıldız tamamlandı iddiası yoktur. Astrodienst listesi değildir."
+    },
+    {
+      "id": "vedik-naksatra",
+      "nameTr": "Vedik — Nakşatra Öğrenimi",
+      "shortLabel": "Vedik",
+      "contentType": "nakshatra",
+      "status": "ready",
+      "description": "27 nakşatra, Vedik astrolojide kullanılan ay konakları / zodyak bölümleridir. Bunlar ‘27 tekil sabit yıldız’ değildir ve Batı sabit yıldız kataloğuyla aynı veri türü değildir. Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınabilir.",
+      "selectionCriteria": "Standart 27 nakşatra sırası (Ashwini→Revati). Abhijit not olarak belirtilir, ana 27’ye eklenmez.",
+      "zodiacSystem": "sidereal (nakşatra bölümleri; geleneksel eşit dilim çerçevesi)",
+      "defaultEpoch": "geleneksel dilim — epoch yıldız boylamı değildir",
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "relatedSourceIds": [],
+      "claimNote": "Batı burç listesi bu modda gösterilmez."
+    },
+    {
+      "id": "karma",
+      "nameTr": "Karma / karşılaştırmalı öğrenim",
+      "shortLabel": "Karma",
+      "contentType": "comparative",
+      "status": "ready",
+      "description": "Batı sabit yıldızları (Orta liste) ile Vedik nakşatra kavramlarını yan yana karşılaştırmalı sunar. Farklı gelenekleri tek zodyak/koordinat/yorum sisteminde birleştirmez. Yeni veya evrensel bir ekol değildir.",
+      "selectionCriteria": "Orta listedeki sabit yıldızlar + 27 nakşatra; her kartta içerik türü ve gelenek etiketi zorunlu.",
+      "zodiacSystem": "karşılaştırmalı — karıştırılmaz",
+      "defaultEpoch": "içerik türüne göre",
+      "sourceIds": [
+        "src-karma-summary-tr",
+        "src-naksatra-wikipedia",
+        "src-behenian-tradition"
+      ],
+      "relatedSourceIds": [
+        "src-brady-publisher",
+        "src-robson-astrowiki",
+        "src-astrodienst-fstarlist"
+      ],
+      "claimNote": "Karma mod = öğrenme karşılaştırması; birleşik ekol değil."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-astro-public",
+      "title": "Açık astronomik ad / takımyıldız tanımları",
+      "tradition": "astronomi",
+      "notes": "Yıldız adı ve takımyıldız kimliği için kamuya açık astronomik tanımlar.",
+      "url": null
+    },
+    {
+      "id": "src-ecliptic-approx-2000",
+      "title": "Yaklaşık tropikal ekliptik boylam (epoch 2000.0)",
+      "tradition": "astronomi / eğitim özeti",
+      "notes": "Parlak yıldızlar için eğitim amaçlı yaklaşık tropikal boylam. Dakika düzeyinde kesin efemeris iddiası yoktur.",
+      "url": null
+    },
+    {
+      "id": "src-karma-summary-tr",
+      "title": "Kısa özgün Türkçe sembolik özet",
+      "tradition": "öğrenme özeti (kitap alıntısı değil)",
+      "notes": "Telifsiz, kısa Türkçe anlatım. Brady/Robson uzun alıntısı değildir.",
+      "url": null
+    },
+    {
+      "id": "src-behenian-tradition",
+      "title": "Behenian sabit yıldız geleneği (genel çerçeve)",
+      "tradition": "ortaçağ / Behenian",
+      "notes": "On beş Behenian yıldız listesi tarihsel bir seçkidir; tek yazar sayfa doğrulaması iddiası yoktur.",
+      "url": null
+    },
+    {
+      "id": "src-royal-stars",
+      "title": "Dört kraliyet yıldızı (Pers/geleneksel anlatı)",
+      "tradition": "geleneksel / Pers anlatısı",
+      "notes": "Aldebaran, Regulus, Antares, Fomalhaut — eğitimde sık anılır.",
+      "url": null
+    },
+    {
+      "id": "src-brady-publisher",
+      "title": "Brady’s Book of Fixed Stars — yayınevi tanıtımı",
+      "author": "Bernadette Brady",
+      "tradition": "modern Batı / görsel astroloji",
+      "notes": "Yayınevi tanıtımına göre 176 yıldızın 21. yüzyıl konumlarını içeren kaynak. Uygulamadaki kayıtlar Brady sayfa doğrulaması değildir.",
+      "url": "https://www.simonandschuster.co.uk/books/Bradys-Book-of-Fixed-Stars/Bernadette-Brady/Weiser-Classics-Series/9781578638383",
+      "page": null
+    },
+    {
+      "id": "src-robson-astrowiki",
+      "title": "Vivian E. Robson — AstroWiki özeti",
+      "author": "Vivian E. Robson",
+      "tradition": "klasik Batı astrolojisi",
+      "notes": "The Fixed Stars and Constellations in Astrology (1923) klasik başvuru kaynağıdır. Uygulamadaki dar liste Robson’dan satır satır doğrulanmamıştır.",
+      "url": "https://www.astro.com/astrowiki/en/Vivian_Robson"
+    },
+    {
+      "id": "src-astrodienst-fstarlist",
+      "title": "Astrodienst sabit yıldız seçim listesi",
+      "author": "Astrodienst / astro.com",
+      "tradition": "platform / katalog",
+      "notes": "Platform kataloğu. Uygulama bu listeden veri çekmez; yalnızca bilgilendirme bağlantısıdır.",
+      "url": "https://www.astro.com/swisseph/fstarlist.htm"
+    },
+    {
+      "id": "src-astrodienst-wiki-fixed",
+      "title": "AstroWiki — Fixed Stars",
+      "author": "Astrodienst",
+      "tradition": "platform / genel bilgi",
+      "notes": "Genel sabit yıldız bilgisi. Uygulama verisi buradan senkronize edilmez.",
+      "url": "https://www.astro.com/astrowiki/en/Fixed_Stars"
+    },
+    {
+      "id": "src-naksatra-wikipedia",
+      "title": "List of Nakshatras (Wikipedia)",
+      "tradition": "Vedik astroloji — nakşatra listesi",
+      "notes": "27 nakşatra adı ve geleneksel sınıflandırma çerçevesi. Bireysel sabit yıldız kataloğu değildir.",
+      "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+    },
+    {
+      "id": "src-naksatra-himalayan",
+      "title": "Hindu Astrology’s Lunar Mansions (Himalayan Academy)",
+      "tradition": "Vedik — tanıtım",
+      "notes": "Nakşatra kavramına giriş. Dış bağlantı internet gerektirir.",
+      "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+    },
+    {
+      "id": "src-awaiting",
+      "title": "Kaynak bekleniyor",
+      "tradition": null,
+      "notes": "Alan henüz güvenilir kaynaktan doğrulanmadı; uydurulmadı.",
+      "url": null
+    }
+  ],
+  "stars": [
+    {
+      "id": "aldebaran",
+      "nameTr": "Aldebaran",
+      "nameLatin": "Aldebaran",
+      "alternateNames": [
+        "Alpha Tauri",
+        "Boğa’nın Gözü"
+      ],
+      "constellation": "Taurus",
+      "position": {
+        "longitudeDegrees": 69.8,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam; kesin efemeris değildir.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr",
+        "src-royal-stars",
+        "src-behenian-tradition"
+      ],
+      "tradition": "karma astroloji (kraliyet + Behenian)",
+      "nature": {
+        "text": "Mars benzetmesi sık anılır; sayfa düzeyinde tek kaynak doğrulaması yok.",
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "cesaret",
+        "onur",
+        "netlik"
+      ],
+      "interpretation": "Karma pratikte cesaret, net duruş ve onur temalarıyla anılır. Sembolik yorumdur.",
+      "interpretationNote": "Özgün kısa Türkçe özet.",
+      "interpretationDifferences": "Bazı geleneksel metinler daha keskin/savaşçı vurgu yapar; modern karma okumalar onur ve ahlaki netliğe kayabilir.",
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Boğa’nın gözü; Arapça ‘takip eden’ — Ülker’i izlediği anlatılır.",
+      "listenText": "Aldebaran, Boğa takımyıldızının parlak yıldızıdır. Karma astroloji çekirdek setinde dört kraliyet yıldızından ve Behenian seçkisinden biri olarak yer alır. Tropikal zodyakta yaklaşık İkizler burcunda gösterilir. Sembolik yorumda cesaret ve onur temaları öne çıkar.",
+      "visualHint": "Taurus V, göz noktası",
+      "dataConfidence": "ad/takımyıldız/yaklaşık boylam kısmen doğrulandı; doğa benzetmesi kaynak bekliyor",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Dört kraliyet yıldızından; Behenian; parlak ve yaygın kullanılan",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Alpha Tauri",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "regulus",
+      "nameTr": "Regulus",
+      "nameLatin": "Regulus",
+      "alternateNames": [
+        "Alpha Leonis",
+        "Küçük Kral"
+      ],
+      "constellation": "Leo",
+      "position": {
+        "longitudeDegrees": 149.9,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr",
+        "src-royal-stars",
+        "src-behenian-tradition"
+      ],
+      "tradition": "karma astroloji (kraliyet + Behenian)",
+      "nature": {
+        "text": "Mars–Jüpiter benzetmesi sık anılır; sayfa doğrulaması yok.",
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "liderlik",
+        "onur",
+        "kalp"
+      ],
+      "interpretation": "Karma pratikte liderlik, onur ve yüreklilik temalarıyla ilişkilendirilir.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": "Hellenistik/ortaçağ vurguları güç ve konuma; modern karma okumalar kalp/onur dengesine daha çok eğilir.",
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Aslan’ın kalbi; Latince ‘küçük kral’.",
+      "listenText": "Regulus, Aslan’ın kalp yıldızıdır. Karma astroloji çekirdek setinde kraliyet ve Behenian yıldızıdır. Tropikal sistemde yaklaşık Başak başlangıcına düşer.",
+      "visualHint": "Leo kalp",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Dört kraliyet yıldızından; Behenian; temel eğitimde elzem",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Alpha Leonis",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "antares",
+      "nameTr": "Antares",
+      "nameLatin": "Antares",
+      "alternateNames": [
+        "Alpha Scorpii"
+      ],
+      "constellation": "Scorpius",
+      "position": {
+        "longitudeDegrees": 249.8,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr",
+        "src-royal-stars",
+        "src-behenian-tradition"
+      ],
+      "tradition": "karma astroloji (kraliyet + Behenian)",
+      "nature": {
+        "text": "Mars–Jüpiter benzetmesi sık anılır; sayfa doğrulaması yok.",
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "tutku",
+        "cesaret",
+        "derinlik"
+      ],
+      "interpretation": "Karma pratikte tutku, cesaret ve derin dönüşüm temalarıyla anılır.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": "Bazı geleneksel okumalar daha uğursuz/keskin; modern karma özetler dönüşüm ve cesarete odaklanabilir.",
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Akrep’in kalbi; ‘Mars’ın rakibi’.",
+      "listenText": "Antares, Akrep’in kalp yıldızıdır. Karma astroloji çekirdek setinde kraliyet ve Behenian yıldızıdır. Tropikal sistemde yaklaşık Yay burcunda gösterilir.",
+      "visualHint": "Scorpius kalp",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Dört kraliyet yıldızından; Behenian; yaygın kullanılan",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Alpha Scorpii",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "fomalhaut",
+      "nameTr": "Fomalhaut",
+      "nameLatin": "Fomalhaut",
+      "alternateNames": [
+        "Alpha Piscis Austrini"
+      ],
+      "constellation": "Piscis Austrinus",
+      "position": {
+        "longitudeDegrees": 333.9,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr",
+        "src-royal-stars"
+      ],
+      "tradition": "karma astroloji (kraliyet)",
+      "nature": {
+        "text": "Venüs–Merkür benzetmesi sık anılır; sayfa doğrulaması yok.",
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "vizyon",
+        "ideal",
+        "sanat"
+      ],
+      "interpretation": "Karma pratikte ideal, vizyon ve yaratıcı yönelim temalarıyla ilişkilendirilir.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": "Pers/kraliyet anlatısı ile modern karma ‘idealizm’ okuması farklı tonlar taşır.",
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Güney Balığı’nın ağzı.",
+      "listenText": "Fomalhaut, Güney Balığı’nın parlak yıldızıdır. Karma astroloji çekirdek setinde dört kraliyet yıldızından biridir. Tropikal zodyakta yaklaşık Balık burcunda gösterilir.",
+      "visualHint": "Piscis Austrinus",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Dört kraliyet yıldızından; parlak ve temel eğitimde elzem",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Alpha Piscis Austrini",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "algol",
+      "nameTr": "Algol",
+      "nameLatin": "Algol",
+      "alternateNames": [
+        "Beta Persei",
+        "Demon Star"
+      ],
+      "constellation": "Perseus",
+      "position": {
+        "longitudeDegrees": 56.2,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr",
+        "src-behenian-tradition"
+      ],
+      "tradition": "karma astroloji (Behenian + geleneksel)",
+      "nature": {
+        "text": "Satürn–Mars benzetmesi sık geçer; sayfa doğrulaması yok.",
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "eşik",
+        "yoğunluk",
+        "dönüşüm"
+      ],
+      "interpretation": "Karma pratikte yoğun eşik ve dönüşüm imgeleriyle anılır. Mitolojik adlandırmalar sembolikdir; bilimsel tehdit iddiası değildir.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": "Ortaçağ metinleri daha uğursuz; modern karma eğitimde ‘keskin eşik / farkındalık’ dili tercih edilebilir.",
+      "usageContext": "Dikkatli öğrenme kartı.",
+      "mythology": "Perseus mitinde Medusa’nın başı; değişken parlaklık.",
+      "listenText": "Algol, Perseus’tadır. Karma astroloji çekirdek setinde Behenian ve temel eğitim yıldızıdır. Tropikal sistemde yaklaşık Boğa burcunda gösterilir.",
+      "visualHint": "Perseus",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Behenian; temel astrolojide bilinmesi elzem",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Beta Persei",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "alcyone",
+      "nameTr": "Alsiyone",
+      "nameLatin": "Alcyone",
+      "alternateNames": [
+        "Eta Tauri",
+        "Ülker",
+        "Pleiades"
+      ],
+      "constellation": "Taurus",
+      "position": {
+        "longitudeDegrees": 60.0,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Ülker kümesi merkezi için yaklaşık boylam.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr",
+        "src-behenian-tradition"
+      ],
+      "tradition": "karma astroloji (Behenian / Ülker)",
+      "nature": {
+        "text": null,
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "küme",
+        "görüş",
+        "duygu"
+      ],
+      "interpretation": "Ülker’in merkezi olarak görüş, küme bilinci ve duygusal netlik imgeleriyle anılır.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": "Bazı okumalar Ülker’i bir bütün olarak; bazıları yalnızca Alcyone’yi vurgular.",
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Yedi Kızkardeş / Ülker.",
+      "listenText": "Alsiyone, Ülker kümesinin parlak üyesidir. Karma astroloji çekirdek setinde Behenian ve yaygın kullanılan bir yıldızdır.",
+      "visualHint": "Pleiades",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Behenian; Ülker/Pleiades — temel eğitimde elzem",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Eta Tauri",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "sirius",
+      "nameTr": "Sirius",
+      "nameLatin": "Sirius",
+      "alternateNames": [
+        "Alpha Canis Majoris",
+        "Köpek Yıldızı"
+      ],
+      "constellation": "Canis Major",
+      "position": {
+        "longitudeDegrees": 104.2,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr",
+        "src-behenian-tradition"
+      ],
+      "tradition": "karma astroloji (Behenian)",
+      "nature": {
+        "text": "Jüpiter–Mars benzetmesi sık geçer; sayfa doğrulaması yok.",
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "parlaklık",
+        "şöhret",
+        "ısı"
+      ],
+      "interpretation": "Karma pratikte parlaklık, ün ve güçlü etki temalarıyla ilişkilendirilir.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": "Mısır ve modern karma anlatıları farklı mitolojik katmanlar ekler; bu kart kısa sembolik özet sunar.",
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Büyük Köpek; gece gökyüzünün en parlak yıldızı.",
+      "listenText": "Sirius, Büyük Köpek’tedir. Karma astroloji çekirdek setinde Behenian ve parlak temel yıldızdır. Tropikal sistemde yaklaşık Yengeç burcunda gösterilir.",
+      "visualHint": "Canis Major",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Behenian; en parlak yıldız; yaygın kullanılan",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Alpha Canis Majoris",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "spica",
+      "nameTr": "Spika",
+      "nameLatin": "Spica",
+      "alternateNames": [
+        "Alpha Virginis"
+      ],
+      "constellation": "Virgo",
+      "position": {
+        "longitudeDegrees": 203.8,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr",
+        "src-behenian-tradition"
+      ],
+      "tradition": "karma astroloji (Behenian)",
+      "nature": {
+        "text": "Venüs–Mars benzetmesi sık anılır; sayfa doğrulaması yok.",
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "bereket",
+        "beceri",
+        "hasat"
+      ],
+      "interpretation": "Karma pratikte bereket, sanat/beceri ve olgun hasat temalarıyla anılır.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": "Bazı ekoller Spica’yı neredeyse her zaman ‘hayırlı’ okur; nüanslı karma özetler bağlam vurgular.",
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Başak’ın buğday başağı.",
+      "listenText": "Spika, Başak’ın parlak yıldızıdır. Karma astroloji çekirdek setinde Behenian yıldızıdır. Tropikal sistemde yaklaşık Terazi burcundadır.",
+      "visualHint": "Virgo başak",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Behenian; parlak ve temel eğitimde elzem",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Alpha Virginis",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "arcturus",
+      "nameTr": "Arktur",
+      "nameLatin": "Arcturus",
+      "alternateNames": [
+        "Alpha Boötis"
+      ],
+      "constellation": "Boötes",
+      "position": {
+        "longitudeDegrees": 204.2,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr",
+        "src-behenian-tradition"
+      ],
+      "tradition": "karma astroloji (Behenian)",
+      "nature": {
+        "text": null,
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "rehberlik",
+        "koruma",
+        "yol"
+      ],
+      "interpretation": "Karma pratikte rehberlik ve koruyucu yol imgeleriyle anılır.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": "Spica ile boylam yakınlığı nedeniyle bazı listelerde birlikte tartışılır; yorumları ayrı tutulmalıdır.",
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Çoban / ayı bekçisi.",
+      "listenText": "Arktur, Boötes’tedir. Karma astroloji çekirdek setinde Behenian ve parlak yıldızdır.",
+      "visualHint": "Boötes",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Behenian; parlak ve yaygın kullanılan",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Alpha Boötis",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "vega",
+      "nameTr": "Vega",
+      "nameLatin": "Vega",
+      "alternateNames": [
+        "Alpha Lyrae"
+      ],
+      "constellation": "Lyra",
+      "position": {
+        "longitudeDegrees": 285.3,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr",
+        "src-behenian-tradition"
+      ],
+      "tradition": "karma astroloji (Behenian)",
+      "nature": {
+        "text": null,
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "sanat",
+        "zarafet",
+        "ses"
+      ],
+      "interpretation": "Lir bağıyla sanat, zarafet ve ifade imgeleriyle anılır.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": "Behenian büyüsel kullanım anlatıları ile modern sembolik sanat okuması farklıdır; burada öğrenme özeti verilir.",
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Lyra; yaz üçgeni.",
+      "listenText": "Vega, Lyra’dadır. Karma astroloji çekirdek setinde Behenian yıldızıdır. Tropikal sistemde yaklaşık Oğlak burcunda gösterilir.",
+      "visualHint": "Lyra",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Behenian; parlak ve yaygın kullanılan",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Alpha Lyrae",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "capella",
+      "nameTr": "Kapella",
+      "nameLatin": "Capella",
+      "alternateNames": [
+        "Alpha Aurigae"
+      ],
+      "constellation": "Auriga",
+      "position": {
+        "longitudeDegrees": 81.9,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr",
+        "src-behenian-tradition"
+      ],
+      "tradition": "karma astroloji (Behenian)",
+      "nature": {
+        "text": null,
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "koruma",
+        "bereket",
+        "sorumluluk"
+      ],
+      "interpretation": "Karma pratikte koruma, sorumluluk ve bereket imgeleriyle anılır.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": null,
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Arabacı’nın keçisi.",
+      "listenText": "Kapella, Auriga’dadır. Karma astroloji çekirdek setinde Behenian yıldızıdır.",
+      "visualHint": "Auriga",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Behenian; parlak ve yaygın kullanılan",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Alpha Aurigae",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "betelgeuse",
+      "nameTr": "Betelgez",
+      "nameLatin": "Betelgeuse",
+      "alternateNames": [
+        "Alpha Orionis"
+      ],
+      "constellation": "Orion",
+      "position": {
+        "longitudeDegrees": 88.7,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr"
+      ],
+      "tradition": "karma astroloji (modern yaygın kullanım)",
+      "nature": {
+        "text": null,
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "güç",
+        "varlık",
+        "görünürlük"
+      ],
+      "interpretation": "Karma pratikte güçlü varlık ve görünür kişisel enerji imgeleriyle anılır.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": "Behenian listesinde yoktur; modern karma eğitimde Orion üçlüsüyle sık öğretilir.",
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Orion’un omzu.",
+      "listenText": "Betelgez, Orion’un kırmızımsı omuz yıldızıdır. Karma astroloji çekirdek setinde parlak ve yaygın kullanılan bir yıldızdır.",
+      "visualHint": "Orion omuz",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Parlak ve yaygın kullanılan; temel gökyüzü/astroloji eğitiminde elzem",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Alpha Orionis",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "rigel",
+      "nameTr": "Rigel",
+      "nameLatin": "Rigel",
+      "alternateNames": [
+        "Beta Orionis"
+      ],
+      "constellation": "Orion",
+      "position": {
+        "longitudeDegrees": 76.8,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr"
+      ],
+      "tradition": "karma astroloji (modern yaygın kullanım)",
+      "nature": {
+        "text": null,
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "ustalık",
+        "öğretme",
+        "parlaklık"
+      ],
+      "interpretation": "Karma pratikte ustalık, öğretim ve görünür başarı imgeleriyle anılır.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": "Behenian değildir; modern karma setlerde Orion ile birlikte sık geçer.",
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Orion’un ayağı.",
+      "listenText": "Rigel, Orion’un parlak ayak yıldızıdır. Karma astroloji çekirdek setinde yaygın kullanılan bir yıldızdır.",
+      "visualHint": "Orion ayak",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Parlak ve yaygın kullanılan",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Beta Orionis",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "procyon",
+      "nameTr": "Prokiyon",
+      "nameLatin": "Procyon",
+      "alternateNames": [
+        "Alpha Canis Minoris"
+      ],
+      "constellation": "Canis Minor",
+      "position": {
+        "longitudeDegrees": 115.8,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr",
+        "src-behenian-tradition"
+      ],
+      "tradition": "karma astroloji (Behenian)",
+      "nature": {
+        "text": null,
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "çabukluk",
+        "fırsat",
+        "kısa yol"
+      ],
+      "interpretation": "Karma pratikte çabuk fırsat ve kısa yollar imgeleriyle anılır.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": null,
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Küçük Köpek; ‘köpekten önce’.",
+      "listenText": "Prokiyon, Küçük Köpek’tedir. Karma astroloji çekirdek setinde Behenian yıldızıdır.",
+      "visualHint": "Canis Minor",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Behenian; parlak ve yaygın kullanılan",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Alpha Canis Minoris",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "castor",
+      "nameTr": "Kastor",
+      "nameLatin": "Castor",
+      "alternateNames": [
+        "Alpha Geminorum"
+      ],
+      "constellation": "Gemini",
+      "position": {
+        "longitudeDegrees": 110.4,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr"
+      ],
+      "tradition": "karma astroloji (klasik ikizler çifti)",
+      "nature": {
+        "text": null,
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "zeka",
+        "ikilik",
+        "beceri"
+      ],
+      "interpretation": "İkizler mitiyle beceri, zeka ve ikilik temalarıyla anılır.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": "Polluks ile birlikte okunur; bazı ekoller birini diğerinden ‘daha hayırlı’ sayar — bu kartta ikisi de ayrı ve dengeli tutulur.",
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Dioskurlar’dan Kastor.",
+      "listenText": "Kastor, İkizler takımyıldızındadır. Karma astroloji çekirdek setinde klasik ikiz çiftinin biridir.",
+      "visualHint": "Gemini",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Klasik Castor/Pollux çifti; temel eğitimde yaygın",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Alpha Geminorum",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "pollux",
+      "nameTr": "Polluks",
+      "nameLatin": "Pollux",
+      "alternateNames": [
+        "Beta Geminorum"
+      ],
+      "constellation": "Gemini",
+      "position": {
+        "longitudeDegrees": 113.2,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr"
+      ],
+      "tradition": "karma astroloji (klasik ikizler çifti)",
+      "nature": {
+        "text": null,
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "cesaret",
+        "bağlılık",
+        "güç"
+      ],
+      "interpretation": "Kardeş Polluks imgeleriyle cesaret ve bağlılık temaları öne çıkar.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": "Kastor ile yorum farkları ekole göre değişir; tek doğru yoktur.",
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Dioskurlar’dan Polluks.",
+      "listenText": "Polluks, İkizler’in turuncu yıldızıdır. Karma astroloji çekirdek setinde klasik ikiz çiftinin biridir.",
+      "visualHint": "Gemini",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Klasik Castor/Pollux çifti; temel eğitimde yaygın",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Beta Geminorum",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "polaris",
+      "nameTr": "Polaris",
+      "nameLatin": "Polaris",
+      "alternateNames": [
+        "Alpha Ursae Minoris",
+        "Kutup Yıldızı"
+      ],
+      "constellation": "Ursa Minor",
+      "position": {
+        "longitudeDegrees": 88.5,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam; kutup yıldızı olarak konumsal önemi ekliptik boylamından bağımsızdır.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr"
+      ],
+      "tradition": "karma astroloji (yön / rehber imgesi)",
+      "nature": {
+        "text": null,
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "yön",
+        "sabitlik",
+        "rehber"
+      ],
+      "interpretation": "Karma pratikte yön, sabitlik ve rehberlik imgeleriyle anılır.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": "Kutup rolü astronomiktir; astrolojik ‘sabitlik’ okuması semboliktir ve ekole göre değişir.",
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Küçük Ayı’nın ucu; kuzey rehberi.",
+      "listenText": "Polaris, Kutup Yıldızı’dır. Karma astroloji çekirdek setinde yön ve rehber imgesi olarak yer alır. Tropikal boylam yaklaşık İkizler’dedir; kutup rolü ayrı bir olgudur.",
+      "visualHint": "Ursa Minor uç",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Kutup yıldızı; temel gökyüzü/astroloji bilgisinde elzem",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Alpha Ursae Minoris",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "canopus",
+      "nameTr": "Kanopus",
+      "nameLatin": "Canopus",
+      "alternateNames": [
+        "Alpha Carinae"
+      ],
+      "constellation": "Carina",
+      "position": {
+        "longitudeDegrees": 105.0,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam; güney göklerinde.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr"
+      ],
+      "tradition": "karma astroloji (parlak güney yıldızı)",
+      "nature": {
+        "text": null,
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "yolculuk",
+        "pilotaj",
+        "uzaklık"
+      ],
+      "interpretation": "Karma pratikte yolculuk, yön bulma ve uzak hedef imgeleriyle anılır.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": "Kuzey enlemlerde görünmezliği nedeniyle bazı Avrupa merkezli listelerde az geçer; güney ve denizcilik anlatılarında merkezidir.",
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Carina / gemi omurgası; ikinci en parlak yıldız.",
+      "listenText": "Kanopus, Carina’dadır. Karma astroloji çekirdek setinde parlak ve yaygın anılan güney yıldızıdır.",
+      "visualHint": "Carina",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Parlak (ikinci) yıldız; yaygın anılan büyük yıldız",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Alpha Carinae",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "deneb-algedi",
+      "nameTr": "Deneb Algedi",
+      "nameLatin": "Deneb Algedi",
+      "alternateNames": [
+        "Delta Capricorni"
+      ],
+      "constellation": "Capricornus",
+      "position": {
+        "longitudeDegrees": 323.5,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr",
+        "src-behenian-tradition"
+      ],
+      "tradition": "karma astroloji (Behenian)",
+      "nature": {
+        "text": null,
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "adalet",
+        "sınır",
+        "koruma"
+      ],
+      "interpretation": "Karma pratikte adalet, sınır ve koruma imgeleriyle anılır.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": null,
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Oğlak’ın kuyruğu.",
+      "listenText": "Deneb Algedi, Oğlak takımyıldızındadır. Karma astroloji çekirdek setinde Behenian yıldızıdır. Tropikal sistemde yaklaşık Kova burcunda gösterilir.",
+      "visualHint": "Capricornus kuyruk",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Behenian; temel sabit yıldız eğitiminde yaygın",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Delta Capricorni",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "algorab",
+      "nameTr": "Algorab",
+      "nameLatin": "Algorab",
+      "alternateNames": [
+        "Delta Corvi"
+      ],
+      "constellation": "Corvus",
+      "position": {
+        "longitudeDegrees": 213.4,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr",
+        "src-behenian-tradition"
+      ],
+      "tradition": "karma astroloji (Behenian)",
+      "nature": {
+        "text": null,
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "keskinlik",
+        "söz",
+        "uyanıklık"
+      ],
+      "interpretation": "Karma pratikte keskin söz ve uyanıklık imgeleriyle anılır.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": "Bazı geleneksel metinler daha olumsuz ton kullanır; modern karma özetler ‘uyanıklık’ dilini tercih edebilir.",
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Karga’nın kanadı.",
+      "listenText": "Algorab, Corvus’tadır. Karma astroloji çekirdek setinde Behenian yıldızıdır. Tropikal sistemde yaklaşık Akrep burcunda gösterilir.",
+      "visualHint": "Corvus",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Behenian",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Delta Corvi",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "alphard",
+      "nameTr": "Alfard",
+      "nameLatin": "Alphard",
+      "alternateNames": [
+        "Alpha Hydrae"
+      ],
+      "constellation": "Hydra",
+      "position": {
+        "longitudeDegrees": 147.3,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr"
+      ],
+      "tradition": "karma astroloji (yaygın büyük yıldız)",
+      "nature": {
+        "text": null,
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "derinlik",
+        "yalnızlık",
+        "kalp"
+      ],
+      "interpretation": "Karma pratikte derinlik ve yalnız/tekil güç imgeleriyle anılır.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": "Behenian listesinde değildir; modern karma setlerde ‘büyük yılanın kalbi’ olarak sık öğretilir.",
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Hydra’nın kalbi; ‘yalnız olan’.",
+      "listenText": "Alfard, Hydra’nın kalp yıldızıdır. Karma astroloji çekirdek setinde yaygın kullanılan büyük bir yıldızdır. Tropikal sistemde yaklaşık Aslan burcunda gösterilir.",
+      "visualHint": "Hydra",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Parlak ve yaygın kullanılan büyük yıldız",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Alpha Hydrae",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "zubenelgenubi",
+      "nameTr": "Zubenelgenubi",
+      "nameLatin": "Zubenelgenubi",
+      "alternateNames": [
+        "Alpha Librae"
+      ],
+      "constellation": "Libra",
+      "position": {
+        "longitudeDegrees": 225.1,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr"
+      ],
+      "tradition": "karma astroloji (Terazi / kıskaç geleneği)",
+      "nature": {
+        "text": null,
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "denge",
+        "seçim",
+        "güney kepçe"
+      ],
+      "interpretation": "Karma pratikte denge, seçim ve adil tartı imgeleriyle anılır.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": "Eski Akrep kıskacı anlatısı ile modern Terazi dengesi farklı katmanlardır.",
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Terazi’nin güney kepçesi / eski kıskaç.",
+      "listenText": "Zubenelgenubi, Terazi’dedir. Karma astroloji çekirdek setinde denge temalı yaygın bir yıldızdır. Tropikal sistemde yaklaşık Akrep burcunda gösterilir.",
+      "visualHint": "Libra güney",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Yaygın kullanılan; denge/Terazi eğitiminde temel",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Alpha Librae",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "altair",
+      "nameTr": "Altair",
+      "nameLatin": "Altair",
+      "alternateNames": [
+        "Alpha Aquilae"
+      ],
+      "constellation": "Aquila",
+      "position": {
+        "longitudeDegrees": 301.8,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr"
+      ],
+      "tradition": "karma astroloji (yaz üçgeni / yaygın)",
+      "nature": {
+        "text": null,
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "hız",
+        "cesaret",
+        "uçuş"
+      ],
+      "interpretation": "Kartal imgeleriyle hız, cesaret ve yükseliş temalarıyla anılır.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": null,
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Kartal; yaz üçgeni.",
+      "listenText": "Altair, Aquila’dadır. Karma astroloji çekirdek setinde parlak ve yaygın kullanılan bir yıldızdır.",
+      "visualHint": "Aquila",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Parlak ve yaygın kullanılan; yaz üçgeni",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Alpha Aquilae",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    },
+    {
+      "id": "deneb",
+      "nameTr": "Deneb",
+      "nameLatin": "Deneb",
+      "alternateNames": [
+        "Alpha Cygni"
+      ],
+      "constellation": "Cygnus",
+      "position": {
+        "longitudeDegrees": 305.4,
+        "epoch": "2000.0",
+        "coordinateSystem": "tropikal zodyak, jeosentrik",
+        "referenceNote": "Yaklaşık tropikal boylam.",
+        "verified": true
+      },
+      "sourceIds": [
+        "src-astro-public",
+        "src-ecliptic-approx-2000",
+        "src-karma-summary-tr"
+      ],
+      "tradition": "karma astroloji (yaz üçgeni / yaygın)",
+      "nature": {
+        "text": null,
+        "sourceIds": [
+          "src-awaiting"
+        ],
+        "verified": false
+      },
+      "keywords": [
+        "yol",
+        "ilham",
+        "uzaklık"
+      ],
+      "interpretation": "Kuğu’nun kuyruğu olarak yol, ilham ve uzak hedef imgeleriyle anılır.",
+      "interpretationNote": "Özgün özet.",
+      "interpretationDifferences": null,
+      "usageContext": "Çekirdek öğrenme kartı.",
+      "mythology": "Cygnus kuyruğu; yaz üçgeni.",
+      "listenText": "Deneb, Cygnus’tadır. Karma astroloji çekirdek setinde parlak ve yaygın kullanılan bir yıldızdır.",
+      "visualHint": "Cygnus",
+      "dataConfidence": "kısmen doğrulandı",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "tier": "core",
+      "coreReason": "Parlak ve yaygın kullanılan; yaz üçgeni",
+      "listIds": [
+        "orta",
+        "genis-bati"
+      ],
+      "contentType": "fixed_star",
+      "bayerFlamsteed": "Alpha Cygni",
+      "symbol": null,
+      "symbolNote": "Geleneksel sembol bu sürümde doğrulanmadı; uydurulmadı.",
+      "externalLinks": []
+    }
+  ],
+  "nakshatras": [
+    {
+      "id": "nak-ashwini",
+      "order": 1,
+      "nameTr": "Aşvini",
+      "nameSanskrit": "Ashwini",
+      "alternateNames": [],
+      "traditionalDeity": "Aşvinler",
+      "spanLabel": "sidereal Koç 0°00′ – Koç 13°20′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 0.0,
+      "spanEndDegrees": 13.3333,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Aşvini, 27 nakşatradan 1. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Aşvinler (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Aşvini, Sanskritçe Ashwini. Vedik nakşatra öğreniminde 1. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-bharani",
+      "order": 2,
+      "nameTr": "Bharani",
+      "nameSanskrit": "Bharani",
+      "alternateNames": [],
+      "traditionalDeity": "Yama",
+      "spanLabel": "sidereal Koç 13°20′ – Koç 26°40′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 13.3333,
+      "spanEndDegrees": 26.6667,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Bharani, 27 nakşatradan 2. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Yama (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Bharani, Sanskritçe Bharani. Vedik nakşatra öğreniminde 2. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-krittika",
+      "order": 3,
+      "nameTr": "Krittika",
+      "nameSanskrit": "Krittika",
+      "alternateNames": [],
+      "traditionalDeity": "Agni",
+      "spanLabel": "sidereal Koç 26°40′ – Boğa 10°00′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 26.6667,
+      "spanEndDegrees": 40.0,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Krittika, 27 nakşatradan 3. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Agni (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Krittika, Sanskritçe Krittika. Vedik nakşatra öğreniminde 3. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-rohini",
+      "order": 4,
+      "nameTr": "Rohini",
+      "nameSanskrit": "Rohini",
+      "alternateNames": [],
+      "traditionalDeity": "Brahma",
+      "spanLabel": "sidereal Boğa 10°00′ – Boğa 23°20′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 40.0,
+      "spanEndDegrees": 53.3333,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Rohini, 27 nakşatradan 4. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Brahma (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Rohini, Sanskritçe Rohini. Vedik nakşatra öğreniminde 4. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-mrigashira",
+      "order": 5,
+      "nameTr": "Mrigashira",
+      "nameSanskrit": "Mrigashīrsha",
+      "alternateNames": [],
+      "traditionalDeity": "Soma",
+      "spanLabel": "sidereal Boğa 23°20′ – İkizler 6°40′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 53.3333,
+      "spanEndDegrees": 66.6667,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Mrigashira, 27 nakşatradan 5. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Soma (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Mrigashira, Sanskritçe Mrigashīrsha. Vedik nakşatra öğreniminde 5. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-ardra",
+      "order": 6,
+      "nameTr": "Ardra",
+      "nameSanskrit": "Ārdrā",
+      "alternateNames": [],
+      "traditionalDeity": "Rudra",
+      "spanLabel": "sidereal İkizler 6°40′ – İkizler 20°00′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 66.6667,
+      "spanEndDegrees": 80.0,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Ardra, 27 nakşatradan 6. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Rudra (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Ardra, Sanskritçe Ārdrā. Vedik nakşatra öğreniminde 6. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-punarvasu",
+      "order": 7,
+      "nameTr": "Punarvasu",
+      "nameSanskrit": "Punarvasu",
+      "alternateNames": [],
+      "traditionalDeity": "Aditi",
+      "spanLabel": "sidereal İkizler 20°00′ – Yengeç 3°20′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 80.0,
+      "spanEndDegrees": 93.3333,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Punarvasu, 27 nakşatradan 7. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Aditi (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Punarvasu, Sanskritçe Punarvasu. Vedik nakşatra öğreniminde 7. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-pushya",
+      "order": 8,
+      "nameTr": "Pushya",
+      "nameSanskrit": "Pushya",
+      "alternateNames": [],
+      "traditionalDeity": "Brihaspati",
+      "spanLabel": "sidereal Yengeç 3°20′ – Yengeç 16°40′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 93.3333,
+      "spanEndDegrees": 106.6667,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Pushya, 27 nakşatradan 8. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Brihaspati (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Pushya, Sanskritçe Pushya. Vedik nakşatra öğreniminde 8. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-ashlesha",
+      "order": 9,
+      "nameTr": "Ashlesha",
+      "nameSanskrit": "Āshleshā",
+      "alternateNames": [],
+      "traditionalDeity": "Sarpalar",
+      "spanLabel": "sidereal Yengeç 16°40′ – Yengeç 30°00′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 106.6667,
+      "spanEndDegrees": 120.0,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Ashlesha, 27 nakşatradan 9. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Sarpalar (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Ashlesha, Sanskritçe Āshleshā. Vedik nakşatra öğreniminde 9. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-magha",
+      "order": 10,
+      "nameTr": "Magha",
+      "nameSanskrit": "Maghā",
+      "alternateNames": [],
+      "traditionalDeity": "Pitri'ler",
+      "spanLabel": "sidereal Aslan 0°00′ – Aslan 13°20′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 120.0,
+      "spanEndDegrees": 133.3333,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Magha, 27 nakşatradan 10. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Pitri'ler (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Magha, Sanskritçe Maghā. Vedik nakşatra öğreniminde 10. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-purva-phalguni",
+      "order": 11,
+      "nameTr": "Purva Phalguni",
+      "nameSanskrit": "Pūrva Phalgunī",
+      "alternateNames": [],
+      "traditionalDeity": "Bhaga",
+      "spanLabel": "sidereal Aslan 13°20′ – Aslan 26°40′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 133.3333,
+      "spanEndDegrees": 146.6667,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Purva Phalguni, 27 nakşatradan 11. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Bhaga (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Purva Phalguni, Sanskritçe Pūrva Phalgunī. Vedik nakşatra öğreniminde 11. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-uttara-phalguni",
+      "order": 12,
+      "nameTr": "Uttara Phalguni",
+      "nameSanskrit": "Uttara Phalgunī",
+      "alternateNames": [],
+      "traditionalDeity": "Aryaman",
+      "spanLabel": "sidereal Aslan 26°40′ – Başak 10°00′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 146.6667,
+      "spanEndDegrees": 160.0,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Uttara Phalguni, 27 nakşatradan 12. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Aryaman (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Uttara Phalguni, Sanskritçe Uttara Phalgunī. Vedik nakşatra öğreniminde 12. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-hasta",
+      "order": 13,
+      "nameTr": "Hasta",
+      "nameSanskrit": "Hasta",
+      "alternateNames": [],
+      "traditionalDeity": "Savitr",
+      "spanLabel": "sidereal Başak 10°00′ – Başak 23°20′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 160.0,
+      "spanEndDegrees": 173.3333,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Hasta, 27 nakşatradan 13. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Savitr (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Hasta, Sanskritçe Hasta. Vedik nakşatra öğreniminde 13. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-chitra",
+      "order": 14,
+      "nameTr": "Chitra",
+      "nameSanskrit": "Chitrā",
+      "alternateNames": [],
+      "traditionalDeity": "Tvashtr",
+      "spanLabel": "sidereal Başak 23°20′ – Terazi 6°40′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 173.3333,
+      "spanEndDegrees": 186.6667,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Chitra, 27 nakşatradan 14. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Tvashtr (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Chitra, Sanskritçe Chitrā. Vedik nakşatra öğreniminde 14. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-swati",
+      "order": 15,
+      "nameTr": "Swati",
+      "nameSanskrit": "Svātī",
+      "alternateNames": [],
+      "traditionalDeity": "Vayu",
+      "spanLabel": "sidereal Terazi 6°40′ – Terazi 20°00′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 186.6667,
+      "spanEndDegrees": 200.0,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Swati, 27 nakşatradan 15. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Vayu (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Swati, Sanskritçe Svātī. Vedik nakşatra öğreniminde 15. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-vishakha",
+      "order": 16,
+      "nameTr": "Vishakha",
+      "nameSanskrit": "Viśākhā",
+      "alternateNames": [],
+      "traditionalDeity": "Indra-Agni",
+      "spanLabel": "sidereal Terazi 20°00′ – Akrep 3°20′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 200.0,
+      "spanEndDegrees": 213.3333,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Vishakha, 27 nakşatradan 16. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Indra-Agni (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Vishakha, Sanskritçe Viśākhā. Vedik nakşatra öğreniminde 16. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-anuradha",
+      "order": 17,
+      "nameTr": "Anuradha",
+      "nameSanskrit": "Anurādhā",
+      "alternateNames": [],
+      "traditionalDeity": "Mitra",
+      "spanLabel": "sidereal Akrep 3°20′ – Akrep 16°40′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 213.3333,
+      "spanEndDegrees": 226.6667,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Anuradha, 27 nakşatradan 17. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Mitra (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Anuradha, Sanskritçe Anurādhā. Vedik nakşatra öğreniminde 17. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-jyeshtha",
+      "order": 18,
+      "nameTr": "Jyeshtha",
+      "nameSanskrit": "Jyeṣṭhā",
+      "alternateNames": [],
+      "traditionalDeity": "Indra",
+      "spanLabel": "sidereal Akrep 16°40′ – Akrep 30°00′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 226.6667,
+      "spanEndDegrees": 240.0,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Jyeshtha, 27 nakşatradan 18. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Indra (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Jyeshtha, Sanskritçe Jyeṣṭhā. Vedik nakşatra öğreniminde 18. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-mula",
+      "order": 19,
+      "nameTr": "Mula",
+      "nameSanskrit": "Mūla",
+      "alternateNames": [],
+      "traditionalDeity": "Nirriti",
+      "spanLabel": "sidereal Yay 0°00′ – Yay 13°20′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 240.0,
+      "spanEndDegrees": 253.3333,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Mula, 27 nakşatradan 19. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Nirriti (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Mula, Sanskritçe Mūla. Vedik nakşatra öğreniminde 19. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-purva-ashadha",
+      "order": 20,
+      "nameTr": "Purva Ashadha",
+      "nameSanskrit": "Pūrva Aṣāḍhā",
+      "alternateNames": [],
+      "traditionalDeity": "Apas",
+      "spanLabel": "sidereal Yay 13°20′ – Yay 26°40′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 253.3333,
+      "spanEndDegrees": 266.6667,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Purva Ashadha, 27 nakşatradan 20. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Apas (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Purva Ashadha, Sanskritçe Pūrva Aṣāḍhā. Vedik nakşatra öğreniminde 20. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-uttara-ashadha",
+      "order": 21,
+      "nameTr": "Uttara Ashadha",
+      "nameSanskrit": "Uttara Aṣāḍhā",
+      "alternateNames": [],
+      "traditionalDeity": "Vishvedevalar",
+      "spanLabel": "sidereal Yay 26°40′ – Oğlak 10°00′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 266.6667,
+      "spanEndDegrees": 280.0,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Uttara Ashadha, 27 nakşatradan 21. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Vishvedevalar (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Uttara Ashadha, Sanskritçe Uttara Aṣāḍhā. Vedik nakşatra öğreniminde 21. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-shravana",
+      "order": 22,
+      "nameTr": "Shravana",
+      "nameSanskrit": "Śravaṇa",
+      "alternateNames": [],
+      "traditionalDeity": "Vishnu",
+      "spanLabel": "sidereal Oğlak 10°00′ – Oğlak 23°20′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 280.0,
+      "spanEndDegrees": 293.3333,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Shravana, 27 nakşatradan 22. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Vishnu (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Shravana, Sanskritçe Śravaṇa. Vedik nakşatra öğreniminde 22. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-dhanishta",
+      "order": 23,
+      "nameTr": "Dhanishta",
+      "nameSanskrit": "Dhaniṣṭhā",
+      "alternateNames": [],
+      "traditionalDeity": "Vasular",
+      "spanLabel": "sidereal Oğlak 23°20′ – Kova 6°40′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 293.3333,
+      "spanEndDegrees": 306.6667,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Dhanishta, 27 nakşatradan 23. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Vasular (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Dhanishta, Sanskritçe Dhaniṣṭhā. Vedik nakşatra öğreniminde 23. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-shatabhisha",
+      "order": 24,
+      "nameTr": "Shatabhisha",
+      "nameSanskrit": "Śatabhiṣaj",
+      "alternateNames": [],
+      "traditionalDeity": "Varuna",
+      "spanLabel": "sidereal Kova 6°40′ – Kova 20°00′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 306.6667,
+      "spanEndDegrees": 320.0,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Shatabhisha, 27 nakşatradan 24. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Varuna (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Shatabhisha, Sanskritçe Śatabhiṣaj. Vedik nakşatra öğreniminde 24. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-purva-bhadrapada",
+      "order": 25,
+      "nameTr": "Purva Bhadrapada",
+      "nameSanskrit": "Pūrva Bhādrapadā",
+      "alternateNames": [],
+      "traditionalDeity": "Aja Ekapada",
+      "spanLabel": "sidereal Kova 20°00′ – Balık 3°20′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 320.0,
+      "spanEndDegrees": 333.3333,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Purva Bhadrapada, 27 nakşatradan 25. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Aja Ekapada (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Purva Bhadrapada, Sanskritçe Pūrva Bhādrapadā. Vedik nakşatra öğreniminde 25. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-uttara-bhadrapada",
+      "order": 26,
+      "nameTr": "Uttara Bhadrapada",
+      "nameSanskrit": "Uttara Bhādrapadā",
+      "alternateNames": [],
+      "traditionalDeity": "Ahir Budhnya",
+      "spanLabel": "sidereal Balık 3°20′ – Balık 16°40′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 333.3333,
+      "spanEndDegrees": 346.6667,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Uttara Bhadrapada, 27 nakşatradan 26. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Ahir Budhnya (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Uttara Bhadrapada, Sanskritçe Uttara Bhādrapadā. Vedik nakşatra öğreniminde 26. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    },
+    {
+      "id": "nak-revati",
+      "order": 27,
+      "nameTr": "Revati",
+      "nameSanskrit": "Revatī",
+      "alternateNames": [],
+      "traditionalDeity": "Pushan",
+      "spanLabel": "sidereal Balık 16°40′ – Balık 30°00′ (geleneksel eşit dilim)",
+      "spanStartDegrees": 346.6667,
+      "spanEndDegrees": 360.0,
+      "zodiacNote": "Nakşatra dilimleri sidereal zodyak bölümleridir; Batı tropikal sabit yıldız boylamı değildir.",
+      "contentType": "nakshatra",
+      "listIds": [
+        "vedik-naksatra",
+        "karma"
+      ],
+      "sourceIds": [
+        "src-naksatra-wikipedia",
+        "src-naksatra-himalayan"
+      ],
+      "tradition": "Vedik astroloji — nakşatra",
+      "keywords": [
+        "nakşatra",
+        "ay konağı"
+      ],
+      "interpretation": "Revati, 27 nakşatradan 27. sıradadır. Bu bir ay konağı / zodyak bölümüdür; tekil sabit yıldız kaydı değildir. Sembolik öğrenme kartıdır; bilimsel kişilik veya gelecek iddiası yoktur.",
+      "interpretationNote": "Özgün kısa Türkçe eğitim özeti. Telifli kitaptan alıntı değildir.",
+      "interpretationDifferences": "Bazı geleneklerde Abhijit 28. nakşatra olarak ayrıca ele alınır; bu kart standart 27’lik sıradadır.",
+      "mythology": "Geleneksel yönetici/ilişkili tanrı çerçevesi: Pushan (Wikipedia List of Nakshatras çerçevesinde anılan geleneksel atıf).",
+      "listenText": "Revati, Sanskritçe Revatī. Vedik nakşatra öğreniminde 27. konaktır. Batı sabit yıldız kataloğuyla aynı veri türü değildir.",
+      "dataConfidence": "ad ve sıra Wikipedia listesi çerçevesinde; yorumlar kısa eğitim özeti",
+      "verificationStatus": "partially_verified",
+      "lastUpdated": "2026-03-15",
+      "externalLinks": [
+        {
+          "label": "List of Nakshatras (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+        },
+        {
+          "label": "Hindu Astrology’s Lunar Mansions",
+          "url": "https://www.himalayanacademy.com/media/books/hindu-astrologys-lunar-mansions_ei/web/toc.html"
+        }
+      ]
+    }
+  ],
+  "about": {
+    "sections": [
+      {
+        "id": "what-is",
+        "title": "Sabit yıldızlar nedir?",
+        "paragraphs": [
+          "Astronomide yıldızlar fiziksel olarak tamamen sabit değildir; kendi hareketleri (proper motion) vardır.",
+          "Astrolojide ‘sabit yıldız’ terimi, gezegenler gibi hızlı görünen hareket eden gökcisimlerinden ayırmak için tarihsel olarak kullanılmıştır.",
+          "Bir yıldızın takımyıldızı ile astrolojik burç konumu aynı şey değildir: takımyıldız gökyüzündeki yıldız grubudur; burç derecesi seçilen zodyak sistemine, epoch’a ve hesaplama yöntemine göre değişebilir."
+        ]
+      },
+      {
+        "id": "what-is-not",
+        "title": "Sabit yıldızlar ne değildir?",
+        "paragraphs": [
+          "‘Sabit’ kelimesi, yıldızın fiziksel olarak hiç hareket etmediği anlamına gelmez.",
+          "Evrensel olarak kabul edilmiş tek bir sabit yıldız kataloğu yoktur; ekoller farklı listeler kullanır.",
+          "Her yıldız tüm haritalarda etkin değildir ve her ekolde aynı yorumlanmaz.",
+          "Astrolojik yorumlar geleneksel/sembolik yorumlardır; bilimsel olarak kanıtlanmış kişilik veya gelecek belirteçleri gibi sunulmamalıdır."
+        ]
+      }
+    ],
+    "authors": [
+      {
+        "id": "brady",
+        "name": "Bernadette Brady",
+        "work": "Brady’s Book of Fixed Stars",
+        "tradition": "modern Batı / görsel astroloji",
+        "approxScope": "Yayınevi tanıtımına göre 176 yıldız (21. yüzyıl konumları).",
+        "appMapping": "Geniş Batı listesi — kapsam hedefi; uygulamada Brady sayfa doğrulamalı tam katalog yok.",
+        "url": "https://www.simonandschuster.co.uk/books/Bradys-Book-of-Fixed-Stars/Bernadette-Brady/Weiser-Classics-Series/9781578638383"
+      },
+      {
+        "id": "robson",
+        "name": "Vivian E. Robson",
+        "work": "The Fixed Stars and Constellations in Astrology (1923)",
+        "tradition": "klasik Batı astrolojisi",
+        "approxScope": "Bazı sayımlarda ~150 anılır; kitap yıldız dışı nesneleri de kapsayabilir — kesin sayı doğrulanmadan iddia edilmez.",
+        "appMapping": "Dar Batı listesi — kaynak doğrulanacak; Robson satır satır eşleşme yok.",
+        "url": "https://www.astro.com/astrowiki/en/Vivian_Robson"
+      },
+      {
+        "id": "astrodienst",
+        "name": "Astrodienst / astro.com",
+        "work": "Sabit yıldız kataloğu ve harita platformu",
+        "tradition": "platform",
+        "approxScope": "Platform kataloğu; uygulama bu veriyi içe aktarmaz.",
+        "appMapping": "Bilgilendirme bağlantısı. Uygulama listeleri ‘Astrodienst listesi’ olarak adlandırılmaz.",
+        "url": "https://www.astro.com/swisseph/fstarlist.htm"
+      },
+      {
+        "id": "vedic",
+        "name": "Vedik nakşatra geleneği",
+        "work": "27 nakşatra (bazı geleneklerde Abhijit 28.)",
+        "tradition": "Vedik astroloji",
+        "approxScope": "Ay konakları / zodyak bölümleri — bireysel sabit yıldız listesi değil.",
+        "appMapping": "Vedik — Nakşatra Öğrenimi ve Karma karşılaştırmalı mod.",
+        "url": "https://en.wikipedia.org/wiki/List_of_Nakshatras"
+      },
+      {
+        "id": "behenian",
+        "name": "Behenian yıldızları",
+        "work": "15 Behenian sabit yıldız geleneği",
+        "tradition": "ortaçağ / Behenian",
+        "approxScope": "Tarihsel 15’li seçki; Orta listede ilgili üyeler çekirdek gerekçesiyle işaretlenir.",
+        "appMapping": "Ayrı katalog seçeneği değil; Orta liste içinde gelenek etiketi.",
+        "url": null
+      }
+    ],
+    "offlineNote": "Dış kaynak bağlantıları internet gerektirir; katalog ve temel öğrenme içeriği çevrimdışı çalışır.",
+    "howToTips": [
+      "Önce ‘Öğrenme listem’den Dar, Orta, Geniş, Vedik veya Karma seçeneğini seç.",
+      "Günün Öğrenme Kartı’na dokunarak bugün için seçilen yıldızı aç.",
+      "Burçlara Göre Keşfet’te Koç’tan başlayıp burç başlığına dokunarak o listede eşleşen yıldızları gör. (Vedik modda nakşatra akışı kullanılır.)",
+      "Rastgele Yıldız Aç ile seçili listeden beklenmedik bir kart keşfet.",
+      "Kartı açınca kaynak, burç derecesi, takımyıldız ve mevcutsa dış bağlantıları incele.",
+      "Dinle düğmesiyle kart metnini cihazın Türkçe ses motorundan dinle; cihazda Türkçe ses yoksa ekrandaki metni okuyabilirsin.",
+      "Dış kaynak bağlantıları internet gerektirir; katalog ve temel öğrenme içeriği çevrimdışı kullanılabilir.",
+      "Listeni istediğin zaman değiştir; günlük kart ve katalog yeni seçime göre güncellenir."
+    ]
+  }
+}
