@@ -2,6 +2,7 @@ package com.sabityildizlar.app.ui.screens
 
 import android.content.Intent
 import android.net.Uri
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -57,6 +58,10 @@ fun StarDetailsPageScreen(
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
+    BackHandler {
+        onStop()
+        onBack()
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()

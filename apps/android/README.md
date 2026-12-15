@@ -9,7 +9,7 @@ Offline fixed-star learning cards for personal use.
 English is the default language. Turkish is fully supported (Settings → Language).  
 Varsayılan dil İngilizce. Türkçe tam desteklenir (Ayarlar → Dil).
 
-Version 3.1: full-screen Cosmographic star cards with **per-zodiac-sign frame designs** (12 + Neutral), name/sigil-first hierarchy (tap → details page; in random mode a **Details** button opens the page while tap advances), swipe navigation, ~150 named catalog records, WebP backgrounds + gradient fallback.
+Version 3.2: full-screen Cosmographic cards with per-sign frames, name/sigil-first hierarchy, HorizontalPager + haptics, gesture coach, position indicators, filters, sign jump, a11y controls, last-position resume, WebP cache/preload, ~150 records.
 
 ## Requirements
 

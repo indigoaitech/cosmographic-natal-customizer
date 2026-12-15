@@ -1,5 +1,8 @@
 package com.sabityildizlar.app.ui.screens
 
+import android.view.HapticFeedbackConstants
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -16,25 +19,50 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Menu
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -43,65 +71,312 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sabityildizlar.app.R
+import com.sabityildizlar.app.data.CardFilter
 import com.sabityildizlar.app.domain.ContentType
 import com.sabityildizlar.app.domain.LearningItem
 import com.sabityildizlar.app.domain.ZodiacSign
 import com.sabityildizlar.app.ui.components.CardBackground
+import com.sabityildizlar.app.ui.components.GestureCoachOverlay
 import com.sabityildizlar.app.ui.components.ZodiacStyle
 import com.sabityildizlar.app.ui.theme.CosmoGold
 import com.sabityildizlar.app.ui.theme.NeonCyan
 import com.sabityildizlar.app.ui.theme.NeonMint
 import com.sabityildizlar.app.ui.theme.TextMuted
 import com.sabityildizlar.app.ui.theme.TextPrimary
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.launch
 import kotlin.math.abs
 
-/**
- * Full-screen card face: name + sigils dominate.
- * Normal mode: tap opens details. Random mode: tap = next card; use Details button for full page.
- */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun StarDetailScreen(
-    item: LearningItem?,
+    deck: List<LearningItem>,
+    initialId: String?,
+    favorites: Set<String>,
+    learned: Set<String>,
+    cardFilter: CardFilter,
     randomMode: Boolean = false,
-    onNextStar: (() -> Unit)? = null,
-    onPrevStar: (() -> Unit)? = null,
-    onNextSign: (() -> Unit)? = null,
-    onPrevSign: (() -> Unit)? = null,
+    showCoach: Boolean = false,
+    onFilterChange: (CardFilter) -> Unit,
+    onToggleFavorite: (String) -> Unit,
+    onToggleLearned: (String) -> Unit,
+    onPageChanged: (String) -> Unit,
+    onOpenDetails: (String) -> Unit,
     onRandomTap: (() -> Unit)? = null,
     onRandomBack: (() -> Unit)? = null,
-    onOpenDetails: () -> Unit,
+    onDismissCoach: () -> Unit,
     onBack: () -> Unit
 ) {
+    val scope = rememberCoroutineScope()
+    val haptics = LocalHapticFeedback.current
+    val view = LocalView.current
+
+    if (deck.isEmpty()) {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(Color(0xFF070B18))
+                .statusBarsPadding()
+                .padding(24.dp)
+        ) {
+            TextButton(onClick = onBack) { Text(stringResource(R.string.back), color = NeonCyan) }
+            Text(
+                stringResource(R.string.filter_empty),
+                color = TextMuted,
+                modifier = Modifier.align(Alignment.Center)
+            )
+        }
+        return
+    }
+
+    val startIndex = remember(deck, initialId) {
+        val idx = deck.indexOfFirst { it.id == initialId }
+        if (idx >= 0) idx else 0
+    }
+    val pagerState = rememberPagerState(initialPage = startIndex, pageCount = { deck.size })
+
+    LaunchedEffect(pagerState, deck) {
+        snapshotFlow { pagerState.currentPage }
+            .distinctUntilChanged()
+            .collect { page ->
+                deck.getOrNull(page)?.id?.let { onPageChanged(it) }
+                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+            }
+    }
+
+    // Keep pager in sync if filter/deck rebuilds around current id
+    LaunchedEffect(deck, initialId) {
+        val idx = deck.indexOfFirst { it.id == initialId }.takeIf { it >= 0 } ?: return@LaunchedEffect
+        if (pagerState.currentPage != idx) pagerState.scrollToPage(idx)
+    }
+
+    var signMenuOpen by remember { mutableStateOf(false) }
+
+    BackHandler(onBack = onBack)
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        HorizontalPager(
+            state = pagerState,
+            modifier = Modifier.fillMaxSize(),
+            key = { deck[it].id },
+            userScrollEnabled = !randomMode
+        ) { page ->
+            val item = deck[page]
+            val preload = listOfNotNull(
+                deck.getOrNull(page - 1)?.id,
+                deck.getOrNull(page + 1)?.id
+            )
+            CardFacePage(
+                item = item,
+                isFavorite = item.id in favorites,
+                isLearned = item.id in learned,
+                randomMode = randomMode,
+                preloadIds = preload,
+                onOpenDetails = { onOpenDetails(item.id) },
+                onToggleFavorite = { onToggleFavorite(item.id) },
+                onToggleLearned = { onToggleLearned(item.id) },
+                onRandomTap = onRandomTap,
+                verticalSwipe = if (!randomMode) {
+                    { deltaSign ->
+                        val target = neighborSignIndex(deck, page, deltaSign)
+                        if (target != null) scope.launch { pagerState.animateScrollToPage(target) }
+                    }
+                } else null
+            )
+        }
+
+        // Top chrome
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(horizontal = 8.dp, vertical = 4.dp)
+        ) {
+            val page = pagerState.currentPage
+            val (signName, signPos, signTotal) = signProgressLocal(deck, page)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                TextButton(onClick = onBack) {
+                    Text(stringResource(R.string.back), color = NeonCyan)
+                }
+                Spacer(modifier = Modifier.weight(1f))
+                Text(
+                    stringResource(R.string.position_indicator, page + 1, deck.size),
+                    color = TextPrimary.copy(alpha = 0.9f),
+                    style = MaterialTheme.typography.labelLarge
+                )
+                if (randomMode) {
+                    TextButton(onClick = {
+                        deck.getOrNull(pagerState.currentPage)?.id?.let(onOpenDetails)
+                    }) {
+                        Text(stringResource(R.string.open_details), color = CosmoGold)
+                    }
+                }
+            }
+            Text(
+                text = if (signName != null && signTotal > 0) {
+                    stringResource(
+                        R.string.sign_progress,
+                        localizedSignName(ZodiacSign.entries.find { it.name == signName }),
+                        signPos,
+                        signTotal
+                    )
+                } else stringResource(R.string.unplaced_section),
+                color = TextMuted,
+                style = MaterialTheme.typography.labelSmall,
+                modifier = Modifier.padding(start = 12.dp, bottom = 4.dp)
+            )
+
+            // Filters
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                modifier = Modifier.padding(horizontal = 8.dp)
+            ) {
+                FilterChipCompact(stringResource(R.string.filter_all), cardFilter == CardFilter.ALL) {
+                    onFilterChange(CardFilter.ALL)
+                }
+                FilterChipCompact(stringResource(R.string.filter_favorites), cardFilter == CardFilter.FAVORITES) {
+                    onFilterChange(CardFilter.FAVORITES)
+                }
+                FilterChipCompact(stringResource(R.string.filter_learned), cardFilter == CardFilter.LEARNED) {
+                    onFilterChange(CardFilter.LEARNED)
+                }
+                Box {
+                    TextButton(onClick = { signMenuOpen = true }) {
+                        Icon(Icons.Outlined.Menu, contentDescription = stringResource(R.string.cd_sign_jump), tint = CosmoGold)
+                        Text(stringResource(R.string.jump_sign), color = CosmoGold, modifier = Modifier.padding(start = 4.dp))
+                    }
+                    DropdownMenu(expanded = signMenuOpen, onDismissRequest = { signMenuOpen = false }) {
+                        ZodiacSign.entries.forEach { sign ->
+                            val target = deck.indexOfFirst { it.sign == sign }
+                            DropdownMenuItem(
+                                text = { Text(localizedSignName(sign) + if (target < 0) " —" else "") },
+                                enabled = target >= 0,
+                                onClick = {
+                                    signMenuOpen = false
+                                    if (target >= 0) scope.launch { pagerState.animateScrollToPage(target) }
+                                }
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        // Non-gesture prev/next
+        if (!randomMode) {
+            Row(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .navigationBarsPadding()
+                    .padding(bottom = 12.dp)
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                IconButton(
+                    onClick = {
+                        scope.launch {
+                            val p = (pagerState.currentPage - 1).mod(deck.size)
+                            pagerState.animateScrollToPage(p)
+                        }
+                    },
+                    modifier = Modifier.semantics { contentDescription = "" }
+                ) {
+                    Icon(
+                        Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = stringResource(R.string.cd_prev),
+                        tint = NeonCyan
+                    )
+                }
+                IconButton(
+                    onClick = {
+                        scope.launch {
+                            val p = (pagerState.currentPage + 1).mod(deck.size)
+                            pagerState.animateScrollToPage(p)
+                        }
+                    }
+                ) {
+                    Icon(
+                        Icons.AutoMirrored.Filled.ArrowForward,
+                        contentDescription = stringResource(R.string.cd_next),
+                        tint = NeonCyan
+                    )
+                }
+            }
+        } else if (onRandomBack != null) {
+            // subtle back affordance in random
+            IconButton(
+                onClick = onRandomBack,
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .navigationBarsPadding()
+                    .padding(12.dp)
+            ) {
+                Icon(
+                    Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = stringResource(R.string.cd_prev),
+                    tint = NeonCyan.copy(alpha = 0.8f)
+                )
+            }
+        }
+
+        if (showCoach) {
+            GestureCoachOverlay(randomMode = randomMode, onDismiss = onDismissCoach)
+        }
+    }
+}
+
+@Composable
+private fun CardFacePage(
+    item: LearningItem,
+    isFavorite: Boolean,
+    isLearned: Boolean,
+    randomMode: Boolean,
+    preloadIds: List<String>,
+    onOpenDetails: () -> Unit,
+    onToggleFavorite: () -> Unit,
+    onToggleLearned: () -> Unit,
+    onRandomTap: (() -> Unit)?,
+    verticalSwipe: ((Int) -> Unit)?
+) {
     var dragAcc by remember { mutableStateOf(Offset.Zero) }
-    val swipeThreshold = 90f
+    val cdOpen = stringResource(R.string.cd_open_details)
+    val cdPrev = stringResource(R.string.cd_prev)
+    val cdNext = stringResource(R.string.cd_next)
+    val cardCd = stringResource(R.string.cd_card_face, item.nameTr)
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .pointerInput(item?.id, randomMode) {
-                detectDragGestures(
-                    onDragEnd = {
-                        val dx = dragAcc.x
-                        val dy = dragAcc.y
-                        dragAcc = Offset.Zero
-                        if (abs(dx) < swipeThreshold && abs(dy) < swipeThreshold) return@detectDragGestures
-                        if (abs(dx) >= abs(dy)) {
-                            if (randomMode) {
-                                if (dx > 0) onRandomBack?.invoke()
-                            } else {
-                                if (dx < 0) onNextStar?.invoke() else onPrevStar?.invoke()
-                            }
-                        } else if (!randomMode) {
-                            if (dy < 0) onNextSign?.invoke() else onPrevSign?.invoke()
-                        }
-                    },
-                    onDragCancel = { dragAcc = Offset.Zero },
-                    onDrag = { change, amount ->
-                        change.consume()
-                        dragAcc += amount
-                    }
+            .semantics(mergeDescendants = false) {
+                contentDescription = cardCd
+                customActions = listOf(
+                    CustomAccessibilityAction(cdOpen) { onOpenDetails(); true },
+                    CustomAccessibilityAction(cdPrev) { true },
+                    CustomAccessibilityAction(cdNext) { true }
                 )
             }
+            .then(
+                if (verticalSwipe != null) {
+                    Modifier.pointerInput(item.id) {
+                        detectDragGestures(
+                            onDragEnd = {
+                                val dy = dragAcc.y
+                                val dx = dragAcc.x
+                                dragAcc = Offset.Zero
+                                if (abs(dy) > abs(dx) && abs(dy) > 90f) {
+                                    verticalSwipe(if (dy < 0) +1 else -1)
+                                }
+                            },
+                            onDragCancel = { dragAcc = Offset.Zero },
+                            onDrag = { c, a -> c.consume(); dragAcc += a }
+                        )
+                    }
+                } else Modifier
+            )
             .then(
                 if (randomMode && onRandomTap != null) {
                     Modifier.clickable(role = Role.Button) { onRandomTap() }
@@ -110,50 +385,25 @@ fun StarDetailScreen(
                 }
             )
     ) {
-        CardBackground(starId = item?.id?.takeIf { item.contentType == ContentType.fixed_star })
+        CardBackground(
+            starId = item.id.takeIf { item.contentType == ContentType.fixed_star },
+            preloadIds = preloadIds
+        )
 
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
                 .navigationBarsPadding()
-                .padding(horizontal = 22.dp, vertical = 10.dp)
+                .padding(horizontal = 22.dp)
+                .padding(top = 108.dp, bottom = 56.dp)
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                TextButton(onClick = onBack) {
-                    Text(stringResource(R.string.back), color = NeonCyan)
-                }
-                if (randomMode) {
-                    // Clear separate path to details while tap advances random cards
-                    TextButton(onClick = onOpenDetails) {
-                        Text(
-                            stringResource(R.string.open_details),
-                            color = CosmoGold,
-                            style = MaterialTheme.typography.labelLarge
-                        )
-                    }
-                }
-            }
-
-            if (item == null) {
-                InfoBanner(stringResource(R.string.item_missing))
-                return@Column
-            }
-            if (!item.inCurrentList) {
-                InfoBanner(stringResource(R.string.not_in_list))
-            }
-
-            Spacer(modifier = Modifier.weight(0.22f))
+            Spacer(modifier = Modifier.weight(0.12f))
 
             val sigil = ZodiacStyle.natureSigil(item.natureText, item.symbol)
             val glyph = ZodiacStyle.glyph(item.sign)
             val element = ZodiacStyle.element(item.sign)
 
-            // --- Hero hierarchy: sigils + name first ---------------------------------
             Text(
                 text = sigil,
                 color = CosmoGold,
@@ -166,88 +416,79 @@ fun StarDetailScreen(
                 text = item.nameTr,
                 color = TextPrimary,
                 style = MaterialTheme.typography.displayLarge.copy(
-                    fontSize = 48.sp,
-                    lineHeight = 52.sp,
+                    fontSize = 44.sp,
+                    lineHeight = 48.sp,
                     fontWeight = FontWeight.Bold
                 ),
                 textAlign = TextAlign.Center,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .semantics { heading() }
+                modifier = Modifier.fillMaxWidth().semantics { heading() }
             )
             Text(
                 text = item.nameAlt,
-                color = NeonCyan.copy(alpha = 0.85f),
+                color = NeonCyan.copy(alpha = 0.9f),
                 style = MaterialTheme.typography.titleMedium,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
             )
 
-            Spacer(modifier = Modifier.height(22.dp))
+            Spacer(modifier = Modifier.height(18.dp))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = glyph,
-                    color = CosmoGold,
-                    fontSize = 52.sp,
-                    modifier = Modifier.padding(end = 14.dp)
-                )
-                Column(horizontalAlignment = Alignment.Start) {
+                Text(glyph, color = CosmoGold, fontSize = 48.sp, modifier = Modifier.padding(end = 12.dp))
+                Column {
                     Text(
-                        text = item.sign?.let { localizedSign(it) }
-                            ?: stringResource(R.string.unplaced_sign),
+                        item.sign?.let { localizedSignName(it) } ?: stringResource(R.string.unplaced_sign),
                         color = TextPrimary,
-                        style = MaterialTheme.typography.headlineMedium.copy(fontSize = 26.sp)
+                        style = MaterialTheme.typography.headlineMedium.copy(fontSize = 24.sp)
                     )
                     element?.let {
-                        Text(
-                            text = stringResource(it.labelRes),
-                            color = NeonMint,
-                            style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp)
-                        )
+                        Text(stringResource(it.labelRes), color = NeonMint, style = MaterialTheme.typography.titleMedium)
                     }
+                }
+            }
+
+            // Favorite / learned on-card (compact)
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
+                horizontalArrangement = Arrangement.Center
+            ) {
+                IconButton(onClick = onToggleFavorite) {
+                    Icon(
+                        if (isFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                        contentDescription = stringResource(R.string.cd_favorite),
+                        tint = if (isFavorite) CosmoGold else TextMuted
+                    )
+                }
+                IconButton(onClick = onToggleLearned) {
+                    Icon(
+                        if (isLearned) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
+                        contentDescription = stringResource(R.string.cd_learned),
+                        tint = if (isLearned) NeonMint else TextMuted
+                    )
                 }
             }
 
             Spacer(modifier = Modifier.weight(0.28f))
 
-            // --- Subdued teaser (curiosity, not the focus) ---------------------------
-            val teaser = item.interpretation
-                ?: item.interpretationNote
-                ?: item.positionLabel
+            val teaser = item.interpretation ?: item.interpretationNote ?: item.positionLabel
             Text(
                 text = teaser.take(90) + if (teaser.length > 90) "…" else "",
-                color = TextMuted.copy(alpha = 0.72f),
+                color = TextMuted.copy(alpha = 0.75f),
                 style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp, lineHeight = 18.sp),
                 textAlign = TextAlign.Center,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 12.dp)
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)
             )
 
-            if (item.positionLabel.isNotBlank() && item.interpretation != null) {
-                Text(
-                    text = item.positionLabel,
-                    color = TextMuted.copy(alpha = 0.55f),
-                    style = MaterialTheme.typography.labelSmall,
-                    textAlign = TextAlign.Center,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp)
-                )
-            }
+            Spacer(modifier = Modifier.height(16.dp))
 
-            Spacer(modifier = Modifier.height(20.dp))
-
-            // Subtle tap affordance (glow chip) — not competing with the hero
             if (!randomMode) {
                 TapHintGlow(
                     label = stringResource(R.string.tap_for_details),
@@ -255,39 +496,38 @@ fun StarDetailScreen(
                 )
             } else {
                 Text(
-                    text = stringResource(R.string.random_tap_hint),
-                    color = TextMuted.copy(alpha = 0.65f),
+                    stringResource(R.string.random_tap_hint),
+                    color = TextMuted.copy(alpha = 0.7f),
                     style = MaterialTheme.typography.labelSmall,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
-
-            Spacer(modifier = Modifier.height(12.dp))
-            Text(
-                text = stringResource(R.string.swipe_hint_short),
-                color = TextMuted.copy(alpha = 0.45f),
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
-            )
-            Spacer(modifier = Modifier.height(8.dp))
         }
     }
+}
+
+@Composable
+private fun FilterChipCompact(label: String, selected: Boolean, onClick: () -> Unit) {
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        label = { Text(label, style = MaterialTheme.typography.labelSmall) },
+        colors = FilterChipDefaults.filterChipColors(
+            selectedContainerColor = CosmoGold.copy(alpha = 0.28f),
+            labelColor = TextPrimary
+        )
+    )
 }
 
 @Composable
 private fun TapHintGlow(label: String, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
-            .shadow(10.dp, CircleShape, ambientColor = CosmoGold.copy(alpha = 0.45f), spotColor = NeonCyan.copy(alpha = 0.4f))
+            .shadow(10.dp, CircleShape, ambientColor = CosmoGold.copy(alpha = 0.4f), spotColor = NeonCyan.copy(alpha = 0.35f))
             .background(
                 brush = Brush.radialGradient(
-                    colors = listOf(
-                        CosmoGold.copy(alpha = 0.22f),
-                        NeonCyan.copy(alpha = 0.10f),
-                        Color.Transparent
-                    )
+                    colors = listOf(CosmoGold.copy(alpha = 0.22f), NeonCyan.copy(alpha = 0.08f), Color.Transparent)
                 ),
                 shape = RoundedCornerShape(24.dp)
             )
@@ -295,34 +535,56 @@ private fun TapHintGlow(label: String, modifier: Modifier = Modifier) {
             .padding(horizontal = 18.dp, vertical = 8.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Box(
-                modifier = Modifier
-                    .size(7.dp)
-                    .background(CosmoGold.copy(alpha = 0.85f), CircleShape)
-            )
-            Text(
-                text = label,
-                color = TextPrimary.copy(alpha = 0.82f),
-                style = MaterialTheme.typography.labelMedium
-            )
+            Box(Modifier.size(7.dp).background(CosmoGold.copy(alpha = 0.85f), CircleShape))
+            Text(label, color = TextPrimary.copy(alpha = 0.88f), style = MaterialTheme.typography.labelMedium)
         }
     }
 }
 
-@Composable
-private fun localizedSign(sign: ZodiacSign): String = stringResource(
-    when (sign) {
-        ZodiacSign.Aries -> R.string.sign_aries
-        ZodiacSign.Taurus -> R.string.sign_taurus
-        ZodiacSign.Gemini -> R.string.sign_gemini
-        ZodiacSign.Cancer -> R.string.sign_cancer
-        ZodiacSign.Leo -> R.string.sign_leo
-        ZodiacSign.Virgo -> R.string.sign_virgo
-        ZodiacSign.Libra -> R.string.sign_libra
-        ZodiacSign.Scorpio -> R.string.sign_scorpio
-        ZodiacSign.Sagittarius -> R.string.sign_sagittarius
-        ZodiacSign.Capricorn -> R.string.sign_capricorn
-        ZodiacSign.Aquarius -> R.string.sign_aquarius
-        ZodiacSign.Pisces -> R.string.sign_pisces
+private fun neighborSignIndex(deck: List<LearningItem>, index: Int, delta: Int): Int? {
+    if (deck.isEmpty()) return null
+    val current = deck[index]
+    val currentSign = current.sign
+    if (currentSign == null) {
+        val placed = deck.mapIndexedNotNull { i, it -> it.sign?.let { s -> i to s } }
+        if (placed.isEmpty()) return (index + delta).mod(deck.size)
+        return if (delta > 0) placed.first().first else placed.last().first
     }
-)
+    var order = currentSign.order
+    repeat(12) {
+        order = (order + delta).mod(12)
+        val sign = ZodiacSign.fromOrder(order)
+        val hit = deck.indexOfFirst { it.sign == sign }
+        if (hit >= 0) return hit
+    }
+    return null
+}
+
+private fun signProgressLocal(deck: List<LearningItem>, index: Int): Triple<String?, Int, Int> {
+    if (deck.isEmpty() || index !in deck.indices) return Triple(null, 0, 0)
+    val sign = deck[index].sign
+    val inSign = deck.withIndex().filter { it.value.sign == sign }
+    val pos = inSign.indexOfFirst { it.index == index }.let { if (it < 0) 0 else it + 1 }
+    return Triple(sign?.name, pos, inSign.size)
+}
+
+@Composable
+private fun localizedSignName(sign: ZodiacSign?): String {
+    if (sign == null) return stringResource(R.string.unplaced_sign)
+    return stringResource(
+        when (sign) {
+            ZodiacSign.Aries -> R.string.sign_aries
+            ZodiacSign.Taurus -> R.string.sign_taurus
+            ZodiacSign.Gemini -> R.string.sign_gemini
+            ZodiacSign.Cancer -> R.string.sign_cancer
+            ZodiacSign.Leo -> R.string.sign_leo
+            ZodiacSign.Virgo -> R.string.sign_virgo
+            ZodiacSign.Libra -> R.string.sign_libra
+            ZodiacSign.Scorpio -> R.string.sign_scorpio
+            ZodiacSign.Sagittarius -> R.string.sign_sagittarius
+            ZodiacSign.Capricorn -> R.string.sign_capricorn
+            ZodiacSign.Aquarius -> R.string.sign_aquarius
+            ZodiacSign.Pisces -> R.string.sign_pisces
+        }
+    )
+}

@@ -25,6 +25,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.sabityildizlar.app.data.AppLanguage
+import com.sabityildizlar.app.data.CardBrowseMode
+import com.sabityildizlar.app.data.CardFilter
 import com.sabityildizlar.app.data.CatalogRepository
 import com.sabityildizlar.app.data.UserPreferencesStore
 import com.sabityildizlar.app.domain.ContentType
@@ -70,7 +72,12 @@ private fun SabitYildizlarApp(
     val storedListId by prefs.learningListId.collectAsState(initial = null)
     val tipsDismissed by prefs.tipsDismissed.collectAsState(initial = false)
     val languagePref by prefs.languagePref.collectAsState(initial = AppLanguage.SYSTEM)
+    val coachDismissed by prefs.gestureCoachDismissed.collectAsState(initial = false)
+    val lastCardId by prefs.lastCardId.collectAsState(initial = null)
+    val lastBrowseMode by prefs.lastBrowseMode.collectAsState(initial = CardBrowseMode.BROWSE)
+    val cardFilter by prefs.cardFilter.collectAsState(initial = CardFilter.ALL)
     val forceTips = remember { mutableStateOf(false) }
+    val forceCoach = remember { mutableStateOf(false) }
     val context = LocalContext.current
 
     val effectiveLang = remember(languagePref, context) {
@@ -93,9 +100,7 @@ private fun SabitYildizlarApp(
     var fromRandom by remember { mutableStateOf(false) }
     val randomHistory = remember { mutableStateListOf<String>() }
 
-    LaunchedEffect(effectiveLang) {
-        tts.setLanguageCode(effectiveLang)
-    }
+    LaunchedEffect(effectiveLang) { tts.setLanguageCode(effectiveLang) }
 
     DisposableEffect(tts) {
         tts.onSpeakingChanged = { speaking = it }
@@ -119,6 +124,7 @@ private fun SabitYildizlarApp(
     val banner = remember(listId, effectiveLang) { catalog.listStatusBanner(listId) }
     val itemCount = remember(listId, effectiveLang) { catalog.itemsForList(listId).size }
     val showTips = (!tipsDismissed) || forceTips.value
+    val showCoach = (!coachDismissed) || forceCoach.value
     val noListen = stringResource(R.string.no_listen_text)
     val epochNote = stringResource(
         R.string.epoch_note,
@@ -126,15 +132,31 @@ private fun SabitYildizlarApp(
         listDef?.defaultEpoch ?: "?"
     )
 
+    val deck = remember(listId, effectiveLang, cardFilter, favorites, learned) {
+        catalog.filteredCardDeck(listId, cardFilter, favorites, learned)
+    }
+
     fun openItem(id: String, random: Boolean) {
         fromRandom = random
         if (!random) randomHistory.clear()
         tts.stop()
+        scope.launch {
+            prefs.setLastCardSession(
+                id,
+                if (random) CardBrowseMode.RANDOM else CardBrowseMode.BROWSE
+            )
+        }
         nav.navigate("item/$id")
     }
 
     fun replaceItem(id: String) {
         tts.stop()
+        scope.launch {
+            prefs.setLastCardSession(
+                id,
+                if (fromRandom) CardBrowseMode.RANDOM else CardBrowseMode.BROWSE
+            )
+        }
         nav.navigate("item/$id") {
             popUpTo("item/{id}") { inclusive = true }
         }
@@ -152,6 +174,12 @@ private fun SabitYildizlarApp(
                 itemCount = itemCount,
                 showTips = showTips,
                 tips = about.howToTips,
+                lastCardId = lastCardId,
+                onResumeLast = {
+                    lastCardId?.let { id ->
+                        openItem(id, random = lastBrowseMode == CardBrowseMode.RANDOM)
+                    }
+                },
                 onDismissTips = {
                     forceTips.value = false
                     scope.launch { prefs.setTipsDismissed(true) }
@@ -165,6 +193,7 @@ private fun SabitYildizlarApp(
                     tts.stop()
                     catalog.randomItem(listId)?.let {
                         randomHistory.add(it.id)
+                        scope.launch { prefs.setLastCardSession(it.id, CardBrowseMode.RANDOM) }
                         nav.navigate("item/${it.id}")
                     }
                 },
@@ -226,6 +255,14 @@ private fun SabitYildizlarApp(
                         activity.recreate()
                     }
                 },
+                onShowGestureCoach = {
+                    forceCoach.value = true
+                    scope.launch { prefs.setGestureCoachDismissed(false) }
+                    // Open a card so coach is visible
+                    val id = lastCardId ?: deck.firstOrNull()?.id ?: catalog.cardDeck(listId).firstOrNull()?.id
+                    if (id != null) openItem(id, random = fromRandom)
+                    else nav.popBackStack()
+                },
                 onBack = { tts.stop(); nav.popBackStack() }
             )
         }
@@ -237,24 +274,37 @@ private fun SabitYildizlarApp(
             arguments = listOf(navArgument("id") { type = NavType.StringType })
         ) { entry ->
             val id = entry.arguments?.getString("id")
-            val item = id?.let {
-                catalog.findById(it)?.copy(inCurrentList = catalog.isInList(it, listId))
-            }
+            val activeDeck = if (fromRandom) {
+                // Random mode still uses full list deck for indicators when browsing history
+                catalog.filteredCardDeck(listId, CardFilter.ALL, favorites, learned)
+                    .ifEmpty { catalog.cardDeck(listId) }
+            } else deck.ifEmpty { catalog.cardDeck(listId) }
+
             StarDetailScreen(
-                item = item,
+                deck = activeDeck,
+                initialId = id,
+                favorites = favorites,
+                learned = learned,
+                cardFilter = if (fromRandom) CardFilter.ALL else cardFilter,
                 randomMode = fromRandom,
-                onNextStar = if (!fromRandom && id != null) {
-                    { catalog.neighborId(listId, id, +1)?.let { replaceItem(it) } }
-                } else null,
-                onPrevStar = if (!fromRandom && id != null) {
-                    { catalog.neighborId(listId, id, -1)?.let { replaceItem(it) } }
-                } else null,
-                onNextSign = if (!fromRandom && id != null) {
-                    { catalog.neighborSignId(listId, id, +1)?.let { replaceItem(it) } }
-                } else null,
-                onPrevSign = if (!fromRandom && id != null) {
-                    { catalog.neighborSignId(listId, id, -1)?.let { replaceItem(it) } }
-                } else null,
+                showCoach = showCoach,
+                onFilterChange = { f ->
+                    scope.launch { prefs.setCardFilter(f) }
+                },
+                onToggleFavorite = { starId -> scope.launch { prefs.toggleFavorite(starId) } },
+                onToggleLearned = { starId -> scope.launch { prefs.toggleLearned(starId) } },
+                onPageChanged = { starId ->
+                    scope.launch {
+                        prefs.setLastCardSession(
+                            starId,
+                            if (fromRandom) CardBrowseMode.RANDOM else CardBrowseMode.BROWSE
+                        )
+                    }
+                },
+                onOpenDetails = { starId ->
+                    tts.stop()
+                    nav.navigate("item/$starId/details")
+                },
                 onRandomTap = if (fromRandom) {
                     {
                         catalog.randomItem(listId)?.let { next ->
@@ -271,13 +321,16 @@ private fun SabitYildizlarApp(
                         }
                     }
                 } else null,
-                onOpenDetails = {
-                    id?.let {
-                        tts.stop()
-                        nav.navigate("item/$it/details")
-                    }
+                onDismissCoach = {
+                    forceCoach.value = false
+                    scope.launch { prefs.setGestureCoachDismissed(true) }
                 },
-                onBack = { tts.stop(); fromRandom = false; randomHistory.clear(); nav.popBackStack() }
+                onBack = {
+                    tts.stop()
+                    fromRandom = false
+                    randomHistory.clear()
+                    nav.popBackStack()
+                }
             )
         }
         composable(

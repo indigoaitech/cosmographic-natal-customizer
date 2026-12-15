@@ -57,6 +57,8 @@ fun HomeScreen(
     itemCount: Int,
     showTips: Boolean,
     tips: List<String>,
+    lastCardId: String? = null,
+    onResumeLast: (() -> Unit)? = null,
     onDismissTips: () -> Unit,
     onShowTips: () -> Unit,
     onOpenItem: (String) -> Unit,
@@ -90,6 +92,18 @@ fun HomeScreen(
                         )
                     )
                     Text(stringResource(R.string.version_offline), color = NeonCyan, modifier = Modifier.padding(top = 6.dp))
+                }
+            }
+        }
+
+        if (lastCardId != null && onResumeLast != null) {
+            item {
+                OutlinedButton(
+                    onClick = onResumeLast,
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = NeonCyan)
+                ) {
+                    Text(stringResource(R.string.resume_last_card))
                 }
             }
         }

@@ -14,7 +14,7 @@
     <string name="favorites_learned">Favorites / Learned</string>
     <string name="learning_list">My learning list</string>
     <string name="learning_list_hint">Saved on device; daily cards and catalog follow this choice.</string>
-    <string name="version_offline">Version 3.1 · Cosmographic Fixed Star Cards</string>
+    <string name="version_offline">Version 3.2 · Cosmographic Fixed Star Cards</string>
     <string name="daily_section">1 · Daily learning card</string>
     <string name="daily_hint">Today’s learning cards — deterministic from local date + selected list. No transit activity claim.</string>
     <string name="daily_badge">Today’s learning card</string>
@@ -140,4 +140,33 @@
     <string name="back_to_card">← Card</string>
     <string name="random_tap_hint">Tap card for next random · Details opens the full page</string>
     <string name="swipe_hint_short">←→ stars · ↑↓ signs</string>
+
+    <string name="coach_title">Card gestures</string>
+    <string name="coach_swipe_horizontal">Swipe left/right for previous/next star.</string>
+    <string name="coach_swipe_vertical">Swipe up/down to jump by zodiac sign.</string>
+    <string name="coach_tap_details">Tap the card to open full details.</string>
+    <string name="coach_random">Random mode: tap advances; use Details for the full page; swipe right to go back.</string>
+    <string name="coach_buttons">Prev/Next buttons and TalkBack actions work without swiping.</string>
+    <string name="coach_reopen_hint">Reopen anytime from Settings → Card gestures.</string>
+    <string name="coach_got_it">Got it</string>
+    <string name="show_gesture_coach">Show card gesture guide</string>
+    <string name="position_indicator">%1$d / %2$d</string>
+    <string name="sign_progress">%1$s · %2$d / %3$d in sign</string>
+    <string name="prev_star">Previous</string>
+    <string name="next_star">Next</string>
+    <string name="jump_sign">Jump to sign</string>
+    <string name="filter_all">All</string>
+    <string name="filter_favorites">Favorites</string>
+    <string name="filter_learned">Learned</string>
+    <string name="filter_empty">No cards in this filter.</string>
+    <string name="cd_card_face">Star card for %1$s. Double tap for details.</string>
+    <string name="cd_prev">Go to previous star</string>
+    <string name="cd_next">Go to next star</string>
+    <string name="cd_favorite">Toggle favorite</string>
+    <string name="cd_learned">Toggle learned</string>
+    <string name="cd_open_details">Open details</string>
+    <string name="cd_sign_jump">Jump to zodiac sign</string>
+    <string name="resume_last_card">Continue last card</string>
+    <string name="unplaced_section">Unplaced</string>
+
 </resources>

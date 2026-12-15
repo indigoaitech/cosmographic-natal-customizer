@@ -140,4 +140,33 @@
     <string name="back_to_card">← Kart</string>
     <string name="random_tap_hint">Dokun: sonraki rastgele · Ayrıntı tam sayfayı açar</string>
     <string name="swipe_hint_short">←→ yıldız · ↑↓ burç</string>
+
+    <string name="coach_title">Kart hareketleri</string>
+    <string name="coach_swipe_horizontal">Sola/sağa kaydır: önceki/sonraki yıldız.</string>
+    <string name="coach_swipe_vertical">Yukarı/aşağı kaydır: burç bölümüne atla.</string>
+    <string name="coach_tap_details">Karta dokunarak tam ayrıntıyı aç.</string>
+    <string name="coach_random">Rastgele mod: dokunuş sonraki kart; Ayrıntı tam sayfa; sağa kaydır geri.</string>
+    <string name="coach_buttons">Önceki/Sonraki düğmeleri ve TalkBack kaydırmadan çalışır.</string>
+    <string name="coach_reopen_hint">İstediğiniz zaman Ayarlar → Kart hareketleri ile açın.</string>
+    <string name="coach_got_it">Anladım</string>
+    <string name="show_gesture_coach">Kart hareket rehberini göster</string>
+    <string name="position_indicator">%1$d / %2$d</string>
+    <string name="sign_progress">%1$s · burçta %2$d / %3$d</string>
+    <string name="prev_star">Önceki</string>
+    <string name="next_star">Sonraki</string>
+    <string name="jump_sign">Burca atla</string>
+    <string name="filter_all">Tümü</string>
+    <string name="filter_favorites">Favoriler</string>
+    <string name="filter_learned">Öğrendiklerim</string>
+    <string name="filter_empty">Bu filtrede kart yok.</string>
+    <string name="cd_card_face">%1$s yıldız kartı. Ayrıntı için çift dokunun.</string>
+    <string name="cd_prev">Önceki yıldıza git</string>
+    <string name="cd_next">Sonraki yıldıza git</string>
+    <string name="cd_favorite">Favoriyi aç/kapat</string>
+    <string name="cd_learned">Öğrendimi aç/kapat</string>
+    <string name="cd_open_details">Ayrıntıyı aç</string>
+    <string name="cd_sign_jump">Burca atla</string>
+    <string name="resume_last_card">Son karta devam</string>
+    <string name="unplaced_section">Yerleşmemiş</string>
+
 </resources>

@@ -349,6 +349,31 @@ class CatalogRepository(private val context: Context) {
         return itemsForList(listId)
     }
 
+    fun filteredCardDeck(
+        listId: String,
+        filter: CardFilter,
+        favorites: Set<String>,
+        learned: Set<String>
+    ): List<LearningItem> {
+        val base = cardDeck(listId)
+        return when (filter) {
+            CardFilter.ALL -> base
+            CardFilter.FAVORITES -> base.filter { it.id in favorites }
+            CardFilter.LEARNED -> base.filter { it.id in learned }
+        }
+    }
+
+    fun firstIdForSign(deck: List<LearningItem>, sign: ZodiacSign): String? =
+        deck.firstOrNull { it.sign == sign }?.id
+
+    fun signProgress(deck: List<LearningItem>, index: Int): Triple<String?, Int, Int> {
+        if (deck.isEmpty() || index !in deck.indices) return Triple(null, 0, 0)
+        val sign = deck[index].sign
+        val inSign = deck.withIndex().filter { it.value.sign == sign }
+        val pos = inSign.indexOfFirst { it.index == index }.let { if (it < 0) 0 else it + 1 }
+        return Triple(sign?.name, pos, inSign.size)
+    }
+
     fun neighborId(listId: String, currentId: String, delta: Int): String? {
         val deck = cardDeck(listId)
         if (deck.isEmpty()) return null

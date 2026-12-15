@@ -1,12 +1,19 @@
 package com.sabityildizlar.app.ui.components
 
+import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.util.LruCache
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -17,37 +24,85 @@ import com.sabityildizlar.app.ui.theme.CosmoGold
 import com.sabityildizlar.app.ui.theme.NeonCyan
 import com.sabityildizlar.app.ui.theme.SpaceBg
 import com.sabityildizlar.app.ui.theme.SpaceBgAlt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 private val FallbackBrush = Brush.verticalGradient(
+    listOf(SpaceBg, Color(0xFF0B1536), SpaceBgAlt, Color(0xFF15204A), SpaceBg)
+)
+
+/** Soft WCAG-oriented scrim so light text stays readable over every sign frame. */
+private val ReadabilityScrim = Brush.verticalGradient(
     listOf(
-        SpaceBg,
-        Color(0xFF0B1536),
-        SpaceBgAlt,
-        Color(0xFF15204A),
-        SpaceBg
+        Color(0xE6070B18),
+        Color(0x99070B18),
+        Color(0xA6070B18),
+        Color(0xCC070B18),
+        Color(0xF2070B18)
     )
 )
 
-@Composable
-fun CardBackground(starId: String?, modifier: Modifier = Modifier) {
-    val context = LocalContext.current
-    val bitmap = remember(starId) {
-        if (starId.isNullOrBlank()) return@remember null
-        val path = "catalog/card_backgrounds/$starId.webp"
-        runCatching {
-            context.assets.open(path).use { BitmapFactory.decodeStream(it) }
-        }.getOrNull()
+object CardBackgroundCache {
+    private val cache = object : LruCache<String, Bitmap>((8 * 1024 * 1024)) {
+        override fun sizeOf(key: String, value: Bitmap): Int = value.byteCount
     }
+
+    fun get(id: String): Bitmap? = synchronized(cache) { cache.get(id) }
+
+    fun put(id: String, bitmap: Bitmap) {
+        synchronized(cache) { cache.put(id, bitmap) }
+    }
+
+    fun decodeAsset(context: Context, starId: String, maxWidth: Int = 720): Bitmap? {
+        get(starId)?.let { return it }
+        val path = "catalog/card_backgrounds/$starId.webp"
+        return runCatching {
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            context.assets.open(path).use { BitmapFactory.decodeStream(it, null, bounds) }
+            var sample = 1
+            var w = bounds.outWidth.coerceAtLeast(1)
+            while (w / sample > maxWidth * 2) sample *= 2
+            val opts = BitmapFactory.Options().apply {
+                inPreferredConfig = Bitmap.Config.RGB_565
+                inSampleSize = sample
+            }
+            context.assets.open(path).use { BitmapFactory.decodeStream(it, null, opts) }
+        }.getOrNull()?.also { put(starId, it) }
+    }
+
+    fun preload(context: Context, ids: List<String>) {
+        ids.forEach { id -> if (get(id) == null) decodeAsset(context, id) }
+    }
+}
+
+@Composable
+fun CardBackground(
+    starId: String?,
+    preloadIds: List<String> = emptyList(),
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    var bitmap by remember(starId) { mutableStateOf(starId?.let { CardBackgroundCache.get(it) }) }
+
+    LaunchedEffect(starId, preloadIds) {
+        if (starId != null) {
+            bitmap = withContext(Dispatchers.IO) { CardBackgroundCache.decodeAsset(context, starId) }
+        }
+        if (preloadIds.isNotEmpty()) {
+            withContext(Dispatchers.IO) { CardBackgroundCache.preload(context, preloadIds) }
+        }
+    }
+
     Box(modifier = modifier.fillMaxSize().background(FallbackBrush)) {
-        if (bitmap != null) {
+        val bmp = bitmap
+        if (bmp != null && !bmp.isRecycled) {
             Image(
-                bitmap = bitmap.asImageBitmap(),
+                bitmap = bmp.asImageBitmap(),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
         } else {
-            // Vector-like gradient fallback with cyan/gold wash when asset missing
             Box(
                 Modifier
                     .fillMaxSize()
@@ -62,21 +117,6 @@ fun CardBackground(starId: String?, modifier: Modifier = Modifier) {
                     )
             )
         }
-        // Readability scrim — stronger mid/lower wash so framed art doesn't hide text
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        listOf(
-                            Color(0xD1070B18),
-                            Color(0x73070B18),
-                            Color(0x99070B18),
-                            Color(0xC2070B18),
-                            Color(0xEE070B18)
-                        )
-                    )
-                )
-        )
+        Box(Modifier.fillMaxSize().background(ReadabilityScrim))
     }
 }

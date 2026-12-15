@@ -7,9 +7,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Text
@@ -21,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import com.sabityildizlar.app.R
 import com.sabityildizlar.app.data.AppLanguage
 import com.sabityildizlar.app.data.SettingsSummary
+import com.sabityildizlar.app.ui.theme.CosmoGold
 import com.sabityildizlar.app.ui.theme.NeonCyan
 import com.sabityildizlar.app.ui.theme.NeonViolet
 import com.sabityildizlar.app.ui.theme.SpaceBrush
@@ -32,12 +37,15 @@ fun SettingsScreen(
     settings: SettingsSummary,
     language: AppLanguage,
     onLanguageChange: (AppLanguage) -> Unit,
+    onShowGestureCoach: () -> Unit,
     onBack: () -> Unit
 ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(SpaceBrush)
+            .statusBarsPadding()
+            .navigationBarsPadding()
             .padding(16.dp)
             .verticalScroll(rememberScrollState())
     ) {
@@ -61,6 +69,18 @@ fun SettingsScreen(
             LanguageChip(stringResource(R.string.language_english), language == AppLanguage.ENGLISH) {
                 onLanguageChange(AppLanguage.ENGLISH)
             }
+        }
+
+        Text(stringResource(R.string.help_howto), color = NeonCyan, modifier = Modifier.padding(top = 20.dp))
+        Button(
+            onClick = onShowGestureCoach,
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = CosmoGold.copy(alpha = 0.25f),
+                contentColor = TextPrimary
+            )
+        ) {
+            Text(stringResource(R.string.show_gesture_coach))
         }
 
         Text(
