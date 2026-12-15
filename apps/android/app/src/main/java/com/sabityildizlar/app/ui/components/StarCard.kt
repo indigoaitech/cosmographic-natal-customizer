@@ -16,7 +16,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.sabityildizlar.app.R
 import com.sabityildizlar.app.domain.ContentType
 import com.sabityildizlar.app.domain.LearningItem
 import com.sabityildizlar.app.ui.theme.CardStroke
@@ -55,27 +57,27 @@ fun StarCard(
             MiniStarGlyph(modifier = Modifier.size(56.dp))
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 val typeLabel = when (item.contentType) {
-                    ContentType.fixed_star -> "Sabit yıldız"
-                    ContentType.nakshatra -> "Nakşatra"
-                    ContentType.comparative -> "Karşılaştırmalı"
+                    ContentType.fixed_star -> stringResource(R.string.type_fixed_star)
+                    ContentType.nakshatra -> stringResource(R.string.type_nakshatra)
+                    ContentType.comparative -> stringResource(R.string.type_comparative)
                 }
                 Text(text = typeLabel, color = NeonMint)
                 if (badge != null) Text(text = badge, color = NeonCyan)
                 if (showNotInList && !item.inCurrentList) {
-                    Text("Bu yıldız mevcut öğrenme listende yer almıyor", color = WarningAmber)
+                    Text(stringResource(R.string.not_in_list), color = WarningAmber)
                 }
                 Text(text = item.nameTr, color = TextPrimary)
                 Text(text = item.nameAlt, color = NeonCyan)
                 Text(text = item.positionLabel, color = TextMuted)
                 item.secondaryLabel?.let { Text(text = it, color = TextMuted) }
-                item.tradition?.let { Text(text = "Gelenek: $it", color = TextMuted) }
+                item.tradition?.let { Text(text = stringResource(R.string.tradition_short, it), color = TextMuted) }
                 if (shortDescription) {
                     val blurb = item.interpretation
                         ?: item.interpretationNote
-                        ?: "İçerik doğrulanmadı / kaynak bekleniyor."
+                        ?: stringResource(R.string.content_unverified_short)
                     Text(text = blurb.take(110) + if (blurb.length > 110) "…" else "", color = TextMuted)
                 }
-                item.coreReason?.let { Text(text = "Çekirdek: $it", color = NeonViolet) }
+                item.coreReason?.let { Text(text = stringResource(R.string.core_prefix, it), color = NeonViolet) }
             }
         }
     }

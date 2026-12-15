@@ -1,0 +1,694 @@
+{
+  "language": "en",
+  "meta": {
+    "framework": "multi learning lists (Western fixed stars + Vedic nakshatras)",
+    "disclaimer": "Astrological interpretations are traditional/symbolic; not scientific claims. Catalogs are not a universal single list. Unverified data is not invented.",
+    "scopeNote": "Version 2: Medium list ready (24). Wide Western partial (Brady 176 target, no Brady verification). Narrow Western source pending. Vedic 27 nakshatras ready. Hybrid comparative ready. No Astrodienst data import."
+  },
+  "learningLists": {
+    "orta": {
+      "nameTr": "Medium list",
+      "shortLabel": "Medium",
+      "description": "A shorter learning subset: four royal stars, common Behenian members, and bright stars often taught in basic study. Not an official shared curriculum of any school.",
+      "selectionCriteria": "Royal stars + frequent Behenian members + bright/widely used major stars (about 20–30).",
+      "claimNote": "This is a learning selection; not a universal syllabus.",
+      "zodiacSystem": "tropical zodiac, geocentric",
+      "defaultEpoch": "2000.0"
+    },
+    "dar-bati": {
+      "nameTr": "Narrow Western list — source pending",
+      "shortLabel": "Narrow West",
+      "description": "Intended reference: Vivian E. Robson, The Fixed Stars and Constellations in Astrology (1923). Counts are not stated as exact 150 until verified; the book may include non-star objects. No line-by-line Robson records are in the app yet.",
+      "selectionCriteria": "To be filled after Robson verification.",
+      "claimNote": "Not an Astrodienst list. Robson matching is not verified yet.",
+      "zodiacSystem": "tropical zodiac (classic Western reference; epoch per record)",
+      "defaultEpoch": "source pending"
+    },
+    "genis-bati": {
+      "nameTr": "Wide Western list",
+      "shortLabel": "Wide West",
+      "description": "Scope target: Bernadette Brady, Brady’s Book of Fixed Stars (publisher materials mention 176 stars). App records are not page-verified from Brady; for now the Medium-list stars appear here temporarily.",
+      "selectionCriteria": "Brady 176 target; no verified Brady membership. Temporary content = Medium list.",
+      "claimNote": "No claim that 176 stars are complete. Not an Astrodienst list.",
+      "zodiacSystem": "tropical zodiac, geocentric",
+      "defaultEpoch": "2000.0 (temporary records)"
+    },
+    "vedik-naksatra": {
+      "nameTr": "Vedic — Nakshatra learning",
+      "shortLabel": "Vedic",
+      "description": "The 27 nakshatras are lunar mansions / zodiac divisions in Vedic astrology. They are not “27 individual fixed stars” and are not the same data type as a Western fixed-star catalog. Some traditions also treat Abhijit as a 28th nakshatra.",
+      "selectionCriteria": "Standard 27-nakshatra order (Ashwini→Revati). Abhijit is noted, not added as a 28th main entry.",
+      "claimNote": "Western sign list is not shown in this mode.",
+      "zodiacSystem": "sidereal (nakshatra divisions; traditional equal-span frame)",
+      "defaultEpoch": "traditional span — not a star longitude epoch"
+    },
+    "karma": {
+      "nameTr": "Hybrid / comparative learning",
+      "shortLabel": "Hybrid",
+      "description": "Presents Western fixed stars (Medium list) beside Vedic nakshatra concepts for comparison. Does not merge traditions into one zodiac, coordinate, or interpretation system. Not a new universal school.",
+      "selectionCriteria": "Medium-list fixed stars + 27 nakshatras; each card shows content type and tradition.",
+      "claimNote": "Hybrid mode = comparative learning; not a fused school.",
+      "zodiacSystem": "comparative — not mixed into one system",
+      "defaultEpoch": "depends on content type"
+    }
+  },
+  "stars": {
+    "aldebaran": {
+      "interpretation": "In hybrid practice, linked with courage, clear stance, and honour. Symbolic reading.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": "Schools differ in tone or emphasis; this card keeps a short hybrid learning summary.",
+      "mythology": "Eye of the Bull; Arabic ‘the follower’ — said to follow the Pleiades.",
+      "listenText": "Aldebaran is the bright eye of Taurus. In the hybrid learning set it is one of the four royal stars and a Behenian member. Tropical longitude falls near Gemini. Symbolic themes: courage and honour.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "One of the four royal stars; Behenian; bright and widely used",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": "Analogy often cited in tradition; page-level single-source verification pending."
+    },
+    "regulus": {
+      "interpretation": "In hybrid practice, linked with leadership, honour, and heart-courage.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": "Schools differ in tone or emphasis; this card keeps a short hybrid learning summary.",
+      "mythology": "Heart of the Lion; Latin ‘little king’.",
+      "listenText": "Regulus is the heart of Leo. In the hybrid set it is a royal and Behenian star. Tropical position is near the start of Virgo.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "One of the four royal stars; Behenian; essential in basic teaching",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": "Analogy often cited in tradition; page-level single-source verification pending."
+    },
+    "antares": {
+      "interpretation": "In hybrid practice, linked with passion, courage, and deep transformation.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": "Schools differ in tone or emphasis; this card keeps a short hybrid learning summary.",
+      "mythology": "Heart of the Scorpion; ‘rival of Mars’.",
+      "listenText": "Antares is the heart of Scorpius. Royal and Behenian in the hybrid set. Tropical longitude near Sagittarius.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "One of the four royal stars; Behenian; yaygın kullanılan",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": "Analogy often cited in tradition; page-level single-source verification pending."
+    },
+    "fomalhaut": {
+      "interpretation": "In hybrid practice, linked with ideals, vision, and creative direction.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": "Schools differ in tone or emphasis; this card keeps a short hybrid learning summary.",
+      "mythology": "Mouth of the Southern Fish.",
+      "listenText": "Fomalhaut is the bright star of Piscis Austrinus. One of the four royal stars. Tropical longitude near Pisces.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "One of the four royal stars; parlak ve essential in basic teaching",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": "Analogy often cited in tradition; page-level single-source verification pending."
+    },
+    "algol": {
+      "interpretation": "In hybrid practice, linked with intense thresholds and transformation. Mythic names are symbolic, not scientific threats.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": "Schools differ in tone or emphasis; this card keeps a short hybrid learning summary.",
+      "mythology": "In Perseus myth linked with Medusa’s head; variable brightness.",
+      "listenText": "Algol is in Perseus. Behenian and foundational in the hybrid set. Tropical longitude near Taurus.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "Behenian; essential in basic astrology",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": "Analogy often cited in tradition; page-level single-source verification pending."
+    },
+    "alcyone": {
+      "interpretation": "As the Pleiades centre, linked with vision, cluster awareness, and emotional clarity.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": "Schools differ in tone or emphasis; this card keeps a short hybrid learning summary.",
+      "mythology": "One of the Seven Sisters / Pleiades.",
+      "listenText": "Alcyone is a bright Pleiad. Behenian and widely taught. Tropical longitude near Taurus.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "Behenian; Ülker/Pleiades — essential in basic teaching",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": null
+    },
+    "sirius": {
+      "interpretation": "In hybrid practice, linked with brilliance, renown, and strong influence.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": "Schools differ in tone or emphasis; this card keeps a short hybrid learning summary.",
+      "mythology": "Head of the Great Dog; brightest night star.",
+      "listenText": "Sirius is in Canis Major. Behenian and the brightest night star. Tropical longitude near Cancer.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "Behenian; brightest star; widely used",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": "Analogy often cited in tradition; page-level single-source verification pending."
+    },
+    "spica": {
+      "interpretation": "In hybrid practice, linked with abundance, skill, and ripe harvest.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": "Schools differ in tone or emphasis; this card keeps a short hybrid learning summary.",
+      "mythology": "Virgo’s ear of wheat.",
+      "listenText": "Spica is Virgo’s bright star. Behenian. Tropical longitude near Libra.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "Behenian; parlak ve essential in basic teaching",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": "Analogy often cited in tradition; page-level single-source verification pending."
+    },
+    "arcturus": {
+      "interpretation": "In hybrid practice, linked with guidance and protective path imagery.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": "Schools differ in tone or emphasis; this card keeps a short hybrid learning summary.",
+      "mythology": "The herdsman’s guardian; bear-watcher.",
+      "listenText": "Arcturus is in Boötes. Behenian and bright. Tropical longitude near Libra.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "Behenian; bright and widely used",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": null
+    },
+    "vega": {
+      "interpretation": "Linked with art, grace, and expressive voice via the Lyre.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": "Schools differ in tone or emphasis; this card keeps a short hybrid learning summary.",
+      "mythology": "Lyra; Summer Triangle corner.",
+      "listenText": "Vega is in Lyra. Behenian. Tropical longitude near Capricorn.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "Behenian; bright and widely used",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": null
+    },
+    "capella": {
+      "interpretation": "In hybrid practice, linked with protection, responsibility, and abundance.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": null,
+      "mythology": "The Charioteer’s goat.",
+      "listenText": "Capella is in Auriga. Behenian.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "Behenian; bright and widely used",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": null
+    },
+    "betelgeuse": {
+      "interpretation": "In hybrid practice, linked with strong presence and visible personal energy.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": "Schools differ in tone or emphasis; this card keeps a short hybrid learning summary.",
+      "mythology": "Orion’s shoulder.",
+      "listenText": "Betelgeuse is Orion’s reddish shoulder. Bright and widely taught; not Behenian.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "Bright and widely used; essential in basic sky/astrology teaching",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": null
+    },
+    "rigel": {
+      "interpretation": "In hybrid practice, linked with skill, teaching, and visible achievement.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": "Schools differ in tone or emphasis; this card keeps a short hybrid learning summary.",
+      "mythology": "Orion’s foot.",
+      "listenText": "Rigel is Orion’s bright foot star. Widely used in modern hybrid teaching.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "Parlak ve yaygın kullanılan",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": null
+    },
+    "procyon": {
+      "interpretation": "In hybrid practice, linked with quick opportunity and short paths.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": null,
+      "mythology": "Little Dog; ‘before the dog’.",
+      "listenText": "Procyon is in Canis Minor. Behenian.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "Behenian; bright and widely used",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": null
+    },
+    "castor": {
+      "interpretation": "With the Gemini myth, linked with skill, intellect, and duality.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": "Schools differ in tone or emphasis; this card keeps a short hybrid learning summary.",
+      "mythology": "Castor of the Dioscuri.",
+      "listenText": "Castor is in Gemini. One half of the classic Castor/Pollux pair.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "Classic Castor/Pollux pair; common in basic teaching",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": null
+    },
+    "pollux": {
+      "interpretation": "With brother Pollux imagery, courage and loyalty stand out.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": "Schools differ in tone or emphasis; this card keeps a short hybrid learning summary.",
+      "mythology": "Pollux of the Dioscuri.",
+      "listenText": "Pollux is Gemini’s orange star. Classic twin pair with Castor.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "Classic Castor/Pollux pair; common in basic teaching",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": null
+    },
+    "polaris": {
+      "interpretation": "In hybrid practice, linked with direction, steadiness, and guidance.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": "Schools differ in tone or emphasis; this card keeps a short hybrid learning summary.",
+      "mythology": "Tip of Ursa Minor; northern guide.",
+      "listenText": "Polaris is the Pole Star. Directional image in the hybrid set. Tropical longitude near Gemini; polar role is separate.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "Pole Star; essential sky/astrology knowledge",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": null
+    },
+    "canopus": {
+      "interpretation": "In hybrid practice, linked with travel, wayfinding, and distant aims.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": "Schools differ in tone or emphasis; this card keeps a short hybrid learning summary.",
+      "mythology": "Carina / ship’s keel; second-brightest star.",
+      "listenText": "Canopus is in Carina. Bright southern star often mentioned in teaching.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "Bright (second) star; widely mentioned major star",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": null
+    },
+    "deneb-algedi": {
+      "interpretation": "In hybrid practice, linked with justice, boundaries, and protection.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": null,
+      "mythology": "Tail of Capricorn.",
+      "listenText": "Deneb Algedi is in Capricornus. Behenian. Tropical longitude near Aquarius.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "Behenian; common in basic fixed-star teaching",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": null
+    },
+    "algorab": {
+      "interpretation": "In hybrid practice, linked with sharp speech and alertness.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": "Schools differ in tone or emphasis; this card keeps a short hybrid learning summary.",
+      "mythology": "Wing of the Crow.",
+      "listenText": "Algorab is in Corvus. Behenian. Tropical longitude near Scorpio.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "Behenian",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": null
+    },
+    "alphard": {
+      "interpretation": "In hybrid practice, linked with depth and solitary strength.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": "Schools differ in tone or emphasis; this card keeps a short hybrid learning summary.",
+      "mythology": "Heart of Hydra; ‘the solitary one’.",
+      "listenText": "Alphard is the heart of Hydra. Bright major star in modern hybrid teaching. Tropical longitude near Leo.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "Bright and widely used major star",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": null
+    },
+    "zubenelgenubi": {
+      "interpretation": "In hybrid practice, linked with balance, choice, and fair weighing.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": "Schools differ in tone or emphasis; this card keeps a short hybrid learning summary.",
+      "mythology": "Southern scale pan / older claw imagery.",
+      "listenText": "Zubenelgenubi is in Libra. Common in balance/Libra teaching. Tropical longitude near Scorpio.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "Widely used; basic in balance/Libra teaching",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": null
+    },
+    "altair": {
+      "interpretation": "With eagle imagery, speed, courage, and ascent.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": null,
+      "mythology": "Eagle; Summer Triangle.",
+      "listenText": "Altair is in Aquila. Bright Summer Triangle star.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "Parlak ve yaygın kullanılan; Summer Triangle",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": null
+    },
+    "deneb": {
+      "interpretation": "As the Swan’s tail, path, inspiration, and distant goals.",
+      "interpretationNote": "Short original English summary. Not a Brady/Robson quotation.",
+      "interpretationDifferences": null,
+      "mythology": "Tail of Cygnus; Summer Triangle.",
+      "listenText": "Deneb is in Cygnus. Bright Summer Triangle star.",
+      "usageContext": "Learning card.",
+      "dataConfidence": "name/constellation/approx longitude partially verified; nature often source-pending",
+      "coreReason": "Parlak ve yaygın kullanılan; Summer Triangle",
+      "symbolNote": "Traditional symbol not verified in this release; not invented.",
+      "natureText": null
+    }
+  },
+  "nakshatras": {
+    "nak-ashwini": {
+      "interpretation": "Aşvini is nakshatra #1 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Aşvinler (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Aşvini, Sanskrit Ashwini. Nakshatra #1 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Koç 0°00′ – Koç 13°20′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-bharani": {
+      "interpretation": "Bharani is nakshatra #2 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Yama (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Bharani, Sanskrit Bharani. Nakshatra #2 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Koç 13°20′ – Koç 26°40′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-krittika": {
+      "interpretation": "Krittika is nakshatra #3 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Agni (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Krittika, Sanskrit Krittika. Nakshatra #3 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Koç 26°40′ – Boğa 10°00′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-rohini": {
+      "interpretation": "Rohini is nakshatra #4 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Brahma (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Rohini, Sanskrit Rohini. Nakshatra #4 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Boğa 10°00′ – Boğa 23°20′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-mrigashira": {
+      "interpretation": "Mrigashira is nakshatra #5 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Soma (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Mrigashira, Sanskrit Mrigashīrsha. Nakshatra #5 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Boğa 23°20′ – İkizler 6°40′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-ardra": {
+      "interpretation": "Ardra is nakshatra #6 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Rudra (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Ardra, Sanskrit Ārdrā. Nakshatra #6 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal İkizler 6°40′ – İkizler 20°00′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-punarvasu": {
+      "interpretation": "Punarvasu is nakshatra #7 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Aditi (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Punarvasu, Sanskrit Punarvasu. Nakshatra #7 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal İkizler 20°00′ – Yengeç 3°20′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-pushya": {
+      "interpretation": "Pushya is nakshatra #8 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Brihaspati (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Pushya, Sanskrit Pushya. Nakshatra #8 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Yengeç 3°20′ – Yengeç 16°40′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-ashlesha": {
+      "interpretation": "Ashlesha is nakshatra #9 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Sarpalar (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Ashlesha, Sanskrit Āshleshā. Nakshatra #9 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Yengeç 16°40′ – Yengeç 30°00′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-magha": {
+      "interpretation": "Magha is nakshatra #10 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Pitri'ler (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Magha, Sanskrit Maghā. Nakshatra #10 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Aslan 0°00′ – Aslan 13°20′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-purva-phalguni": {
+      "interpretation": "Purva Phalguni is nakshatra #11 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Bhaga (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Purva Phalguni, Sanskrit Pūrva Phalgunī. Nakshatra #11 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Aslan 13°20′ – Aslan 26°40′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-uttara-phalguni": {
+      "interpretation": "Uttara Phalguni is nakshatra #12 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Aryaman (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Uttara Phalguni, Sanskrit Uttara Phalgunī. Nakshatra #12 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Aslan 26°40′ – Başak 10°00′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-hasta": {
+      "interpretation": "Hasta is nakshatra #13 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Savitr (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Hasta, Sanskrit Hasta. Nakshatra #13 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Başak 10°00′ – Başak 23°20′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-chitra": {
+      "interpretation": "Chitra is nakshatra #14 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Tvashtr (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Chitra, Sanskrit Chitrā. Nakshatra #14 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Başak 23°20′ – Terazi 6°40′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-swati": {
+      "interpretation": "Swati is nakshatra #15 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Vayu (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Swati, Sanskrit Svātī. Nakshatra #15 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Terazi 6°40′ – Terazi 20°00′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-vishakha": {
+      "interpretation": "Vishakha is nakshatra #16 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Indra-Agni (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Vishakha, Sanskrit Viśākhā. Nakshatra #16 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Terazi 20°00′ – Akrep 3°20′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-anuradha": {
+      "interpretation": "Anuradha is nakshatra #17 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Mitra (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Anuradha, Sanskrit Anurādhā. Nakshatra #17 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Akrep 3°20′ – Akrep 16°40′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-jyeshtha": {
+      "interpretation": "Jyeshtha is nakshatra #18 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Indra (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Jyeshtha, Sanskrit Jyeṣṭhā. Nakshatra #18 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Akrep 16°40′ – Akrep 30°00′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-mula": {
+      "interpretation": "Mula is nakshatra #19 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Nirriti (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Mula, Sanskrit Mūla. Nakshatra #19 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Yay 0°00′ – Yay 13°20′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-purva-ashadha": {
+      "interpretation": "Purva Ashadha is nakshatra #20 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Apas (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Purva Ashadha, Sanskrit Pūrva Aṣāḍhā. Nakshatra #20 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Yay 13°20′ – Yay 26°40′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-uttara-ashadha": {
+      "interpretation": "Uttara Ashadha is nakshatra #21 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Vishvedevalar (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Uttara Ashadha, Sanskrit Uttara Aṣāḍhā. Nakshatra #21 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Yay 26°40′ – Oğlak 10°00′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-shravana": {
+      "interpretation": "Shravana is nakshatra #22 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Vishnu (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Shravana, Sanskrit Śravaṇa. Nakshatra #22 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Oğlak 10°00′ – Oğlak 23°20′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-dhanishta": {
+      "interpretation": "Dhanishta is nakshatra #23 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Vasular (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Dhanishta, Sanskrit Dhaniṣṭhā. Nakshatra #23 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Oğlak 23°20′ – Kova 6°40′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-shatabhisha": {
+      "interpretation": "Shatabhisha is nakshatra #24 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Varuna (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Shatabhisha, Sanskrit Śatabhiṣaj. Nakshatra #24 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Kova 6°40′ – Kova 20°00′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-purva-bhadrapada": {
+      "interpretation": "Purva Bhadrapada is nakshatra #25 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Aja Ekapada (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Purva Bhadrapada, Sanskrit Pūrva Bhādrapadā. Nakshatra #25 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Kova 20°00′ – Balık 3°20′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-uttara-bhadrapada": {
+      "interpretation": "Uttara Bhadrapada is nakshatra #26 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Ahir Budhnya (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Uttara Bhadrapada, Sanskrit Uttara Bhādrapadā. Nakshatra #26 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Balık 3°20′ – Balık 16°40′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    },
+    "nak-revati": {
+      "interpretation": "Revati is nakshatra #27 of 27. It is a lunar mansion / zodiac division, not an individual fixed-star record. Symbolic learning card; not a scientific personality or future claim.",
+      "interpretationNote": "Short original English teaching summary. Not a copyrighted quotation.",
+      "interpretationDifferences": "Some traditions treat Abhijit as a 28th nakshatra; this card follows the standard 27-fold order.",
+      "mythology": "Traditional deity/association frame: Pushan (traditional attribution within the Wikipedia List of Nakshatras framework).",
+      "listenText": "Revati, Sanskrit Revatī. Nakshatra #27 in Vedic lunar-mansion learning. Not the same data type as a Western fixed-star catalog.",
+      "dataConfidence": "name and order within Wikipedia list framework; interpretations are short teaching summaries",
+      "spanLabel": "sidereal Balık 16°40′ – Balık 30°00′ (traditional equal span)",
+      "zodiacNote": "Nakshatra spans are sidereal divisions; not Western tropical fixed-star longitudes."
+    }
+  },
+  "about": {
+    "sections": [
+      {
+        "id": "what-is",
+        "title": "What are fixed stars?",
+        "paragraphs": [
+          "In astronomy, stars are not physically motionless; they have proper motion.",
+          "In astrology, “fixed star” has historically meant stars as opposed to quickly moving planets.",
+          "A star’s constellation is not the same as its astrological sign degree: constellation is the sky pattern; sign degree depends on zodiac system, epoch, and method."
+        ]
+      },
+      {
+        "id": "what-is-not",
+        "title": "What fixed stars are not",
+        "paragraphs": [
+          "“Fixed” does not mean the star never moves physically.",
+          "There is no single universally accepted fixed-star catalog; schools use different lists.",
+          "Not every star is active in every chart, and not every school reads the same star the same way.",
+          "Astrological interpretations are traditional/symbolic; they should not be presented as scientifically proven personality or future markers."
+        ]
+      }
+    ],
+    "authors": [
+      {
+        "id": "brady",
+        "name": "Bernadette Brady",
+        "work": "Brady’s Book of Fixed Stars",
+        "tradition": "modern Western / visual astrology",
+        "approxScope": "Publisher materials mention 176 stars (21st-century positions).",
+        "appMapping": "Wide Western list — scope target; no fully Brady page-verified catalog in the app."
+      },
+      {
+        "id": "robson",
+        "name": "Vivian E. Robson",
+        "work": "The Fixed Stars and Constellations in Astrology (1923)",
+        "tradition": "classic Western astrology",
+        "approxScope": "Some counts mention ~150; the book may include non-star objects — exact count is not claimed without verification.",
+        "appMapping": "Narrow Western list — source pending; no line-by-line Robson match."
+      },
+      {
+        "id": "astrodienst",
+        "name": "Astrodienst / astro.com",
+        "work": "Fixed-star catalog and charting platform",
+        "tradition": "platform",
+        "approxScope": "Platform catalog; the app does not import this data.",
+        "appMapping": "Informational links only. App lists are not named “Astrodienst list”."
+      },
+      {
+        "id": "vedic",
+        "name": "Vedic nakshatra tradition",
+        "work": "27 nakshatras (Abhijit as 28th in some traditions)",
+        "tradition": "Vedic astrology",
+        "approxScope": "Lunar mansions / zodiac divisions — not an individual fixed-star list.",
+        "appMapping": "Vedic — Nakshatra learning and Hybrid comparative mode."
+      },
+      {
+        "id": "behenian",
+        "name": "Behenian stars",
+        "work": "15 Behenian fixed stars",
+        "tradition": "medieval / Behenian",
+        "approxScope": "Historical set of 15; Medium-list members are tagged by core reason.",
+        "appMapping": "Not a separate list option; tradition tag inside Medium list."
+      }
+    ],
+    "offlineNote": "External source links need internet; catalog and core learning content work offline.",
+    "howToTips": [
+      "First choose Narrow, Medium, Wide, Vedic, or Hybrid under “My learning list”.",
+      "Tap Daily learning card to open today’s selected star.",
+      "In Explore by sign, start from Aries and open matching stars. (Vedic mode uses nakshatra flow.)",
+      "Use Open random to discover an unexpected card from the selected list.",
+      "On a card, review source, sign degree, constellation, and external links when available.",
+      "Use Listen for device TTS; if the voice for the selected language is missing, keep reading on screen.",
+      "External links need internet; catalog and core learning stay offline.",
+      "Change your list anytime; daily cards and catalog refresh for the new choice."
+    ]
+  },
+  "notes": "English overlay only. Source IDs, verificationStatus, coordinates, and URLs stay in the base catalog. No invented facts."
+}

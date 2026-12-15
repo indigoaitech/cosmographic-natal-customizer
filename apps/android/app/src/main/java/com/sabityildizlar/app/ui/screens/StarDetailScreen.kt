@@ -24,7 +24,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.sabityildizlar.app.R
 import com.sabityildizlar.app.domain.ContentType
 import com.sabityildizlar.app.domain.LearningItem
 import com.sabityildizlar.app.ui.components.StarMapCanvas
@@ -52,22 +54,22 @@ fun StarDetailScreen(
 ) {
     val context = LocalContext.current
     Column(modifier = Modifier.fillMaxSize().background(SpaceBrush).padding(16.dp)) {
-        TextButton(onClick = { onStop(); onBack() }) { Text("← Geri", color = NeonCyan) }
+        TextButton(onClick = { onStop(); onBack() }) { Text(stringResource(R.string.back), color = NeonCyan) }
         if (item == null) {
-            InfoBanner("Kayıt bulunamadı veya içerik yüklenemedi.")
+            InfoBanner(stringResource(R.string.item_missing))
             return
         }
         Column(modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (!item.inCurrentList) {
-                InfoBanner("Bu yıldız mevcut öğrenme listende yer almıyor")
+                InfoBanner(stringResource(R.string.not_in_list))
             }
             Text(item.nameTr, color = TextPrimary, style = androidx.compose.material3.MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
             Text(item.nameAlt, color = NeonCyan)
             Text(
                 when (item.contentType) {
-                    ContentType.fixed_star -> "İçerik türü: sabit yıldız"
-                    ContentType.nakshatra -> "İçerik türü: nakşatra (ay konağı — sabit yıldız değil)"
-                    ContentType.comparative -> "İçerik türü: karşılaştırmalı"
+                    ContentType.fixed_star -> stringResource(R.string.content_fixed_star)
+                    ContentType.nakshatra -> stringResource(R.string.content_nakshatra)
+                    ContentType.comparative -> stringResource(R.string.content_comparative)
                 },
                 color = NeonMint
             )
@@ -77,28 +79,28 @@ fun StarDetailScreen(
             item.coordinateSystem?.let { Text("Koordinat sistemi: $it", color = TextMuted) }
             item.secondaryLabel?.let { Text(it, color = TextMuted) }
             item.coreReason?.let { Text("Çekirdek gerekçesi: $it", color = NeonViolet) }
-            Text("Gelenek/ekol: ${item.tradition ?: "bilgi doğrulanmadı"}", color = NeonMint)
+            Text(stringResource(R.string.tradition_label, item.tradition ?: stringResource(R.string.unverified)), color = NeonMint)
             Text(
-                item.symbol?.let { "Sembol: $it" } ?: (item.symbolNote ?: "Sembol: doğrulanmadı (uydurulmadı)"),
+                item.symbol?.let { "Symbol: $it" } ?: (item.symbolNote ?: stringResource(R.string.symbol_unverified)),
                 color = TextMuted
             )
 
             StarMapCanvas(item = item)
 
-            DetailBlock("Kısa tanıtım", item.interpretation ?: "Kaynak bekleniyor / bilgi doğrulanmadı.")
+            DetailBlock(stringResource(R.string.short_intro), item.interpretation ?: stringResource(R.string.source_pending) + " / " + stringResource(R.string.unverified))
             DetailBlock(
-                "Yorum notu",
-                listOfNotNull(item.interpretationNote, "Yorumlar geleneksel/semboliktir; bilimsel kanıt iddiası değildir.").joinToString(" ")
+                stringResource(R.string.interp_note),
+                listOfNotNull(item.interpretationNote, stringResource(R.string.interp_symbolic)).joinToString(" ")
             )
-            item.interpretationDifferences?.let { DetailBlock("Yorum farklılıkları", it) }
+            item.interpretationDifferences?.let { DetailBlock(stringResource(R.string.interp_diff), it) }
             if (item.contentType == ContentType.fixed_star) {
-                DetailBlock("Doğa / gezegen benzetmesi", item.natureText ?: "Kaynak bekleniyor")
+                DetailBlock(stringResource(R.string.nature_label), item.natureText ?: stringResource(R.string.source_pending))
             }
-            if (item.keywords.isNotEmpty()) DetailBlock("Anahtar kelimeler", item.keywords.joinToString(" · "))
-            DetailBlock("Mitoloji / ad kökeni", item.mythology ?: "Bilgi doğrulanmadı")
+            if (item.keywords.isNotEmpty()) DetailBlock(stringResource(R.string.keywords), item.keywords.joinToString(" · "))
+            DetailBlock(stringResource(R.string.mythology), item.mythology ?: stringResource(R.string.unverified))
             DetailBlock(
-                "Kaynaklar",
-                if (item.sources.isEmpty()) "Kaynak bekleniyor"
+                stringResource(R.string.sources),
+                if (item.sources.isEmpty()) stringResource(R.string.source_pending)
                 else item.sources.joinToString("\n") { src ->
                     buildString {
                         append("• ${src.title}")
@@ -108,8 +110,8 @@ fun StarDetailScreen(
                     }
                 }
             )
-            DetailBlock("Veri güveni", item.dataConfidence)
-            Text("Doğrulama: ${item.verificationStatus} · Son güncelleme: ${item.lastUpdated ?: "—"}", color = TextMuted)
+            DetailBlock(stringResource(R.string.data_confidence), item.dataConfidence)
+            Text(stringResource(R.string.verification_line, item.verificationStatus.toString(), item.lastUpdated ?: "—"), color = TextMuted)
 
             val links = buildList {
                 addAll(item.externalLinks)
@@ -118,8 +120,8 @@ fun StarDetailScreen(
                 }.forEach { add(it) }
             }.distinctBy { it.url }
             if (links.isNotEmpty()) {
-                Text("Daha fazla bilgi (internet gerekir)", color = NeonCyan)
-                Text("Dış bağlantılar çevrimdışı çalışmayabilir.", color = TextMuted)
+                Text(stringResource(R.string.more_info), color = NeonCyan)
+                Text(stringResource(R.string.external_links_offline), color = TextMuted)
                 links.forEach { link ->
                     TextButton(onClick = {
                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link.url)))
@@ -130,20 +132,20 @@ fun StarDetailScreen(
             ttsMessage?.let { Text(it, color = WarningAmber, modifier = Modifier.padding(top = 4.dp)) }
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = isLearned, onClick = onToggleLearned, label = { Text(if (isLearned) "Öğrendim ✓" else "Öğrendim") },
+                FilterChip(selected = isLearned, onClick = onToggleLearned, label = { Text(if (isLearned) stringResource(R.string.mark_learned_done) else stringResource(R.string.mark_learned)) },
                     colors = FilterChipDefaults.filterChipColors(selectedContainerColor = NeonMint.copy(alpha = 0.3f), labelColor = TextPrimary))
-                FilterChip(selected = isFavorite, onClick = onToggleFavorite, label = { Text(if (isFavorite) "Favori ✓" else "Favori") },
+                FilterChip(selected = isFavorite, onClick = onToggleFavorite, label = { Text(if (isFavorite) stringResource(R.string.favorite_done) else stringResource(R.string.favorite)) },
                     colors = FilterChipDefaults.filterChipColors(selectedContainerColor = NeonViolet.copy(alpha = 0.3f), labelColor = TextPrimary))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 Button(onClick = { if (isSpeaking) onStop() else onListen() }, modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.buttonColors(containerColor = NeonCyan.copy(alpha = 0.25f), contentColor = TextPrimary)) {
-                    Text(if (isSpeaking) "Durdur" else "Dinle")
+                    Text(if (isSpeaking) stringResource(R.string.stop) else stringResource(R.string.listen))
                 }
                 if (onAnotherRandom != null) {
                     Button(onClick = { onStop(); onAnotherRandom() }, modifier = Modifier.weight(1f),
                         colors = ButtonDefaults.buttonColors(containerColor = NeonMint.copy(alpha = 0.25f), contentColor = TextPrimary)) {
-                        Text("Başka yıldız")
+                        Text(stringResource(R.string.another_star))
                     }
                 }
             }

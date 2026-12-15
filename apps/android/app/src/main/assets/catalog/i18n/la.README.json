@@ -1,0 +1,5 @@
+{
+  "language": "la",
+  "status": "not_implemented",
+  "note": "Latin UI pack is not shipped. Star Latin/scientific names already live on each record (nameLatin / Bayer). This folder can hold a future la.json overlay without changing the architecture."
+}

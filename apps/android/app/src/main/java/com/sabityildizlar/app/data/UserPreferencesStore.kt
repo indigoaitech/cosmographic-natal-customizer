@@ -17,11 +17,15 @@ class UserPreferencesStore(private val context: Context) {
     private val learnedKey = stringSetPreferencesKey("learned")
     private val learningListKey = stringPreferencesKey("learning_list_id")
     private val tipsDismissedKey = booleanPreferencesKey("tips_dismissed")
+    private val languageKey = stringPreferencesKey("app_language")
 
     val favorites: Flow<Set<String>> = context.dataStore.data.map { it[favoritesKey] ?: emptySet() }
     val learned: Flow<Set<String>> = context.dataStore.data.map { it[learnedKey] ?: emptySet() }
     val learningListId: Flow<String?> = context.dataStore.data.map { it[learningListKey] }
     val tipsDismissed: Flow<Boolean> = context.dataStore.data.map { it[tipsDismissedKey] ?: false }
+    val languagePref: Flow<AppLanguage> = context.dataStore.data.map {
+        AppLanguage.fromPref(it[languageKey])
+    }
 
     suspend fun setLearningListId(id: String) {
         context.dataStore.edit { it[learningListKey] = id }
@@ -29,6 +33,10 @@ class UserPreferencesStore(private val context: Context) {
 
     suspend fun setTipsDismissed(dismissed: Boolean) {
         context.dataStore.edit { it[tipsDismissedKey] = dismissed }
+    }
+
+    suspend fun setLanguage(language: AppLanguage) {
+        context.dataStore.edit { it[languageKey] = language.prefValue }
     }
 
     suspend fun toggleFavorite(id: String) {
