@@ -1,7 +1,7 @@
 # Sabit Yıldızlar (Android)
 
 Türkçe arayüzlü, çevrimdışı sabit yıldız öğrenme uygulaması.  
-İlk sürüm: **karma astroloji çekirdek seti** (24 yıldız). Tam katalog değildir; `tier=extended` ile genişletilebilir.
+Sürüm 2: çoklu öğrenme listesi (Orta / Dar Batı / Geniş Batı / Vedik nakşatra / Karma). Orta listede 24 sabit yıldız. Tam katalog değildir; `tier=extended` ile genişletilebilir.
 
 ## Gereksinimler
 
@@ -42,7 +42,7 @@ cd apps/android
 
 ## İçerik
 
-- Katalog: `app/src/main/assets/catalog/fixed_stars.json`
+- Katalog: `app/src/main/assets/catalog/learning_content.json`
 - Alanlar: kaynaklar, gelenek/ekol, epoch, koordinat sistemi, doğrulama, `tier` (core/extended), `coreReason`
 - v1 arayüz yalnızca `tier=core` gösterir
 - Doğrulanmayan alanlar uydurulmaz; “kaynak bekleniyor / bilgi doğrulanmadı” gösterilir

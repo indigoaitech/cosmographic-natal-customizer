@@ -20,7 +20,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.sabityildizlar.app.domain.ResolvedStar
+import com.sabityildizlar.app.domain.ContentType
+import com.sabityildizlar.app.domain.LearningItem
+import com.sabityildizlar.app.domain.LearningListDef
 import com.sabityildizlar.app.domain.ZodiacSign
 import com.sabityildizlar.app.ui.components.StarCard
 import com.sabityildizlar.app.ui.theme.CardSurface
@@ -31,43 +33,54 @@ import com.sabityildizlar.app.ui.theme.TextPrimary
 
 @Composable
 fun SignExploreScreen(
+    listDef: LearningListDef?,
     counts: Map<ZodiacSign, Int>,
-    starsFor: (ZodiacSign) -> List<ResolvedStar>,
-    onOpenStar: (String) -> Unit,
+    starsFor: (ZodiacSign) -> List<LearningItem>,
+    nakshatras: List<LearningItem>,
+    epochNote: String,
+    onOpenItem: (String) -> Unit,
     onBack: () -> Unit
 ) {
+    val isNak = listDef?.contentType == ContentType.nakshatra || listDef?.contentType == ContentType.comparative
     var selected by remember { mutableStateOf<ZodiacSign?>(null) }
+    var showNaks by remember { mutableStateOf(listDef?.contentType == ContentType.nakshatra) }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(SpaceBrush)
-            .padding(16.dp)
-    ) {
+    Column(modifier = Modifier.fillMaxSize().background(SpaceBrush).padding(16.dp)) {
         TextButton(onClick = {
-            if (selected != null) selected = null else onBack()
-        }) {
-            Text(if (selected == null) "← Ana ekran" else "← Burçlar", color = NeonCyan)
-        }
+            when {
+                selected != null -> selected = null
+                showNaks && listDef?.contentType == ContentType.comparative -> showNaks = false
+                else -> onBack()
+            }
+        }) { Text("← Geri", color = NeonCyan) }
 
-        if (selected == null) {
+        if (listDef?.contentType == ContentType.nakshatra || showNaks) {
+            Text("Nakşatra sırası", color = TextPrimary)
+            Text("Bunlar ay konaklarıdır; 27 tekil sabit yıldız değildir. " + epochNote, color = TextMuted, modifier = Modifier.padding(vertical = 8.dp))
+            if (nakshatras.isEmpty()) {
+                InfoBanner("Bu listede nakşatra yok.")
+            } else {
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(bottom = 24.dp)) {
+                    items(nakshatras, key = { it.id }) { StarCard(item = it, onClick = { onOpenItem(it.id) }) }
+                }
+            }
+        } else if (selected == null) {
             Text("Burçlara göre keşfet", color = TextPrimary)
-            Text(
-                "Koç’tan Balık’a. Sayılar karma astroloji çekirdek setine göredir.",
-                color = TextMuted,
-                modifier = Modifier.padding(vertical = 8.dp)
-            )
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Koç’tan Balık’a. " + epochNote, color = TextMuted, modifier = Modifier.padding(vertical = 8.dp))
+            if (listDef?.contentType == ContentType.comparative) {
+                Text(
+                    text = "Nakşatraları göster (karşılaştırmalı)",
+                    color = TextPrimary,
+                    modifier = Modifier.fillMaxWidth().background(CardSurface, RoundedCornerShape(14.dp)).clickable { showNaks = true }.padding(16.dp)
+                )
+            }
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
                 items(ZodiacSign.entries) { sign ->
                     val count = counts[sign] ?: 0
                     Text(
                         text = "${sign.turkishName} · $count yıldız",
                         color = TextPrimary,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .background(CardSurface, RoundedCornerShape(14.dp))
-                            .clickable { selected = sign }
-                            .padding(16.dp)
+                        modifier = Modifier.fillMaxWidth().background(CardSurface, RoundedCornerShape(14.dp)).clickable { selected = sign }.padding(16.dp)
                     )
                 }
             }
@@ -75,21 +88,12 @@ fun SignExploreScreen(
             val sign = selected!!
             val stars = starsFor(sign)
             Text("${sign.turkishName} · ${stars.size} yıldız", color = TextPrimary)
-            Text(
-                "Boylam, varsayılan tropikal sistem ve referans epoch’a göredir; tarihsiz sabit değildir.",
-                color = TextMuted,
-                modifier = Modifier.padding(vertical = 8.dp)
-            )
+            Text(epochNote, color = TextMuted, modifier = Modifier.padding(vertical = 8.dp))
             if (stars.isEmpty()) {
-                InfoBanner("Bu burçta çekirdek sette yıldız yok veya konum doğrulanmamış.")
+                InfoBanner("Bu listede bu burç için eşleşen yıldız yok. Yanlış burca taşınmaz; kaynak/epoch: ${listDef?.defaultEpoch ?: "?"}, sistem: ${listDef?.zodiacSystem ?: "?"}.")
             } else {
-                LazyColumn(
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                    contentPadding = PaddingValues(bottom = 24.dp)
-                ) {
-                    items(stars, key = { it.record.id }) { star ->
-                        StarCard(star = star, onClick = { onOpenStar(star.record.id) })
-                    }
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(bottom = 24.dp)) {
+                    items(stars, key = { it.id }) { StarCard(item = it, onClick = { onOpenItem(it.id) }) }
                 }
             }
         }

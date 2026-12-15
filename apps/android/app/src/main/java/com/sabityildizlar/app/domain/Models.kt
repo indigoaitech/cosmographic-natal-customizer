@@ -10,11 +10,24 @@ enum class VerificationStatus {
     unverified
 }
 
-/** Katalog katmanı: v1 arayüzde yalnızca core gösterilir. */
 @Serializable
 enum class CatalogTier {
     core,
     extended
+}
+
+@Serializable
+enum class ContentType {
+    fixed_star,
+    nakshatra,
+    comparative
+}
+
+@Serializable
+enum class LearningListStatus {
+    ready,
+    partial,
+    awaiting_source
 }
 
 @Serializable
@@ -34,8 +47,6 @@ enum class ZodiacSign(val turkishName: String, val order: Int) {
 
     companion object {
         fun fromOrder(order: Int): ZodiacSign = entries[order.mod(12)]
-        fun fromTurkish(name: String): ZodiacSign? =
-            entries.find { it.turkishName.equals(name, ignoreCase = true) }
     }
 }
 
@@ -46,7 +57,14 @@ data class SourceRef(
     val author: String? = null,
     val tradition: String? = null,
     val notes: String? = null,
-    val page: String? = null
+    val page: String? = null,
+    val url: String? = null
+)
+
+@Serializable
+data class ExternalLink(
+    val label: String,
+    val url: String
 )
 
 @Serializable
@@ -66,6 +84,22 @@ data class NatureAnalogy(
 )
 
 @Serializable
+data class LearningListDef(
+    val id: String,
+    val nameTr: String,
+    val shortLabel: String,
+    val contentType: ContentType,
+    val status: LearningListStatus,
+    val description: String,
+    val selectionCriteria: String,
+    val zodiacSystem: String,
+    val defaultEpoch: String,
+    val sourceIds: List<String> = emptyList(),
+    val relatedSourceIds: List<String> = emptyList(),
+    val claimNote: String? = null
+)
+
+@Serializable
 data class StarRecord(
     val id: String,
     val nameTr: String,
@@ -79,7 +113,6 @@ data class StarRecord(
     val keywords: List<String> = emptyList(),
     val interpretation: String? = null,
     val interpretationNote: String? = null,
-    /** Farklı ekollerdeki yorum farkları — kısaca. */
     val interpretationDifferences: String? = null,
     val usageContext: String? = null,
     val mythology: String? = null,
@@ -88,39 +121,128 @@ data class StarRecord(
     val dataConfidence: String = "bilgi doğrulanmadı",
     val verificationStatus: VerificationStatus = VerificationStatus.unverified,
     val lastUpdated: String? = null,
-    /** core | extended — v1 yalnızca core gösterir. */
     val tier: CatalogTier = CatalogTier.core,
-    /** Neden çekirdek sete alındığı (kısa). */
-    val coreReason: String? = null
+    val coreReason: String? = null,
+    val listIds: List<String> = emptyList(),
+    val contentType: ContentType = ContentType.fixed_star,
+    val bayerFlamsteed: String? = null,
+    val symbol: String? = null,
+    val symbolNote: String? = null,
+    val externalLinks: List<ExternalLink> = emptyList()
+)
+
+@Serializable
+data class NakshatraRecord(
+    val id: String,
+    val order: Int,
+    val nameTr: String,
+    val nameSanskrit: String,
+    val alternateNames: List<String> = emptyList(),
+    val traditionalDeity: String? = null,
+    val spanLabel: String,
+    val spanStartDegrees: Double? = null,
+    val spanEndDegrees: Double? = null,
+    val zodiacNote: String? = null,
+    val contentType: ContentType = ContentType.nakshatra,
+    val listIds: List<String> = emptyList(),
+    val sourceIds: List<String> = emptyList(),
+    val tradition: String? = null,
+    val keywords: List<String> = emptyList(),
+    val interpretation: String? = null,
+    val interpretationNote: String? = null,
+    val interpretationDifferences: String? = null,
+    val mythology: String? = null,
+    val listenText: String? = null,
+    val dataConfidence: String = "bilgi doğrulanmadı",
+    val verificationStatus: VerificationStatus = VerificationStatus.unverified,
+    val lastUpdated: String? = null,
+    val externalLinks: List<ExternalLink> = emptyList()
+)
+
+@Serializable
+data class AboutSection(
+    val id: String,
+    val title: String,
+    val paragraphs: List<String>
+)
+
+@Serializable
+data class AuthorRef(
+    val id: String,
+    val name: String,
+    val work: String,
+    val tradition: String,
+    val approxScope: String,
+    val appMapping: String,
+    val url: String? = null
+)
+
+@Serializable
+data class AboutContent(
+    val sections: List<AboutSection> = emptyList(),
+    val authors: List<AuthorRef> = emptyList(),
+    val offlineNote: String? = null,
+    val howToTips: List<String> = emptyList()
 )
 
 @Serializable
 data class CatalogMeta(
     val catalogVersion: String,
+    val appVersionHint: String? = null,
+    val defaultLearningListId: String = "orta",
     val defaultZodiacSystem: String,
     val defaultEpoch: String,
     val framework: String,
     val disclaimer: String,
     val scopeNote: String,
-    val coreStarCount: Int,
-    val extendedStarCount: Int,
     val lastUpdated: String
 )
 
 @Serializable
-data class FixedStarCatalog(
+data class LearningContent(
     val meta: CatalogMeta,
+    val learningLists: List<LearningListDef>,
     val sources: List<SourceRef>,
-    val stars: List<StarRecord>
+    val stars: List<StarRecord>,
+    val nakshatras: List<NakshatraRecord> = emptyList(),
+    val about: AboutContent = AboutContent()
 )
 
-data class ResolvedStar(
-    val record: StarRecord,
-    val sources: List<SourceRef>,
-    val sign: ZodiacSign?,
-    val degreeInSign: Double?,
+/** UI’da ortak kart/ayrıntı için birleşik görünüm. */
+data class LearningItem(
+    val id: String,
+    val contentType: ContentType,
+    val nameTr: String,
+    val nameAlt: String,
+    val alternateNames: List<String>,
     val positionLabel: String,
-    val hasVerifiedPosition: Boolean
+    val secondaryLabel: String?,
+    val tradition: String?,
+    val keywords: List<String>,
+    val interpretation: String?,
+    val interpretationNote: String?,
+    val interpretationDifferences: String?,
+    val mythology: String?,
+    val listenText: String?,
+    val dataConfidence: String,
+    val verificationStatus: VerificationStatus,
+    val lastUpdated: String?,
+    val sources: List<SourceRef>,
+    val externalLinks: List<ExternalLink>,
+    val coreReason: String? = null,
+    val bayerFlamsteed: String? = null,
+    val symbol: String? = null,
+    val symbolNote: String? = null,
+    val natureText: String? = null,
+    val constellation: String? = null,
+    val sign: ZodiacSign? = null,
+    val hasVerifiedPosition: Boolean = false,
+    val longitudeDegrees: Double? = null,
+    val epoch: String? = null,
+    val coordinateSystem: String? = null,
+    val starRecord: StarRecord? = null,
+    val nakshatraRecord: NakshatraRecord? = null,
+    val inCurrentList: Boolean = true
 )
 
 object ZodiacMath {

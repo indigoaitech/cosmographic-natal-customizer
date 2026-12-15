@@ -12,7 +12,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.sabityildizlar.app.domain.ResolvedStar
+import com.sabityildizlar.app.domain.LearningItem
 import com.sabityildizlar.app.ui.components.StarCard
 import com.sabityildizlar.app.ui.theme.NeonCyan
 import com.sabityildizlar.app.ui.theme.SpaceBrush
@@ -21,26 +21,19 @@ import com.sabityildizlar.app.ui.theme.TextPrimary
 
 @Composable
 fun FavoritesScreen(
-    favorites: List<ResolvedStar>,
-    learned: List<ResolvedStar>,
-    onOpenStar: (String) -> Unit,
+    favorites: List<LearningItem>,
+    learned: List<LearningItem>,
+    onOpenItem: (String) -> Unit,
     onBack: () -> Unit
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(SpaceBrush)
-            .padding(16.dp)
-    ) {
+    Column(modifier = Modifier.fillMaxSize().background(SpaceBrush).padding(16.dp)) {
         TextButton(onClick = onBack) { Text("← Ana ekran", color = NeonCyan) }
         Text("Favoriler", color = TextPrimary)
         if (favorites.isEmpty()) {
             Text("Henüz favori yok.", color = TextMuted, modifier = Modifier.padding(vertical = 8.dp))
         } else {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.weight(1f, false)) {
-                items(favorites, key = { it.record.id }) { star ->
-                    StarCard(star = star, onClick = { onOpenStar(star.record.id) })
-                }
+                items(favorites, key = { it.id }) { StarCard(item = it, showNotInList = true, onClick = { onOpenItem(it.id) }) }
             }
         }
         Text("Öğrendiklerim", color = TextPrimary, modifier = Modifier.padding(top = 16.dp))
@@ -48,9 +41,7 @@ fun FavoritesScreen(
             Text("Henüz işaretlenmiş kart yok.", color = TextMuted, modifier = Modifier.padding(vertical = 8.dp))
         } else {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(learned, key = { "l-" + it.record.id }) { star ->
-                    StarCard(star = star, onClick = { onOpenStar(star.record.id) })
-                }
+                items(learned, key = { "l-" + it.id }) { StarCard(item = it, showNotInList = true, onClick = { onOpenItem(it.id) }) }
             }
         }
     }

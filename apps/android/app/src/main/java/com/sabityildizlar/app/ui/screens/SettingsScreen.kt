@@ -19,27 +19,18 @@ import com.sabityildizlar.app.ui.theme.TextPrimary
 
 @Composable
 fun SettingsScreen(settings: SettingsSummary, onBack: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(SpaceBrush)
-            .padding(16.dp)
-            .verticalScroll(rememberScrollState())
-    ) {
+    Column(modifier = Modifier.fillMaxSize().background(SpaceBrush).padding(16.dp).verticalScroll(rememberScrollState())) {
         TextButton(onClick = onBack) { Text("← Ana ekran", color = NeonCyan) }
-        Text("Ayarlar ve kapsam", color = TextPrimary)
-        Text("Çerçeve: ${settings.framework}", color = NeonCyan, modifier = Modifier.padding(top = 12.dp))
-        Text("Zodyak sistemi: ${settings.zodiacSystem}", color = TextPrimary, modifier = Modifier.padding(top = 8.dp))
+        Text("Ayarlar", color = TextPrimary)
+        Text("Katalog sürümü: ${settings.catalogVersion}", color = NeonCyan, modifier = Modifier.padding(top = 12.dp))
+        Text("Seçili liste: ${settings.listName} (${settings.listStatus})", color = TextPrimary, modifier = Modifier.padding(top = 8.dp))
+        Text("Kayıt sayısı: ${settings.itemCount}", color = TextPrimary)
+        Text("Zodyak / sistem: ${settings.zodiacSystem}", color = TextPrimary, modifier = Modifier.padding(top = 8.dp))
         Text("Referans epoch/tarih: ${settings.epoch}", color = TextPrimary)
         Text("Cihaz tarihi: ${settings.deviceDate}", color = TextMuted)
         Text("Saat dilimi: ${settings.timeZoneId}", color = TextMuted)
-        Text("Çekirdek yıldız sayısı: ${settings.coreCount}", color = TextPrimary, modifier = Modifier.padding(top = 8.dp))
+        Text("Çerçeve: ${settings.framework}", color = TextMuted, modifier = Modifier.padding(top = 8.dp))
         Text(settings.scopeNote, color = TextMuted, modifier = Modifier.padding(top = 12.dp))
-        Text(settings.disclaimer, color = TextMuted, modifier = Modifier.padding(top = 12.dp))
-        Text(
-            "Burç dereceleri referans tarihle değişebilir; sabit/tarihsiz gibi gösterilmez.",
-            color = TextMuted,
-            modifier = Modifier.padding(top = 12.dp, bottom = 24.dp)
-        )
+        Text(settings.disclaimer, color = TextMuted, modifier = Modifier.padding(top = 12.dp, bottom = 24.dp))
     }
 }

@@ -17,7 +17,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.sabityildizlar.app.domain.ResolvedStar
+import com.sabityildizlar.app.domain.ContentType
+import com.sabityildizlar.app.domain.LearningItem
 import com.sabityildizlar.app.ui.theme.CardStroke
 import com.sabityildizlar.app.ui.theme.CardSurface
 import com.sabityildizlar.app.ui.theme.NeonCyan
@@ -25,14 +26,16 @@ import com.sabityildizlar.app.ui.theme.NeonMint
 import com.sabityildizlar.app.ui.theme.NeonViolet
 import com.sabityildizlar.app.ui.theme.TextMuted
 import com.sabityildizlar.app.ui.theme.TextPrimary
+import com.sabityildizlar.app.ui.theme.WarningAmber
 
 @Composable
 fun StarCard(
-    star: ResolvedStar,
+    item: LearningItem,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     badge: String? = null,
-    shortDescription: Boolean = true
+    shortDescription: Boolean = true,
+    showNotInList: Boolean = false
 ) {
     val shape = RoundedCornerShape(18.dp)
     Surface(
@@ -42,7 +45,7 @@ fun StarCard(
             .fillMaxWidth()
             .border(1.dp, CardStroke, shape)
             .clip(shape)
-            .clickable(role = Role.Button, onClickLabel = "${star.record.nameTr} ayrıntısı") { onClick() }
+            .clickable(role = Role.Button, onClickLabel = "${item.nameTr} ayrıntısı") { onClick() }
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
@@ -51,25 +54,28 @@ fun StarCard(
         ) {
             MiniStarGlyph(modifier = Modifier.size(56.dp))
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                if (badge != null) {
-                    Text(text = badge, color = NeonMint)
+                val typeLabel = when (item.contentType) {
+                    ContentType.fixed_star -> "Sabit yıldız"
+                    ContentType.nakshatra -> "Nakşatra"
+                    ContentType.comparative -> "Karşılaştırmalı"
                 }
-                Text(text = star.record.nameTr, color = TextPrimary)
-                Text(text = star.record.nameLatin, color = NeonCyan)
-                Text(text = star.positionLabel, color = TextMuted)
-                Text(
-                    text = star.record.constellation?.let { "Takımyıldız: $it" } ?: "Takımyıldız: bilgi doğrulanmadı",
-                    color = TextMuted
-                )
+                Text(text = typeLabel, color = NeonMint)
+                if (badge != null) Text(text = badge, color = NeonCyan)
+                if (showNotInList && !item.inCurrentList) {
+                    Text("Bu yıldız mevcut öğrenme listende yer almıyor", color = WarningAmber)
+                }
+                Text(text = item.nameTr, color = TextPrimary)
+                Text(text = item.nameAlt, color = NeonCyan)
+                Text(text = item.positionLabel, color = TextMuted)
+                item.secondaryLabel?.let { Text(text = it, color = TextMuted) }
+                item.tradition?.let { Text(text = "Gelenek: $it", color = TextMuted) }
                 if (shortDescription) {
-                    val blurb = star.record.interpretation
-                        ?: star.record.interpretationNote
+                    val blurb = item.interpretation
+                        ?: item.interpretationNote
                         ?: "İçerik doğrulanmadı / kaynak bekleniyor."
                     Text(text = blurb.take(110) + if (blurb.length > 110) "…" else "", color = TextMuted)
                 }
-                star.record.coreReason?.let {
-                    Text(text = "Çekirdek: $it", color = NeonViolet)
-                }
+                item.coreReason?.let { Text(text = "Çekirdek: $it", color = NeonViolet) }
             }
         }
     }
