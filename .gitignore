@@ -20,3 +20,13 @@ apps/web/data/designs/
 .vercel
 .env*
 skills-lock.json
+
+# Android
+apps/android/.gradle/
+apps/android/local.properties
+apps/android/**/build/
+apps/android/.idea/
+apps/android/*.iml
+apps/android/captures/
+*.apk
+*.aab

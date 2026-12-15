@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Soft glow -->
+    <path
+        android:fillColor="#3322D3EE"
+        android:pathData="M54,30a24,24 0 1,1 0,48a24,24 0 1,1 0,-48z" />
+    <!-- Polar star -->
+    <path
+        android:fillColor="#E0F2FE"
+        android:pathData="M54,24 L58.5,45 L80,45 L62.5,57 L69,78 L54,65 L39,78 L45.5,57 L28,45 L49.5,45 Z" />
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="M54,40 L56,50 L66,50 L58,56 L61,66 L54,60 L47,66 L50,56 L42,50 L52,50 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52,52a2,2 0 1,0 4,0a2,2 0 1,0 -4,0z" />
+</vector>
