@@ -14,7 +14,7 @@
     <string name="favorites_learned">Favoriler / Öğrendiklerim</string>
     <string name="learning_list">Öğrenme listem</string>
     <string name="learning_list_hint">Seçim cihazda saklanır; günlük kart ve katalog buna göre güncellenir.</string>
-    <string name="version_offline">Sürüm 3.3 · Cosmographic Fixed Star Cards</string>
+    <string name="version_offline">Sürüm 3.4 · Cosmographic Fixed Star Cards</string>
     <string name="daily_section">1 · Günün Öğrenme Kartı</string>
     <string name="daily_hint">Bugünün öğrenme kartları — yerel tarih + seçili listeye göre tutarlı eğitim seçimi. Transit etkinliği iddiası yoktur.</string>
     <string name="daily_badge">Bugünün öğrenme kartı</string>
@@ -180,4 +180,5 @@
     <string name="about_short_title">Hakkında</string>
     <string name="about_fallback">Cosmographic Fixed Star Cards — çevrimdışı sabit yıldız öğrenme kartları.</string>
 
+    <string name="cd_random_toggle">Rastgele modu aç/kapat</string>
 </resources>

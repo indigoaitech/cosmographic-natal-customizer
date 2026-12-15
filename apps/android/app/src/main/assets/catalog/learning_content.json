@@ -1,7 +1,7 @@
 {
   "meta": {
-    "catalogVersion": "3.3.0",
-    "appVersionHint": "3.3.0",
+    "catalogVersion": "3.4.0",
+    "appVersionHint": "3.4.0",
     "defaultLearningListId": "orta",
     "defaultZodiacSystem": "tropical zodiac, geocentric",
     "defaultEpoch": "2000.0",
@@ -52,7 +52,7 @@
     {
       "id": "genis-bati",
       "nameTr": "Geniş Batı listesi",
-      "shortLabel": "Geniş Batı",
+      "shortLabel": "Batı geniş",
       "contentType": "fixed_star",
       "status": "partial",
       "description": "Kapsam hedefi: Bernadette Brady, Brady’s Book of Fixed Stars (yayınevi tanıtımına göre 176 yıldız). Uygulamadaki kayıtlar Brady sayfa numarasıyla doğrulanmamıştır; şu an Orta listedeki kısmen kaynaklı yıldızlar geçici olarak bu listede de görünür.",

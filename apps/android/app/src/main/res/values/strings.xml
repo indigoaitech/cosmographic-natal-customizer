@@ -14,7 +14,7 @@
     <string name="favorites_learned">Favorites / Learned</string>
     <string name="learning_list">My learning list</string>
     <string name="learning_list_hint">Saved on device; daily cards and catalog follow this choice.</string>
-    <string name="version_offline">Version 3.3 · Cosmographic Fixed Star Cards</string>
+    <string name="version_offline">Version 3.4 · Cosmographic Fixed Star Cards</string>
     <string name="daily_section">1 · Daily learning card</string>
     <string name="daily_hint">Today’s learning cards — deterministic from local date + selected list. No transit activity claim.</string>
     <string name="daily_badge">Today’s learning card</string>
@@ -180,4 +180,5 @@
     <string name="about_short_title">About</string>
     <string name="about_fallback">Cosmographic Fixed Star Cards — offline fixed-star learning cards.</string>
 
+    <string name="cd_random_toggle">Toggle random mode</string>
 </resources>

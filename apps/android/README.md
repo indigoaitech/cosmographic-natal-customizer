@@ -9,7 +9,7 @@ Offline fixed-star learning cards for personal use.
 English is the default language. Turkish is fully supported (Settings → Language).  
 Varsayılan dil İngilizce. Türkçe tam desteklenir (Ayarlar → Dil).
 
-Version 3.3: 36-star medium list covering all 12 tropical signs; Aries-first browse; sequential ↔/↕ and random ↔ with tap→details; brighter per-sign frames; ~150 named records.
+Version 3.4: 36-star medium list covering all 12 tropical signs; Aries-first browse; sequential ↔/↕ and random ↔ with tap→details; brighter per-sign frames; ~150 named records.
 
 ## Requirements
 
@@ -31,12 +31,12 @@ cd apps/android
 
 ## Card navigation
 
-- Card face: large star name + sigil + sign glyph/element; small teaser; subtle “tap for details” glow
-- Tap (normal): opens full details page (interpretation, audio, sources, links)
-- Horizontal swipe: previous / next star card
-- Vertical swipe: previous / next zodiac-sign section
-- Browse cards: always opens the first ordered Aries placement (resume last card is optional)
-- Random mode: horizontal swipe only; tap opens details; recent repeats avoided
+- App opens on the first Aries card (no coach / how-to on launch)
+- Top chrome: learning-list switcher only (Medium / Wide West / Vedic / Karma)
+- Swipe ← next star · → previous star · ↑ next sign (first card) · ↓ previous sign
+- Tap card → details
+- Random: pulsing indicator only (tap to toggle). In random, ↔ among picks (no recent repeats); ↕ disabled
+
 
 ## Card backgrounds
 
