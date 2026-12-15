@@ -28,6 +28,12 @@ class CatalogRepository(private val context: Context) {
     @Volatile
     private var cached: LearningContent? = null
 
+    @Volatile
+    private var enOverlay: EnOverlay? = null
+
+    @Volatile
+    private var languageCode: String = "tr"
+
     private var lastRandomId: String? = null
 
     fun load(): LearningContent {
@@ -40,28 +46,90 @@ class CatalogRepository(private val context: Context) {
         return content
     }
 
-    fun learningLists(): List<LearningListDef> = load().learningLists
+    fun setLanguageCode(code: String) {
+        languageCode = if (code == "en") "en" else "tr"
+    }
+
+    fun languageCode(): String = languageCode
+
+    private fun overlay(): EnOverlay? {
+        if (languageCode != "en") return null
+        enOverlay?.let { return it }
+        return try {
+            val text = context.assets.open("catalog/i18n/en.json")
+                .bufferedReader()
+                .use { it.readText() }
+            json.decodeFromString(EnOverlay.serializer(), text).also { enOverlay = it }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    fun learningLists(): List<LearningListDef> {
+        val base = load().learningLists
+        val ov = overlay() ?: return base
+        return base.map { list ->
+            val e = ov.learningLists[list.id] ?: return@map list
+            list.copy(
+                nameTr = e.nameTr ?: list.nameTr,
+                shortLabel = e.shortLabel ?: list.shortLabel,
+                description = e.description ?: list.description,
+                selectionCriteria = e.selectionCriteria ?: list.selectionCriteria,
+                claimNote = e.claimNote ?: list.claimNote,
+                zodiacSystem = e.zodiacSystem ?: list.zodiacSystem,
+                defaultEpoch = e.defaultEpoch ?: list.defaultEpoch
+            )
+        }
+    }
 
     fun listById(id: String): LearningListDef? = learningLists().find { it.id == id }
 
     fun defaultListId(): String = load().meta.defaultLearningListId
 
-    fun about(): AboutContent = load().about
+    fun about(): AboutContent {
+        val base = load().about
+        val ov = overlay()?.about ?: return base
+        return AboutContent(
+            sections = ov.sections.ifEmpty { base.sections },
+            authors = if (ov.authors.isNotEmpty()) {
+                ov.authors.map { a ->
+                    val src = base.authors.find { it.id == a.id }
+                    com.sabityildizlar.app.domain.AuthorRef(
+                        id = a.id,
+                        name = a.name,
+                        work = a.work,
+                        tradition = a.tradition,
+                        approxScope = a.approxScope,
+                        appMapping = a.appMapping,
+                        url = src?.url
+                    )
+                }
+            } else base.authors,
+            offlineNote = ov.offlineNote ?: base.offlineNote,
+            howToTips = ov.howToTips.ifEmpty { base.howToTips }
+        )
+    }
 
     fun sourcesFor(ids: List<String>): List<SourceRef> =
         load().sources.filter { it.id in ids }
 
     fun resolveStar(star: StarRecord): LearningItem {
         val sources = sourcesFor(star.sourceIds)
+        val ov = overlay()?.stars?.get(star.id)
         val lon = star.position.longitudeDegrees
         val sign = lon?.let { ZodiacMath.signFromLongitude(it) }
         val deg = lon?.let { ZodiacMath.degreeInSign(it) }
+        val signName = sign?.let { localizedSignName(it) }
         val label = when {
-            lon == null || sign == null || deg == null -> "Burç/derece: bilgi doğrulanmadı"
+            lon == null || signName == null || deg == null ->
+                if (languageCode == "en") "Sign/degree: unverified" else "Burç/derece: bilgi doğrulanmadı"
             else -> {
-                val epoch = star.position.epoch ?: "epoch bilinmiyor"
-                "${sign.turkishName} ${ZodiacMath.formatDms(deg)} · ref. $epoch"
+                val epoch = star.position.epoch ?: if (languageCode == "en") "epoch unknown" else "epoch bilinmiyor"
+                "$signName ${ZodiacMath.formatDms(deg)} · ref. $epoch"
             }
+        }
+        val secondary = star.constellation?.let {
+            if (languageCode == "en") "Constellation: $it" else "Takımyıldız: $it"
         }
         return LearningItem(
             id = star.id,
@@ -70,24 +138,24 @@ class CatalogRepository(private val context: Context) {
             nameAlt = star.nameLatin,
             alternateNames = star.alternateNames,
             positionLabel = label,
-            secondaryLabel = star.constellation?.let { "Takımyıldız: $it" },
+            secondaryLabel = secondary,
             tradition = star.tradition,
             keywords = star.keywords,
-            interpretation = star.interpretation,
-            interpretationNote = star.interpretationNote,
-            interpretationDifferences = star.interpretationDifferences,
-            mythology = star.mythology,
-            listenText = star.listenText,
-            dataConfidence = star.dataConfidence,
+            interpretation = ov?.interpretation ?: star.interpretation,
+            interpretationNote = ov?.interpretationNote ?: star.interpretationNote,
+            interpretationDifferences = ov?.interpretationDifferences ?: star.interpretationDifferences,
+            mythology = ov?.mythology ?: star.mythology,
+            listenText = ov?.listenText ?: star.listenText,
+            dataConfidence = ov?.dataConfidence ?: star.dataConfidence,
             verificationStatus = star.verificationStatus,
             lastUpdated = star.lastUpdated,
             sources = sources,
             externalLinks = star.externalLinks,
-            coreReason = star.coreReason,
+            coreReason = ov?.coreReason ?: star.coreReason,
             bayerFlamsteed = star.bayerFlamsteed,
             symbol = star.symbol,
-            symbolNote = star.symbolNote,
-            natureText = star.nature.text,
+            symbolNote = ov?.symbolNote ?: star.symbolNote,
+            natureText = ov?.natureText ?: star.nature.text,
             constellation = star.constellation,
             sign = sign,
             hasVerifiedPosition = star.position.verified && lon != null,
@@ -99,28 +167,52 @@ class CatalogRepository(private val context: Context) {
     }
 
     fun resolveNakshatra(n: NakshatraRecord): LearningItem {
+        val ov = overlay()?.nakshatras?.get(n.id)
+        val secondary = if (languageCode == "en") {
+            "Nakshatra #${n.order} · lunar mansion (not a fixed star)"
+        } else {
+            "Nakşatra #${n.order} · ay konağı (sabit yıldız değil)"
+        }
         return LearningItem(
             id = n.id,
             contentType = ContentType.nakshatra,
             nameTr = n.nameTr,
             nameAlt = n.nameSanskrit,
             alternateNames = n.alternateNames,
-            positionLabel = n.spanLabel,
-            secondaryLabel = "Nakşatra #${n.order} · ay konağı (sabit yıldız değil)",
+            positionLabel = ov?.spanLabel ?: n.spanLabel,
+            secondaryLabel = secondary,
             tradition = n.tradition,
             keywords = n.keywords,
-            interpretation = n.interpretation,
-            interpretationNote = n.interpretationNote,
-            interpretationDifferences = n.interpretationDifferences,
-            mythology = n.mythology,
-            listenText = n.listenText,
-            dataConfidence = n.dataConfidence,
+            interpretation = ov?.interpretation ?: n.interpretation,
+            interpretationNote = ov?.interpretationNote ?: n.interpretationNote,
+            interpretationDifferences = ov?.interpretationDifferences ?: n.interpretationDifferences,
+            mythology = ov?.mythology ?: n.mythology,
+            listenText = ov?.listenText ?: n.listenText,
+            dataConfidence = ov?.dataConfidence ?: n.dataConfidence,
             verificationStatus = n.verificationStatus,
             lastUpdated = n.lastUpdated,
             sources = sourcesFor(n.sourceIds),
             externalLinks = n.externalLinks,
             nakshatraRecord = n
         )
+    }
+
+    private fun localizedSignName(sign: ZodiacSign): String {
+        if (languageCode != "en") return sign.turkishName
+        return when (sign) {
+            ZodiacSign.Aries -> "Aries"
+            ZodiacSign.Taurus -> "Taurus"
+            ZodiacSign.Gemini -> "Gemini"
+            ZodiacSign.Cancer -> "Cancer"
+            ZodiacSign.Leo -> "Leo"
+            ZodiacSign.Virgo -> "Virgo"
+            ZodiacSign.Libra -> "Libra"
+            ZodiacSign.Scorpio -> "Scorpio"
+            ZodiacSign.Sagittarius -> "Sagittarius"
+            ZodiacSign.Capricorn -> "Capricorn"
+            ZodiacSign.Aquarius -> "Aquarius"
+            ZodiacSign.Pisces -> "Pisces"
+        }
     }
 
     fun itemsForList(listId: String): List<LearningItem> {
@@ -243,12 +335,13 @@ class CatalogRepository(private val context: Context) {
     fun settingsSummary(listId: String): SettingsSummary {
         val meta = load().meta
         val list = listById(listId)
+        val metaOv = overlay()?.meta
         return SettingsSummary(
             zodiacSystem = list?.zodiacSystem ?: meta.defaultZodiacSystem,
             epoch = list?.defaultEpoch ?: meta.defaultEpoch,
-            framework = meta.framework,
-            disclaimer = meta.disclaimer,
-            scopeNote = meta.scopeNote,
+            framework = metaOv?.framework ?: meta.framework,
+            disclaimer = metaOv?.disclaimer ?: meta.disclaimer,
+            scopeNote = metaOv?.scopeNote ?: meta.scopeNote,
             listName = list?.nameTr ?: listId,
             listStatus = list?.status?.name ?: "?",
             itemCount = itemsForList(listId).size,
@@ -260,11 +353,21 @@ class CatalogRepository(private val context: Context) {
 
     fun listStatusBanner(listId: String): String? {
         val list = listById(listId) ?: return null
+        val awaiting = if (languageCode == "en") {
+            "This list’s primary source is not verified yet."
+        } else {
+            "Bu listenin birincil kaynağı henüz doğrulanmadı."
+        }
+        val partial = if (languageCode == "en") {
+            "This list is only partially ready."
+        } else {
+            "Bu liste kısmen hazır."
+        }
         return when (list.status) {
             LearningListStatus.awaiting_source ->
-                "Bu listenin birincil kaynağı henüz doğrulanmadı. ${list.claimNote ?: ""}"
+                listOf(awaiting, list.claimNote).filter { !it.isNullOrBlank() }.joinToString(" ")
             LearningListStatus.partial ->
-                "Bu liste kısmen hazır. ${list.claimNote ?: ""}"
+                listOf(partial, list.claimNote).filter { !it.isNullOrBlank() }.joinToString(" ")
             LearningListStatus.ready -> list.claimNote
         }
     }

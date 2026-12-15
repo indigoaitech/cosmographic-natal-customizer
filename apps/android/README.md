@@ -1,56 +1,53 @@
-# Sabit Yıldızlar (Android)
+# Sabit Yıldızlar / Fixed Stars (Android)
 
-Türkçe arayüzlü, çevrimdışı sabit yıldız öğrenme uygulaması.  
-Sürüm 2: çoklu öğrenme listesi (Orta / Dar Batı / Geniş Batı / Vedik nakşatra / Karma). Orta listede 24 sabit yıldız. Tam katalog değildir; `tier=extended` ile genişletilebilir.
+Kişisel kullanım için çevrimdışı sabit yıldız öğrenme uygulaması.  
+Offline fixed-star learning app for personal use.
 
-## Gereksinimler
+**Play Store dağıtımı yok / No Play Store distribution.**  
+Açık kaynak GitHub paylaşımı için uygundur; lisans dosyası eklenmedi — lisans seçimi repo sahibine aittir.
+
+Türkçe varsayılan dildir. İngilizce arayüz ve içerik katmanı desteklenir (Ayarlar → Dil).  
+Turkish is the default language. English UI + content overlay are supported (Settings → Language).
+
+Sürüm 2.1: çoklu öğrenme listesi + EN i18n. Orta listede 24 sabit yıldız. Tam katalog değildir.
+
+## Gereksinimler / Requirements
 
 - Android Studio Hedgehog+ (veya Ladybug/Koala)
 - JDK 17
 - Android SDK 34
 
-## Açma
+## Açma / Open
 
 1. Android Studio → **Open**
-2. Klasör: `apps/android`
-3. Gradle senkronizasyonunu bekleyin
-
-Komut satırından:
+2. Folder: `apps/android`
+3. Wait for Gradle sync
 
 ```bash
 cd apps/android
 ./gradlew :app:assembleDebug
-```
-
-## APK üretme
-
-### Android Studio
-
-1. **Build → Build Bundle(s) / APK(s) → Build APK(s)**
-2. Çıktı: `app/build/outputs/apk/debug/app-debug.apk`  
-   Release için: **Build → Generate Signed Bundle / APK**
-
-### Gradle
-
-```bash
-./gradlew :app:assembleDebug
 # APK: app/build/outputs/apk/debug/app-debug.apk
-
-./gradlew :app:assembleRelease
-# APK: app/build/outputs/apk/release/app-release-unsigned.apk
 ```
 
-## İçerik
+## İçerik dürüstlüğü / Content honesty
 
 - Katalog: `app/src/main/assets/catalog/learning_content.json`
-- Alanlar: kaynaklar, gelenek/ekol, epoch, koordinat sistemi, doğrulama, `tier` (core/extended), `coreReason`
-- v1 arayüz yalnızca `tier=core` gösterir
-- Doğrulanmayan alanlar uydurulmaz; “kaynak bekleniyor / bilgi doğrulanmadı” gösterilir
+- İngilizce içerik katmanı: `app/src/main/assets/catalog/i18n/en.json`
+- Orta liste hazır (24); Dar Batı kaynak bekliyor; Geniş Batı kısmi (Brady 176 tamam değil)
+- Doğrulanmayan alanlar uydurulmaz (“kaynak bekleniyor / unverified”)
+- Medium list ready (24); Narrow Western source pending; Wide Western partial (not a completed Brady 176)
+- Unverified fields are not invented
 
-## Mimari (basit)
+## Dil / Language
+
+- Varsayılan: sistem diline uy; TR dışı ve EN olmayan sistem dillerinde Türkçe
+- Elle: Ayarlar → Sistem / Türkçe / English (DataStore, çevrimdışı)
+- TTS seçili dile göre; ses yoksa kullanıcıya bildirilir
+- Latin arayüz paketi yok; yıldızların Latin yazımı `nameLatin` alanında zaten vardır (`i18n/la.README.json` gelecek yapı notu)
+
+## Mimari
 
 - Kotlin + Jetpack Compose
-- Yerel JSON katalog
-- DataStore: favoriler / öğrendim
-- Android TextToSpeech (Türkçe)
-- `transit/DailyTransitProvider`: gerçek transit yoksa alan boş kalır (örnek veri yok)
+- `values` / `values-en` UI strings
+- DataStore: favoriler, öğrendim, liste, dil
+- Android TextToSpeech

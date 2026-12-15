@@ -25,7 +25,7 @@ packages/shared          Shared TypeScript chart contracts
 
 ### Android (Sabit Yıldızlar)
 
-Türkçe, çevrimdışı sabit yıldız öğrenme uygulaması. İlk sürüm **karma astroloji çekirdek seti** (24 yıldız); tam katalog değildir.
+Türkçe varsayılan + İngilizce destekli, çevrimdışı sabit yıldız öğrenme uygulaması (kişisel kullanım; Play Store yok). Orta listede 24 yıldız; tam katalog değildir.
 
 ```bash
 cd apps/android

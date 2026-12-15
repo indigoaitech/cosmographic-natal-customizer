@@ -31,19 +31,19 @@ enum class LearningListStatus {
 }
 
 @Serializable
-enum class ZodiacSign(val turkishName: String, val order: Int) {
-    Aries("Koç", 0),
-    Taurus("Boğa", 1),
-    Gemini("İkizler", 2),
-    Cancer("Yengeç", 3),
-    Leo("Aslan", 4),
-    Virgo("Başak", 5),
-    Libra("Terazi", 6),
-    Scorpio("Akrep", 7),
-    Sagittarius("Yay", 8),
-    Capricorn("Oğlak", 9),
-    Aquarius("Kova", 10),
-    Pisces("Balık", 11);
+enum class ZodiacSign(val turkishName: String, val englishName: String, val order: Int) {
+    Aries("Koç", "Aries", 0),
+    Taurus("Boğa", "Taurus", 1),
+    Gemini("İkizler", "Gemini", 2),
+    Cancer("Yengeç", "Cancer", 3),
+    Leo("Aslan", "Leo", 4),
+    Virgo("Başak", "Virgo", 5),
+    Libra("Terazi", "Libra", 6),
+    Scorpio("Akrep", "Scorpio", 7),
+    Sagittarius("Yay", "Sagittarius", 8),
+    Capricorn("Oğlak", "Capricorn", 9),
+    Aquarius("Kova", "Aquarius", 10),
+    Pisces("Balık", "Pisces", 11);
 
     companion object {
         fun fromOrder(order: Int): ZodiacSign = entries[order.mod(12)]

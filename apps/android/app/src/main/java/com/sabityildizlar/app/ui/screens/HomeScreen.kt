@@ -26,7 +26,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.sabityildizlar.app.R
 import com.sabityildizlar.app.domain.LearningItem
 import com.sabityildizlar.app.domain.LearningListDef
 import com.sabityildizlar.app.transit.TransitSnapshot
@@ -72,12 +74,12 @@ fun HomeScreen(
                 modifier = Modifier.semantics { heading() },
                 style = androidx.compose.material3.MaterialTheme.typography.displayLarge
             )
-            Text("Sürüm 2 · çevrimdışı öğrenme", color = NeonCyan, modifier = Modifier.padding(top = 6.dp))
+            Text(stringResource(R.string.version_offline), color = NeonCyan, modifier = Modifier.padding(top = 6.dp))
         }
 
         item {
-            Text("Öğrenme listem", color = TextPrimary, style = androidx.compose.material3.MaterialTheme.typography.titleLarge)
-            Text("Seçim cihazda saklanır; günlük kart ve katalog buna göre güncellenir.", color = TextMuted, modifier = Modifier.padding(top = 4.dp, bottom = 8.dp))
+            Text(stringResource(R.string.learning_list), color = TextPrimary, style = androidx.compose.material3.MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.learning_list_hint), color = TextMuted, modifier = Modifier.padding(top = 4.dp, bottom = 8.dp))
             Row(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -110,71 +112,71 @@ fun HomeScreen(
                         .background(NeonCyan.copy(alpha = 0.08f), RoundedCornerShape(12.dp))
                         .padding(12.dp)
                 ) {
-                    Text("Nasıl kullanılır?", color = NeonCyan)
+                    Text(stringResource(R.string.howto_title), color = NeonCyan)
                     tips.forEach { tip ->
                         Text("• $tip", color = TextPrimary, modifier = Modifier.padding(top = 4.dp))
                     }
-                    TextButton(onClick = onDismissTips) { Text("Kapat", color = NeonMint) }
+                    TextButton(onClick = onDismissTips) { Text(stringResource(R.string.dismiss), color = NeonMint) }
                 }
             }
         }
 
         item {
-            SectionTitle("1 · Günün Öğrenme Kartı")
+            SectionTitle(stringResource(R.string.daily_section))
             Text(
-                "Bugünün öğrenme kartları — yerel tarih + seçili listeye göre tutarlı eğitim seçimi. Transit etkinliği iddiası yoktur.",
+                stringResource(R.string.daily_hint),
                 color = TextMuted
             )
         }
 
         item {
             if (transit == null) {
-                InfoBanner("Güncel transit sağlayıcısı yok. Bu alan örnek veriyle doldurulmaz.")
+                InfoBanner(stringResource(R.string.no_transit))
             } else {
                 Text("Güncel transit (öğrenme kartından ayrı): ${transit.summary}", color = NeonCyan)
             }
         }
 
         if (dailyCards.isEmpty()) {
-            item { InfoBanner("Bu listede bugün için uygun öğrenme kartı yok veya kaynak bekleniyor.") }
+            item { InfoBanner(stringResource(R.string.no_daily_cards)) }
         } else {
             items(dailyCards, key = { it.id }) { item ->
-                StarCard(item = item, badge = "Bugünün öğrenme kartı", onClick = { onOpenItem(item.id) })
+                StarCard(item = item, badge = stringResource(R.string.daily_badge), onClick = { onOpenItem(item.id) })
             }
         }
 
         item {
-            SectionTitle("2 · Burçlara / Nakşatralara göre keşfet")
+            SectionTitle(stringResource(R.string.explore_section))
             Text(
-                "Batı listelerinde Koç→Balık burç akışı; Vedik modda nakşatra sırası kullanılır.",
+                stringResource(R.string.explore_hint),
                 color = TextMuted
             )
             Spacer(Modifier.height(8.dp))
-            PrimaryAction("Keşfet", onExplore)
+            PrimaryAction(stringResource(R.string.explore_action), onExplore)
         }
 
         item {
-            SectionTitle("3 · Rastgele aç")
-            Text("Seçili listeden rastgele kart.", color = TextMuted)
+            SectionTitle(stringResource(R.string.random_section))
+            Text(stringResource(R.string.random_hint), color = TextMuted)
             Spacer(Modifier.height(8.dp))
-            PrimaryAction("Rastgele yıldız / nakşatra aç", onRandom, mint = true)
+            PrimaryAction(stringResource(R.string.random_action), onRandom, mint = true)
         }
 
         item {
             OutlinedButton(onClick = onCatalog, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.outlinedButtonColors(contentColor = NeonViolet)) {
-                Text("Katalog / arama")
+                Text(stringResource(R.string.catalog_search))
             }
             OutlinedButton(onClick = onFavorites, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.outlinedButtonColors(contentColor = NeonCyan)) {
-                Text("Favoriler / Öğrendiklerim")
+                Text(stringResource(R.string.favorites_learned))
             }
             OutlinedButton(onClick = onAbout, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.outlinedButtonColors(contentColor = NeonMint)) {
-                Text("Sabit Yıldızlar Hakkında")
+                Text(stringResource(R.string.about))
             }
             OutlinedButton(onClick = onShowTips, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.outlinedButtonColors(contentColor = TextMuted)) {
-                Text("Yardım / Nasıl kullanılır?")
+                Text(stringResource(R.string.help_howto))
             }
             OutlinedButton(onClick = onSettings, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.outlinedButtonColors(contentColor = TextMuted)) {
-                Text("Ayarlar")
+                Text(stringResource(R.string.settings))
             }
         }
     }

@@ -6,12 +6,15 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -20,6 +23,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.sabityildizlar.app.data.AppLanguage
 import com.sabityildizlar.app.data.CatalogRepository
 import com.sabityildizlar.app.data.UserPreferencesStore
 import com.sabityildizlar.app.domain.ContentType
@@ -44,7 +48,7 @@ class MainActivity : ComponentActivity() {
         val transit = NullDailyTransitProvider()
         setContent {
             SabitYildizlarTheme {
-                SabitYildizlarApp(catalog, prefs, transit)
+                SabitYildizlarApp(this, catalog, prefs, transit)
             }
         }
     }
@@ -52,6 +56,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun SabitYildizlarApp(
+    activity: ComponentActivity,
     catalog: CatalogRepository,
     prefs: UserPreferencesStore,
     transitProvider: NullDailyTransitProvider
@@ -62,17 +67,32 @@ private fun SabitYildizlarApp(
     val learned by prefs.learned.collectAsState(initial = emptySet())
     val storedListId by prefs.learningListId.collectAsState(initial = null)
     val tipsDismissed by prefs.tipsDismissed.collectAsState(initial = false)
+    val languagePref by prefs.languagePref.collectAsState(initial = AppLanguage.SYSTEM)
     val forceTips = remember { mutableStateOf(false) }
+    val context = LocalContext.current
+
+    val effectiveLang = remember(languagePref, context) {
+        AppLanguage.effectiveCode(languagePref, context)
+    }
+
+    LaunchedEffect(languagePref) {
+        AppLanguage.applyAppLocales(languagePref)
+        catalog.setLanguageCode(AppLanguage.effectiveCode(languagePref, activity))
+    }
 
     val listId = storedListId ?: catalog.defaultListId()
-    val lists = remember { catalog.learningLists() }
-    val listDef = catalog.listById(listId)
+    catalog.setLanguageCode(effectiveLang)
+    val lists = remember(effectiveLang) { catalog.learningLists() }
+    val listDef = remember(listId, effectiveLang) { catalog.listById(listId) }
 
-    val context = androidx.compose.ui.platform.LocalContext.current
     val tts = remember { StarTtsController(context) }
     var speaking by remember { mutableStateOf(false) }
     var ttsMessage by remember { mutableStateOf<String?>(null) }
     var fromRandom by remember { mutableStateOf(false) }
+
+    LaunchedEffect(effectiveLang) {
+        tts.setLanguageCode(effectiveLang)
+    }
 
     DisposableEffect(tts) {
         tts.onSpeakingChanged = { speaking = it }
@@ -89,13 +109,19 @@ private fun SabitYildizlarApp(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    val counts = remember(listId) { catalog.countsBySign(listId) }
-    val daily = remember(listId) { catalog.dailyLearningCards(listId) }
-    val settings = remember(listId) { catalog.settingsSummary(listId) }
-    val about = remember { catalog.about() }
-    val banner = remember(listId) { catalog.listStatusBanner(listId) }
-    val itemCount = remember(listId) { catalog.itemsForList(listId).size }
+    val counts = remember(listId, effectiveLang) { catalog.countsBySign(listId) }
+    val daily = remember(listId, effectiveLang) { catalog.dailyLearningCards(listId) }
+    val settings = remember(listId, effectiveLang) { catalog.settingsSummary(listId) }
+    val about = remember(effectiveLang) { catalog.about() }
+    val banner = remember(listId, effectiveLang) { catalog.listStatusBanner(listId) }
+    val itemCount = remember(listId, effectiveLang) { catalog.itemsForList(listId).size }
     val showTips = (!tipsDismissed) || forceTips.value
+    val noListen = stringResource(R.string.no_listen_text)
+    val epochNote = stringResource(
+        R.string.epoch_note,
+        listDef?.zodiacSystem ?: "?",
+        listDef?.defaultEpoch ?: "?"
+    )
 
     NavHost(navController = nav, startDestination = "home") {
         composable("home") {
@@ -136,7 +162,11 @@ private fun SabitYildizlarApp(
                 listDef = listDef,
                 counts = counts,
                 queryProvider = { q, sign, sortName ->
-                    val list = catalog.search(listId, q, if (listDef?.contentType == ContentType.nakshatra) null else sign)
+                    val list = catalog.search(
+                        listId,
+                        q,
+                        if (listDef?.contentType == ContentType.nakshatra) null else sign
+                    )
                     if (sortName) catalog.sortedByName(list) else list
                 },
                 onOpenItem = { fromRandom = false; tts.stop(); nav.navigate("item/$it") },
@@ -151,7 +181,7 @@ private fun SabitYildizlarApp(
                 nakshatras = catalog.nakshatras(
                     if (listDef?.contentType == ContentType.comparative) "vedik-naksatra" else listId
                 ),
-                epochNote = "Sistem: ${listDef?.zodiacSystem ?: "?"} · Epoch: ${listDef?.defaultEpoch ?: "?"}. Dereceler tarihsiz sabit değildir.",
+                epochNote = epochNote,
                 onOpenItem = { fromRandom = false; tts.stop(); nav.navigate("item/$it") },
                 onBack = { tts.stop(); nav.popBackStack() }
             )
@@ -169,7 +199,18 @@ private fun SabitYildizlarApp(
             )
         }
         composable("settings") {
-            SettingsScreen(settings = settings, onBack = { tts.stop(); nav.popBackStack() })
+            SettingsScreen(
+                settings = settings,
+                language = languagePref,
+                onLanguageChange = { lang ->
+                    scope.launch {
+                        prefs.setLanguage(lang)
+                        AppLanguage.applyAppLocales(lang)
+                        activity.recreate()
+                    }
+                },
+                onBack = { tts.stop(); nav.popBackStack() }
+            )
         }
         composable("about") {
             AboutScreen(about = about, onBack = { tts.stop(); nav.popBackStack() })
@@ -191,7 +232,7 @@ private fun SabitYildizlarApp(
                 onToggleFavorite = { id?.let { scope.launch { prefs.toggleFavorite(it) } } },
                 onToggleLearned = { id?.let { scope.launch { prefs.toggleLearned(it) } } },
                 onListen = {
-                    val text = item?.listenText ?: item?.interpretation ?: "Bu kart için okunacak metin yok."
+                    val text = item?.listenText ?: item?.interpretation ?: noListen
                     tts.speak(text)
                 },
                 onStop = { tts.stop() },

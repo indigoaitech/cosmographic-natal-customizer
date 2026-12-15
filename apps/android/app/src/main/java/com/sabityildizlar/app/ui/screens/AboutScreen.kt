@@ -13,7 +13,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.sabityildizlar.app.R
 import com.sabityildizlar.app.domain.AboutContent
 import com.sabityildizlar.app.ui.theme.NeonCyan
 import com.sabityildizlar.app.ui.theme.NeonMint
@@ -25,24 +27,24 @@ import com.sabityildizlar.app.ui.theme.TextPrimary
 fun AboutScreen(about: AboutContent, onBack: () -> Unit) {
     val context = LocalContext.current
     Column(modifier = Modifier.fillMaxSize().background(SpaceBrush).padding(16.dp).verticalScroll(rememberScrollState())) {
-        TextButton(onClick = onBack) { Text("← Ana ekran", color = NeonCyan) }
-        Text("Sabit Yıldızlar Hakkında", color = TextPrimary)
+        TextButton(onClick = onBack) { Text(stringResource(R.string.back_home), color = NeonCyan) }
+        Text(stringResource(R.string.about), color = TextPrimary)
         about.sections.forEach { section ->
             Text(section.title, color = NeonCyan, modifier = Modifier.padding(top = 16.dp))
             section.paragraphs.forEach { p ->
                 Text(p, color = TextPrimary, modifier = Modifier.padding(top = 6.dp))
             }
         }
-        Text("Eserler, yazarlar, ekoller ve platformlar", color = NeonCyan, modifier = Modifier.padding(top = 20.dp))
+        Text(stringResource(R.string.authors_section), color = NeonCyan, modifier = Modifier.padding(top = 20.dp))
         about.authors.forEach { a ->
             Text(a.name, color = TextPrimary, modifier = Modifier.padding(top = 12.dp))
             Text(a.work, color = NeonMint)
-            Text("Gelenek: ${a.tradition}", color = TextMuted)
-            Text("Kapsam: ${a.approxScope}", color = TextMuted)
-            Text("Uygulamada: ${a.appMapping}", color = TextMuted)
+            Text(stringResource(R.string.tradition_prefix, a.tradition), color = TextMuted)
+            Text(stringResource(R.string.scope_prefix, a.approxScope), color = TextMuted)
+            Text(stringResource(R.string.app_mapping_prefix, a.appMapping), color = TextMuted)
             a.url?.let { url ->
                 TextButton(onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }) {
-                    Text("Dış bağlantıyı aç", color = NeonCyan)
+                    Text(stringResource(R.string.open_external), color = NeonCyan)
                 }
             }
         }

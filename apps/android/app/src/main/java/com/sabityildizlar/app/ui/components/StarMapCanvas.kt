@@ -14,7 +14,9 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.sabityildizlar.app.R
 import com.sabityildizlar.app.domain.ContentType
 import com.sabityildizlar.app.domain.LearningItem
 import com.sabityildizlar.app.ui.theme.NeonCyan
@@ -92,11 +94,11 @@ fun StarMapCanvas(item: LearningItem, modifier: Modifier = Modifier) {
         Text(
             text = when {
                 item.contentType == ContentType.nakshatra ->
-                    "Temsili nakşatra dilim şeması (sidereal geleneksel eşit dilim). Özgün çizim."
+                    stringResource(R.string.map_nak)
                 hasCoord ->
-                    "Şema: tropikal ekliptik boylama göre işaret (${item.epoch ?: "epoch?"}). Özgün çizim."
+                    stringResource(R.string.map_coord, item.epoch ?: "epoch?")
                 else ->
-                    "Temsili çizim — koordinat doğrulanmadı / kaynak bekleniyor."
+                    stringResource(R.string.map_repr)
             },
             color = TextMuted,
             modifier = Modifier.padding(top = 6.dp)
