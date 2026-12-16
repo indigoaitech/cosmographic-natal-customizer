@@ -12,8 +12,8 @@ android {
         applicationId = "com.sabityildizlar.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 17
-        versionName = "4.3.0"
+        versionCode = 18
+        versionName = "4.4.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
     }

@@ -13,7 +13,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
@@ -24,13 +23,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sabityildizlar.app.domain.ZodiacSign
-import kotlin.random.Random
 
 /**
- * Cosmographic-original bottom band: frameless white constellation
- * (dots + thin lines) over a soft dark nebula wash, with a simple
- * line glyph + sign name as the footer. Inspired by classic stick
- * figures — not a copy of any copyrighted plate.
+ * Cosmographic-original bottom footer: transparent Canvas with only
+ * white constellation dots + thin lines, then glyph + sign name.
+ * Drawn directly on the card background — no nebula / colored band.
  */
 @Composable
 fun ConstellationBand(
@@ -52,8 +49,6 @@ fun ConstellationBand(
                 .fillMaxWidth(0.78f)
                 .aspectRatio(1.55f)
         ) {
-            drawNebulaWash()
-            drawFieldStars(seed = (sign?.order ?: 0) * 97 + 11)
             drawConstellation(pattern)
         }
 
@@ -72,44 +67,6 @@ fun ConstellationBand(
                 .fillMaxWidth()
                 .padding(bottom = 2.dp)
         )
-    }
-}
-
-private fun DrawScope.drawNebulaWash() {
-    val w = size.width
-    val h = size.height
-    // Soft Cosmographic nebula — dark navy / violet, no hard frame.
-    drawRect(
-        brush = Brush.radialGradient(
-            colors = listOf(
-                Color(0x553A2A6A),
-                Color(0x33142848),
-                Color(0x00050812)
-            ),
-            center = Offset(w * 0.5f, h * 0.42f),
-            radius = w * 0.72f
-        )
-    )
-    drawRect(
-        brush = Brush.verticalGradient(
-            colors = listOf(
-                Color(0x00050812),
-                Color(0x22101A38),
-                Color(0x00050812)
-            )
-        )
-    )
-}
-
-private fun DrawScope.drawFieldStars(seed: Int) {
-    val rng = Random(seed)
-    val n = 28
-    for (i in 0 until n) {
-        val x = rng.nextFloat() * size.width
-        val y = rng.nextFloat() * size.height
-        val r = 0.6f + rng.nextFloat() * 1.4f
-        val a = 0.18f + rng.nextFloat() * 0.35f
-        drawCircle(Color.White.copy(alpha = a), radius = r, center = Offset(x, y))
     }
 }
 
