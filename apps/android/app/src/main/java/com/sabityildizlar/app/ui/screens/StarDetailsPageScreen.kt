@@ -101,6 +101,7 @@ fun StarDetailsPageScreen(
             }
             ConstellationBand(
                 sign = item.sign,
+                accent = nameColor,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 4.dp)

@@ -1,6 +1,7 @@
 package com.sabityildizlar.app.ui.components
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -17,17 +18,21 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sabityildizlar.app.domain.ZodiacSign
 
 /**
- * Cosmographic-original bottom footer: transparent Canvas with only
- * white constellation dots + thin lines, then glyph + sign name.
- * Drawn directly on the card background — no nebula / colored band.
+ * Cosmographic-original bottom footer: transparent Canvas constellation
+ * (dots + lines tinted to the sign frame color), then glyph + sign name
+ * auto-sized to nearly fill the inner width (~1 unit inset each side).
  */
 @Composable
 fun ConstellationBand(
@@ -38,6 +43,9 @@ fun ConstellationBand(
     val pattern = remember(sign) { ConstellationPatterns.forSign(sign) }
     val glyph = ZodiacStyle.glyph(sign)
     val label = sign?.englishName ?: "—"
+    val footer = "$glyph  $label"
+    val textMeasurer = rememberTextMeasurer()
+    val density = LocalDensity.current
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -49,28 +57,61 @@ fun ConstellationBand(
                 .fillMaxWidth(0.78f)
                 .aspectRatio(1.55f)
         ) {
-            drawConstellation(pattern)
+            drawConstellation(pattern, accent)
         }
 
         Spacer(modifier = Modifier.height(6.dp))
 
-        // Footer: simple symbol + name at the very bottom.
-        Text(
-            text = "$glyph  $label",
-            color = accent.copy(alpha = 0.92f),
-            fontFamily = FontFamily.Serif,
-            fontWeight = FontWeight.Medium,
-            fontSize = 15.sp,
-            letterSpacing = 1.2.sp,
-            textAlign = TextAlign.Center,
+        // Footer: glyph + name — longest names (Sagittarius) nearly fill width.
+        BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(bottom = 2.dp)
-        )
+                .padding(horizontal = 4.dp) // ~1 unit inset from inner frame
+                .padding(bottom = 2.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            val maxPx = constraints.maxWidth.toFloat().coerceAtLeast(1f)
+            val fontSize = remember(footer, maxPx, density) {
+                var lo = 14f
+                var hi = 40f
+                var best = 18f
+                repeat(14) {
+                    val mid = (lo + hi) / 2f
+                    val measured = textMeasurer.measure(
+                        text = AnnotatedString(footer),
+                        style = TextStyle(
+                            fontFamily = FontFamily.Serif,
+                            fontWeight = FontWeight.Medium,
+                            fontSize = mid.sp,
+                            letterSpacing = (mid * 0.04f).sp
+                        )
+                    )
+                    if (measured.size.width <= maxPx) {
+                        best = mid
+                        lo = mid
+                    } else {
+                        hi = mid
+                    }
+                }
+                best.sp
+            }
+            Text(
+                text = footer,
+                color = accent.copy(alpha = 0.95f),
+                fontFamily = FontFamily.Serif,
+                fontWeight = FontWeight.Medium,
+                fontSize = fontSize,
+                letterSpacing = (fontSize.value * 0.04f).sp,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                softWrap = false,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
     }
 }
 
-private fun DrawScope.drawConstellation(pattern: ConstellationPattern) {
+private fun DrawScope.drawConstellation(pattern: ConstellationPattern, accent: Color) {
     if (pattern.stars.isEmpty()) return
     val w = size.width
     val h = size.height
@@ -85,7 +126,7 @@ private fun DrawScope.drawConstellation(pattern: ConstellationPattern) {
         return Offset(padX + s.x * usableW, padY + s.y * usableH)
     }
 
-    val lineColor = Color.White.copy(alpha = 0.55f)
+    val lineColor = accent.copy(alpha = 0.55f)
     for ((a, b) in pattern.edges) {
         if (a !in pattern.stars.indices || b !in pattern.stars.indices) continue
         drawLine(
@@ -101,21 +142,19 @@ private fun DrawScope.drawConstellation(pattern: ConstellationPattern) {
     pattern.stars.forEachIndexed { i, star ->
         val c = pt(i)
         val core = 2.2f + star.mag * 2.8f
-        // Soft glow
-        drawCircle(Color.White.copy(alpha = 0.18f), radius = core * 2.4f, center = c)
-        drawCircle(Color.White.copy(alpha = 0.45f), radius = core * 1.35f, center = c)
-        drawCircle(Color.White.copy(alpha = 0.95f), radius = core, center = c)
+        drawCircle(accent.copy(alpha = 0.18f), radius = core * 2.4f, center = c)
+        drawCircle(accent.copy(alpha = 0.45f), radius = core * 1.35f, center = c)
+        drawCircle(accent.copy(alpha = 0.95f), radius = core, center = c)
         if (star.mag > 0.7f) {
-            // Tiny diffraction spike for brightest
             val spike = core * 2.8f
             drawLine(
-                Color.White.copy(alpha = 0.35f),
+                accent.copy(alpha = 0.35f),
                 Offset(c.x - spike, c.y),
                 Offset(c.x + spike, c.y),
                 strokeWidth = 0.8f
             )
             drawLine(
-                Color.White.copy(alpha = 0.35f),
+                accent.copy(alpha = 0.35f),
                 Offset(c.x, c.y - spike),
                 Offset(c.x, c.y + spike),
                 strokeWidth = 0.8f

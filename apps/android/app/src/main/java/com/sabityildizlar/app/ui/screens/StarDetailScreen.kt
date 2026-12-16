@@ -376,9 +376,11 @@ private fun ReferenceCardFace(
                 )
             }
 
-            Spacer(modifier = Modifier.weight(0.5f))
+            // Sparse mid: science / teaser with 2–3 vertical breathing gaps.
+            Spacer(modifier = Modifier.weight(0.4f))
 
             scienceLines.forEachIndexed { i, line ->
+                if (i > 0) Spacer(modifier = Modifier.height(20.dp))
                 Text(
                     text = line,
                     color = if (i == 0) TextPrimary.copy(alpha = 0.95f) else frameColors.secondary.copy(alpha = 0.88f),
@@ -392,6 +394,7 @@ private fun ReferenceCardFace(
                 )
             }
             if (blurb != null) {
+                Spacer(modifier = Modifier.height(22.dp))
                 Text(
                     text = blurb,
                     color = TextPrimary.copy(alpha = 0.78f),
@@ -402,17 +405,16 @@ private fun ReferenceCardFace(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 6.dp, start = 2.dp, end = 2.dp)
+                        .padding(horizontal = 2.dp)
                 )
             }
 
-            Spacer(modifier = Modifier.weight(0.22f))
+            Spacer(modifier = Modifier.weight(0.35f))
 
-            // —— BOTTOM: Cosmographic constellation band (frameless, ~78% width) ——
-            // White dots+lines over soft nebula; glyph + sign name as footer.
+            // —— BOTTOM: transparent constellation + frame-colored glyph/name ——
             ConstellationBand(
                 sign = item.sign,
-                accent = Color.White.copy(alpha = 0.92f),
+                accent = nameColor,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(bottom = 2.dp)
