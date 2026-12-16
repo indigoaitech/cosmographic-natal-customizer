@@ -20,7 +20,11 @@ enum class ZodiacElement {
         }
 }
 
-/** Outer + inner frame accents — lively per-sign tones matched to v3.9 glyph art. */
+/**
+ * Outer + inner frame accents — element-harmonized (v4.0).
+ * Soft sign identity within the classical Fire / Earth / Air / Water family;
+ * no harsh tints applied to glyph bitmaps.
+ */
 data class SignFrameColors(
     val primary: Color,
     val secondary: Color,
@@ -45,6 +49,10 @@ object ZodiacStyle {
         null -> "✧"
     }
 
+    /**
+     * Transparent PNG drawables synced from `assets/zodiac/{sign}.png`
+     * (equal perceived-size, white BG stripped).
+     */
     @DrawableRes
     fun drawableRes(sign: ZodiacSign?): Int? = when (sign) {
         ZodiacSign.Aries -> R.drawable.zodiac_aries
@@ -72,77 +80,81 @@ object ZodiacStyle {
 
     /** Shared element accent for secondary chrome (nature sigil, etc.). */
     fun elementAccent(sign: ZodiacSign?): Color = when (element(sign)) {
-        ZodiacElement.FIRE -> Color(0xFFF97316)
-        ZodiacElement.EARTH -> Color(0xFF34D399)
-        ZodiacElement.AIR -> Color(0xFF38BDF8)
-        ZodiacElement.WATER -> Color(0xFF60A5FA)
+        ZodiacElement.FIRE -> Color(0xFFE89A4A)
+        ZodiacElement.EARTH -> Color(0xFF7CB87A)
+        ZodiacElement.AIR -> Color(0xFF7EB8D4)
+        ZodiacElement.WATER -> Color(0xFF6FA8C8)
         null -> CosmoGold
     }
 
     /**
-     * Lively name / rim colors tuned to the uploaded glyph art tones
-     * (fiery Aries, green Taurus, gold Gemini, etc.).
+     * Name / rim colors: per-sign identity inside its element family
+     * (harmonized with transparent glyph art — no ColorFilter on bitmaps).
      */
     fun frameColors(sign: ZodiacSign?): SignFrameColors = when (sign) {
+        // —— FIRE ——
         ZodiacSign.Aries -> SignFrameColors(
-            primary = Color(0xFFFF5A1F),
-            secondary = Color(0xFFFFB347),
-            deep = Color(0xFF9A1F0A)
-        )
-        ZodiacSign.Taurus -> SignFrameColors(
-            primary = Color(0xFF2F9E44),
-            secondary = Color(0xFF8BC34A),
-            deep = Color(0xFF1B4D2E)
-        )
-        ZodiacSign.Gemini -> SignFrameColors(
-            primary = Color(0xFFFFD54F),
-            secondary = Color(0xFFFFF3B0),
-            deep = Color(0xFF8A6A12)
-        )
-        ZodiacSign.Cancer -> SignFrameColors(
-            primary = Color(0xFF6EC6E8),
-            secondary = Color(0xFFB8E7F5),
-            deep = Color(0xFF1E5A73)
+            primary = Color(0xFFE8723A),
+            secondary = Color(0xFFF0B888),
+            deep = Color(0xFF7A2E14)
         )
         ZodiacSign.Leo -> SignFrameColors(
-            primary = Color(0xFFFFB020),
-            secondary = Color(0xFFFF8C42),
-            deep = Color(0xFF8B4E00)
-        )
-        ZodiacSign.Virgo -> SignFrameColors(
-            primary = Color(0xFFD4A017),
-            secondary = Color(0xFFC4A574),
-            deep = Color(0xFF5C3D1E)
-        )
-        ZodiacSign.Libra -> SignFrameColors(
-            primary = Color(0xFF6B9AC4),
-            secondary = Color(0xFFC0D4E8),
-            deep = Color(0xFF2A4A66)
-        )
-        ZodiacSign.Scorpio -> SignFrameColors(
-            primary = Color(0xFFC62828),
-            secondary = Color(0xFFE57373),
-            deep = Color(0xFF5C0A0A)
+            primary = Color(0xFFE8A84A),
+            secondary = Color(0xFFF5D09A),
+            deep = Color(0xFF7A4E12)
         )
         ZodiacSign.Sagittarius -> SignFrameColors(
-            primary = Color(0xFF9C4DFF),
-            secondary = Color(0xFFCE93D8),
-            deep = Color(0xFF4A148C)
+            primary = Color(0xFFC47AE0),
+            secondary = Color(0xFFE0B8F0),
+            deep = Color(0xFF5A2870)
+        )
+        // —— EARTH ——
+        ZodiacSign.Taurus -> SignFrameColors(
+            primary = Color(0xFF4FA86A),
+            secondary = Color(0xFFA8D4B0),
+            deep = Color(0xFF1E4A2E)
+        )
+        ZodiacSign.Virgo -> SignFrameColors(
+            primary = Color(0xFFC4A86A),
+            secondary = Color(0xFFE0D0A8),
+            deep = Color(0xFF5A4828)
         )
         ZodiacSign.Capricorn -> SignFrameColors(
-            primary = Color(0xFFC45C26),
-            secondary = Color(0xFFE0A070),
-            deep = Color(0xFF5C2A14)
+            primary = Color(0xFFC4845A),
+            secondary = Color(0xFFE0C0A0),
+            deep = Color(0xFF5A3820)
+        )
+        // —— AIR ——
+        ZodiacSign.Gemini -> SignFrameColors(
+            primary = Color(0xFFE8C86A),
+            secondary = Color(0xFFF5E8C0),
+            deep = Color(0xFF7A6420)
+        )
+        ZodiacSign.Libra -> SignFrameColors(
+            primary = Color(0xFF7AA8C8),
+            secondary = Color(0xFFC0D8E8),
+            deep = Color(0xFF2E4A60)
         )
         ZodiacSign.Aquarius -> SignFrameColors(
-            primary = Color(0xFF2196F3),
-            secondary = Color(0xFF81D4FA),
-            deep = Color(0xFF0D47A1)
+            primary = Color(0xFF5A9CD4),
+            secondary = Color(0xFFA8D0F0),
+            deep = Color(0xFF1E4A78)
+        )
+        // —— WATER ——
+        ZodiacSign.Cancer -> SignFrameColors(
+            primary = Color(0xFF7AB8D4),
+            secondary = Color(0xFFC0E0F0),
+            deep = Color(0xFF2A5A70)
+        )
+        ZodiacSign.Scorpio -> SignFrameColors(
+            primary = Color(0xFFC46A7A),
+            secondary = Color(0xFFE0A8B0),
+            deep = Color(0xFF5A2030)
         )
         ZodiacSign.Pisces -> SignFrameColors(
-            primary = Color(0xFF26A69A),
-            secondary = Color(0xFF80CBC4),
-            deep = Color(0xFF004D40)
+            primary = Color(0xFF4AA89A),
+            secondary = Color(0xFFA0D4CC),
+            deep = Color(0xFF1E5A50)
         )
         null -> SignFrameColors(
             primary = CosmoGold,
@@ -151,7 +163,7 @@ object ZodiacStyle {
         )
     }
 
-    /** Star-name color = that sign’s lively primary. */
+    /** Star-name color = sign primary (element-harmonized). */
     fun nameColor(sign: ZodiacSign?): Color = frameColors(sign).primary
 
     /** Classical planet/nature symbols when a free-text nature mentions them; otherwise a star mark. */

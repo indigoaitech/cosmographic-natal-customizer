@@ -309,14 +309,15 @@ private fun ReferenceCardFace(
 
         OrnateCardFrame(modifier = Modifier.fillMaxSize(), sign = item.sign)
 
-        // Full-surface text stack: name+seal TOP · science MID · glyph BOTTOM.
+        // v4.0: content stays inside the inner ornate frame (m2 ≈ 28.dp).
+        // Stack: identity TOP · science MID · shared glyph slot BOTTOM.
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 26.dp, vertical = 30.dp),
+                .padding(horizontal = 34.dp, vertical = 36.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // —— TOP chrome: nature sigil + card # only (no top-right zodiac mark) ——
+            // —— TOP chrome: nature sigil + card # (no top-right zodiac mark) ——
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -325,7 +326,7 @@ private fun ReferenceCardFace(
                 Text(
                     text = sigil,
                     color = elementAccent,
-                    fontSize = 28.sp,
+                    fontSize = 26.sp,
                     modifier = Modifier.width(40.dp),
                     textAlign = TextAlign.Center
                 )
@@ -333,21 +334,21 @@ private fun ReferenceCardFace(
                 Spacer(modifier = Modifier.width(40.dp))
             }
 
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
-            // —— PRIMARY identity (rises toward top, large) ——
+            // —— PRIMARY identity (optically centered in upper inner frame) ——
             if (item.contentType == ContentType.fixed_star) {
                 CosmographicStarSeal(
                     item = item,
-                    sealSize = 120.dp,
-                    modifier = Modifier.padding(bottom = 4.dp)
+                    sealSize = 108.dp,
+                    modifier = Modifier.padding(bottom = 2.dp)
                 )
             } else {
                 Text(
                     text = sigil,
                     color = nameColor,
-                    fontSize = 64.sp,
-                    modifier = Modifier.padding(vertical = 6.dp)
+                    fontSize = 56.sp,
+                    modifier = Modifier.padding(vertical = 4.dp)
                 )
             }
 
@@ -356,8 +357,8 @@ private fun ReferenceCardFace(
                 color = nameColor,
                 fontFamily = FontFamily.Serif,
                 fontWeight = FontWeight.Bold,
-                fontSize = 40.sp,
-                lineHeight = 44.sp,
+                fontSize = 36.sp,
+                lineHeight = 40.sp,
                 textAlign = TextAlign.Center,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -371,26 +372,25 @@ private fun ReferenceCardFace(
                     text = item.nameAlt,
                     color = frameColors.secondary,
                     fontFamily = FontFamily.Serif,
-                    fontSize = 18.sp,
+                    fontSize = 16.sp,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 4.dp)
+                        .padding(top = 2.dp)
                 )
             }
 
-            // Flexible mid: science floats over the map background
-            Spacer(modifier = Modifier.weight(0.45f))
+            Spacer(modifier = Modifier.weight(0.5f))
 
             scienceLines.forEachIndexed { i, line ->
                 Text(
                     text = line,
-                    color = if (i == 0) TextPrimary.copy(alpha = 0.95f) else frameColors.secondary.copy(alpha = 0.9f),
+                    color = if (i == 0) TextPrimary.copy(alpha = 0.95f) else frameColors.secondary.copy(alpha = 0.88f),
                     fontFamily = FontFamily.Monospace,
-                    fontSize = if (i == 0) 14.sp else 12.sp,
-                    lineHeight = if (i == 0) 18.sp else 15.sp,
+                    fontSize = if (i == 0) 13.sp else 11.sp,
+                    lineHeight = if (i == 0) 17.sp else 14.sp,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -401,47 +401,56 @@ private fun ReferenceCardFace(
                 Text(
                     text = blurb,
                     color = TextPrimary.copy(alpha = 0.78f),
-                    fontSize = 13.sp,
-                    lineHeight = 17.sp,
+                    fontSize = 12.sp,
+                    lineHeight = 16.sp,
                     textAlign = TextAlign.Center,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 8.dp, start = 4.dp, end = 4.dp)
+                        .padding(top = 6.dp, start = 2.dp, end = 2.dp)
                 )
             }
 
-            Spacer(modifier = Modifier.weight(0.35f))
+            Spacer(modifier = Modifier.weight(0.3f))
 
-            // —— BOTTOM: new glyph art, L : glyph : R = 1:1:1, size ≥ ~½ natal-map circle ——
-            // (map circle ≈ 0.72×min side → half ≈ 0.36×; ⅓ width ≈ 0.33× satisfies)
-            BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-                val glyphSide = maxWidth / 3f
+            // —— BOTTOM shared symbol slot ——
+            // Equal perceived size (normalized assets) · aspect-fit · no ColorFilter.
+            // Invisible L/R Spacers are layout-only scale guides → 1:1:1 optical balance.
+            BoxWithConstraints(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 4.dp)
+            ) {
+                val slot = maxWidth / 3f
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Spacer(modifier = Modifier.weight(1f))
-                    if (glyphRes != null) {
-                        Image(
-                            painter = painterResource(glyphRes),
-                            contentDescription = glyph,
-                            contentScale = ContentScale.Fit,
-                            modifier = Modifier
-                                .width(glyphSide)
-                                .aspectRatio(1f)
-                        )
-                    } else {
-                        Text(
-                            text = glyph,
-                            color = nameColor,
-                            fontSize = 64.sp,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.width(glyphSide)
-                        )
+                    Spacer(modifier = Modifier.weight(1f)) // invisible L guide
+                    Box(
+                        modifier = Modifier
+                            .width(slot)
+                            .aspectRatio(1f),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        if (glyphRes != null) {
+                            Image(
+                                painter = painterResource(glyphRes),
+                                contentDescription = glyph,
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        } else {
+                            Text(
+                                text = glyph,
+                                color = nameColor,
+                                fontSize = 56.sp,
+                                textAlign = TextAlign.Center
+                            )
+                        }
                     }
-                    Spacer(modifier = Modifier.weight(1f))
+                    Spacer(modifier = Modifier.weight(1f)) // invisible R guide
                 }
             }
         }
