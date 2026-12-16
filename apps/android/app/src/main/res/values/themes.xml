@@ -1,8 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Post-splash app theme -->
     <style name="Theme.SabitYildizlar" parent="android:Theme.Material.NoActionBar">
-        <item name="android:statusBarColor">#FF070B18</item>
-        <item name="android:navigationBarColor">#FF070B18</item>
-        <item name="android:windowBackground">#FF070B18</item>
+        <item name="android:statusBarColor">#FF030A1D</item>
+        <item name="android:navigationBarColor">#FF030A1D</item>
+        <item name="android:windowBackground">#FF030A1D</item>
+    </style>
+
+    <!-- Android 12+ / compat splash (core-splashscreen) — dark space + emblem icon -->
+    <style name="Theme.SabitYildizlar.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#FF030A1D</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_cosmographic_icon</item>
+        <item name="windowSplashScreenAnimationDuration">0</item>
+        <item name="postSplashScreenTheme">@style/Theme.SabitYildizlar</item>
+        <item name="android:statusBarColor">#FF030A1D</item>
+        <item name="android:navigationBarColor">#FF030A1D</item>
+        <item name="android:windowBackground">#FF030A1D</item>
     </style>
 </resources>

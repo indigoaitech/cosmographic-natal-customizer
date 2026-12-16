@@ -4,6 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -14,7 +16,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -29,6 +33,7 @@ import com.sabityildizlar.app.data.CardFilter
 import com.sabityildizlar.app.data.CatalogRepository
 import com.sabityildizlar.app.data.UserPreferencesStore
 import com.sabityildizlar.app.tts.StarTtsController
+import com.sabityildizlar.app.ui.components.CosmographicSplashHost
 import com.sabityildizlar.app.ui.screens.StarDetailScreen
 import com.sabityildizlar.app.ui.screens.StarDetailsPageScreen
 import com.sabityildizlar.app.ui.theme.SabitYildizlarTheme
@@ -36,11 +41,19 @@ import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Android 12+ system splash → hands off to Compose full-bleed splash.
+        val splash = installSplashScreen()
+        var keepSystemSplash = true
+        splash.setKeepOnScreenCondition { keepSystemSplash }
+
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val catalog = CatalogRepository(applicationContext)
         val prefs = UserPreferencesStore(applicationContext)
         setContent {
+            // Drop system splash as soon as Compose is composing — Compose overlay takes over.
+            LaunchedEffect(Unit) { keepSystemSplash = false }
+
             SabitYildizlarTheme {
                 SabitYildizlarApp(this, catalog, prefs)
             }
@@ -82,6 +95,7 @@ private fun SabitYildizlarApp(
     var currentCardId by remember {
         mutableStateOf(catalog.firstAriesCardId(listId) ?: catalog.cardDeck(listId).firstOrNull()?.id)
     }
+    var mainReady by remember { mutableStateOf(false) }
 
     LaunchedEffect(effectiveLang) { tts.setLanguageCode(effectiveLang) }
 
@@ -114,6 +128,7 @@ private fun SabitYildizlarApp(
         val first = catalog.firstAriesCardId(listId) ?: sequentialDeck.firstOrNull()?.id
         currentCardId = first
         first?.let { prefs.setLastCardSession(it, CardBrowseMode.BROWSE) }
+        mainReady = first != null || sequentialDeck.isNotEmpty()
     }
 
     fun activeDeck() = if (randomMode) {
@@ -121,80 +136,88 @@ private fun SabitYildizlarApp(
             .ifEmpty { sequentialDeck.take(1) }
     } else sequentialDeck
 
-    NavHost(navController = nav, startDestination = "cards") {
-        composable("cards") {
-            val deck = activeDeck()
-            val initial = currentCardId ?: deck.firstOrNull()?.id
-            StarDetailScreen(
-                deck = deck,
-                initialId = initial,
-                lists = lists,
-                selectedListId = listId,
-                randomMode = randomMode,
-                onSelectList = { id ->
-                    scope.launch { prefs.setLearningListId(id) }
-                },
-                onPageChanged = { starId ->
-                    currentCardId = starId
-                    scope.launch {
-                        prefs.setLastCardSession(
-                            starId,
-                            if (randomMode) CardBrowseMode.RANDOM else CardBrowseMode.BROWSE
-                        )
-                    }
-                },
-                onOpenDetails = { starId ->
-                    tts.stop()
-                    nav.navigate("item/$starId/details")
-                },
-                onToggleRandom = {
-                    if (randomMode) {
-                        randomMode = false
-                        randomHistory.clear()
-                        currentCardId = catalog.firstAriesCardId(listId) ?: sequentialDeck.firstOrNull()?.id
-                    } else {
-                        randomMode = true
-                        randomHistory.clear()
-                        catalog.randomItem(listId)?.let {
-                            randomHistory.add(it.id)
-                            currentCardId = it.id
+    Box(modifier = Modifier.fillMaxSize()) {
+        NavHost(navController = nav, startDestination = "cards") {
+            composable("cards") {
+                val deck = activeDeck()
+                val initial = currentCardId ?: deck.firstOrNull()?.id
+                StarDetailScreen(
+                    deck = deck,
+                    initialId = initial,
+                    lists = lists,
+                    selectedListId = listId,
+                    randomMode = randomMode,
+                    onSelectList = { id ->
+                        scope.launch { prefs.setLearningListId(id) }
+                    },
+                    onPageChanged = { starId ->
+                        currentCardId = starId
+                        scope.launch {
+                            prefs.setLastCardSession(
+                                starId,
+                                if (randomMode) CardBrowseMode.RANDOM else CardBrowseMode.BROWSE
+                            )
                         }
-                        // Prefetch one ahead so ↔ works immediately (pager needs ≥2 pages).
+                    },
+                    onOpenDetails = { starId ->
+                        tts.stop()
+                        nav.navigate("item/$starId/details")
+                    },
+                    onToggleRandom = {
+                        if (randomMode) {
+                            randomMode = false
+                            randomHistory.clear()
+                            currentCardId = catalog.firstAriesCardId(listId) ?: sequentialDeck.firstOrNull()?.id
+                        } else {
+                            randomMode = true
+                            randomHistory.clear()
+                            catalog.randomItem(listId)?.let {
+                                randomHistory.add(it.id)
+                                currentCardId = it.id
+                            }
+                            // Prefetch one ahead so ↔ works immediately (pager needs ≥2 pages).
+                            catalog.randomItem(listId, avoidIds = randomHistory.takeLast(8))?.let { next ->
+                                if (next.id !in randomHistory) randomHistory.add(next.id)
+                            }
+                        }
+                    },
+                    onRandomPrefetch = {
                         catalog.randomItem(listId, avoidIds = randomHistory.takeLast(8))?.let { next ->
                             if (next.id !in randomHistory) randomHistory.add(next.id)
                         }
                     }
-                },
-                onRandomPrefetch = {
-                    catalog.randomItem(listId, avoidIds = randomHistory.takeLast(8))?.let { next ->
-                        if (next.id !in randomHistory) randomHistory.add(next.id)
-                    }
-                }
-            )
-        }
-        composable(
-            route = "item/{id}/details",
-            arguments = listOf(navArgument("id") { type = NavType.StringType })
-        ) { entry ->
-            val id = entry.arguments?.getString("id")
-            val item = id?.let {
-                catalog.findById(it)?.copy(inCurrentList = catalog.isInList(it, listId))
+                )
             }
-            StarDetailsPageScreen(
-                item = item,
-                isFavorite = id != null && id in favorites,
-                isLearned = id != null && id in learned,
-                isSpeaking = speaking,
-                ttsMessage = ttsMessage,
-                onToggleFavorite = { id?.let { scope.launch { prefs.toggleFavorite(it) } } },
-                onToggleLearned = { id?.let { scope.launch { prefs.toggleLearned(it) } } },
-                onListen = {
-                    val text = item?.listenText ?: item?.interpretation ?: noListen
-                    tts.speak(text)
-                },
-                onStop = { tts.stop() },
-                onBack = { tts.stop(); nav.popBackStack() }
-            )
+            composable(
+                route = "item/{id}/details",
+                arguments = listOf(navArgument("id") { type = NavType.StringType })
+            ) { entry ->
+                val id = entry.arguments?.getString("id")
+                val item = id?.let {
+                    catalog.findById(it)?.copy(inCurrentList = catalog.isInList(it, listId))
+                }
+                StarDetailsPageScreen(
+                    item = item,
+                    isFavorite = id != null && id in favorites,
+                    isLearned = id != null && id in learned,
+                    isSpeaking = speaking,
+                    ttsMessage = ttsMessage,
+                    onToggleFavorite = { id?.let { scope.launch { prefs.toggleFavorite(it) } } },
+                    onToggleLearned = { id?.let { scope.launch { prefs.toggleLearned(it) } } },
+                    onListen = {
+                        val text = item?.listenText ?: item?.interpretation ?: noListen
+                        tts.speak(text)
+                    },
+                    onStop = { tts.stop() },
+                    onBack = { tts.stop(); nav.popBackStack() }
+                )
+            }
         }
+
+        CosmographicSplashHost(
+            mainReady = mainReady,
+            minDisplayMs = 1800L,
+            fadeMs = 550
+        )
     }
 }
