@@ -285,12 +285,15 @@ private fun ReferenceCardFace(
 
         OrnateCardFrame(modifier = Modifier.fillMaxSize())
 
+        // Collectible-card layout: identity (top) → art (mid) → science (footer).
+        // Top must carry the strongest signal — not an empty band above a bottom stack.
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 34.dp, vertical = 36.dp),
+                .padding(horizontal = 28.dp, vertical = 28.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            // —— PRIMARY: chrome + logo/seal + name ——
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -299,66 +302,46 @@ private fun ReferenceCardFace(
                 Text(
                     text = sigil,
                     color = CosmoGold,
-                    fontSize = 30.sp,
-                    modifier = Modifier.width(44.dp),
+                    fontSize = 26.sp,
+                    modifier = Modifier.width(40.dp),
                     textAlign = TextAlign.Center
                 )
                 NumberBadge(cardNumber)
-                // Prominent zodiac glyph
                 Text(
                     text = glyph,
                     color = CosmoGold,
-                    fontSize = 40.sp,
-                    modifier = Modifier.width(48.dp),
+                    fontSize = 34.sp,
+                    modifier = Modifier.width(44.dp),
                     textAlign = TextAlign.Center
                 )
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .padding(vertical = 4.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .border(1.dp, CosmoGold.copy(alpha = 0.4f), RoundedCornerShape(16.dp))
-            ) {
-                CardBackground(
-                    starId = item.id.takeIf { item.contentType == ContentType.fixed_star },
-                    preloadIds = emptyList(),
-                    modifier = Modifier.fillMaxSize()
+            if (item.contentType == ContentType.fixed_star) {
+                CosmographicStarSeal(
+                    item = item,
+                    sealSize = 108.dp,
+                    modifier = Modifier.padding(vertical = 2.dp)
                 )
-                Box(
-                    Modifier
-                        .fillMaxSize()
-                        .background(
-                            Brush.radialGradient(
-                                colors = listOf(Color.Transparent, Color(0x6605080F)),
-                                radius = 700f
-                            )
-                        )
+            } else {
+                Text(
+                    text = sigil,
+                    color = CosmoGold,
+                    fontSize = 56.sp,
+                    modifier = Modifier.padding(vertical = 8.dp)
                 )
-                if (item.contentType == ContentType.fixed_star) {
-                    CosmographicStarSeal(
-                        item = item,
-                        sealSize = 88.dp,
-                        modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            .padding(bottom = 10.dp)
-                    )
-                }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(6.dp))
 
             Text(
                 text = item.nameTr.uppercase(),
                 color = CosmoGold,
                 fontFamily = FontFamily.Serif,
                 fontWeight = FontWeight.Bold,
-                fontSize = 30.sp,
-                lineHeight = 34.sp,
+                fontSize = 34.sp,
+                lineHeight = 38.sp,
                 textAlign = TextAlign.Center,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -370,25 +353,54 @@ private fun ReferenceCardFace(
             if (item.nameAlt.isNotBlank() && !item.nameAlt.equals(item.nameTr, ignoreCase = true)) {
                 Text(
                     text = item.nameAlt,
-                    color = NeonCyan.copy(alpha = 0.85f),
-                    style = MaterialTheme.typography.titleSmall,
+                    color = NeonCyan,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 16.sp,
                     textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 2.dp)
                 )
             }
 
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
-            // Scientific params — hierarchy: placement → epoch/catalog → optional blurb
+            // —— ART WINDOW (fills remaining mid surface) ——
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(14.dp))
+                    .border(1.dp, CosmoGold.copy(alpha = 0.35f), RoundedCornerShape(14.dp))
+            ) {
+                CardBackground(
+                    starId = item.id.takeIf { item.contentType == ContentType.fixed_star },
+                    preloadIds = emptyList(),
+                    modifier = Modifier.fillMaxSize()
+                )
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .background(
+                            Brush.verticalGradient(
+                                listOf(Color(0x3305080F), Color.Transparent, Color(0x8805080F))
+                            )
+                        )
+                )
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            // —— SECOND TIER: compact scientific footer ——
             scienceLines.forEachIndexed { i, line ->
                 Text(
                     text = line,
-                    color = if (i == 0) TextPrimary.copy(alpha = 0.92f) else NeonCyan.copy(alpha = 0.8f),
+                    color = if (i == 0) TextPrimary.copy(alpha = 0.88f) else NeonCyan.copy(alpha = 0.72f),
                     fontFamily = FontFamily.Monospace,
-                    fontSize = if (i == 0) 13.sp else 11.sp,
-                    lineHeight = if (i == 0) 16.sp else 14.sp,
+                    fontSize = if (i == 0) 12.sp else 10.sp,
+                    lineHeight = if (i == 0) 15.sp else 13.sp,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -398,19 +410,17 @@ private fun ReferenceCardFace(
             if (blurb != null) {
                 Text(
                     text = blurb,
-                    color = TextPrimary.copy(alpha = 0.78f),
-                    fontSize = 12.sp,
-                    lineHeight = 16.sp,
+                    color = TextMuted,
+                    fontSize = 11.sp,
+                    lineHeight = 14.sp,
                     textAlign = TextAlign.Center,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 4.dp, start = 4.dp, end = 4.dp)
+                        .padding(top = 4.dp, start = 2.dp, end = 2.dp)
                 )
             }
-
-            Spacer(modifier = Modifier.height(4.dp))
         }
     }
 }
