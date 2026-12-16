@@ -744,9 +744,9 @@
         "id": "brand",
         "title": "Cosmographic Fixed Star Cards",
         "paragraphs": [
-          "This app is Cosmographic Fixed Star Cards: offline fixed-star learning cards.",
-          "The brand name is English. The default interface language is English; Turkish is supported with in-app switching.",
-          "On full-screen cards, swipe horizontally between stars and vertically between zodiac-sign sections. In random mode, tap for the next random card; swipe right to return to the previous card."
+          "Cosmographic Fixed Star Cards is a learning helper for fixed stars anytime — on the bus, in a taxi, at home, during study breaks (not the toilet).",
+          "Dedicated to Astrolak Özlem Uysal.",
+          "By Indigo AI Tech; built with Cursor, Gemini, and ChatGPT (vibe coding). Open source on GitHub; with GitHub Copilot / assistant help."
         ]
       },
       {

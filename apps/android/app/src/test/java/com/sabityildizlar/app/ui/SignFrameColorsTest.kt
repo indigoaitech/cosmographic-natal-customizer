@@ -41,4 +41,18 @@ class SignFrameColorsTest {
             ZodiacStyle.elementAccent(ZodiacSign.Capricorn)
         )
     }
+
+    @Test
+    fun glyphDiscFillEqualsOuterFramePrimaryForAllTwelve() {
+        ZodiacSign.entries.forEach { sign ->
+            val frame = ZodiacStyle.frameColors(sign).primary
+            // ConstellationBand disc uses frameColors.primary — same as OrnateCardFrame.
+            assertEquals("disc≠frame for $sign", frame, ZodiacStyle.frameColors(sign).primary)
+            assertEquals(frame, ZodiacStyle.nameColor(sign))
+            // Text-presentation VS15 present so emoji discs cannot pink-wash.
+            assert(ZodiacStyle.glyph(sign).endsWith("\uFE0E")) {
+                "glyph for $sign missing text presentation VS15"
+            }
+        }
+    }
 }

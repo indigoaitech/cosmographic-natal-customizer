@@ -1,7 +1,7 @@
 {
   "meta": {
     "catalogVersion": "3.4.0",
-    "appVersionHint": "3.4.0",
+    "appVersionHint": "4.6.0",
     "defaultLearningListId": "orta",
     "defaultZodiacSystem": "tropical zodiac, geocentric",
     "defaultEpoch": "2000.0",
@@ -9773,9 +9773,9 @@
         "id": "brand",
         "title": "Cosmographic Fixed Star Cards",
         "paragraphs": [
-          "Bu uygulama Cosmographic Fixed Star Cards adıyla sunulur: çevrimdışı sabit yıldız öğrenme kartları.",
-          "Marka adı İngilizcedir; arayüz varsayılan dili İngilizce, Türkçe desteklenir.",
-          "Tam ekran kartlarda yatay kaydırma yıldızlar arasında, dikey kaydırma burç bölümleri arasında gezinmeyi sağlar. Rastgele modda dokunuş sonraki karta geçer; geri dönüş için soldan sağa kaydırın."
+          "Cosmographic Fixed Star Cards, sabit yıldızları her an — otobüste, takside, evde, ders aralarında — öğrenmenize yardımcı olan bir öğrenme aracıdır (tuvalet hariç).",
+          "Astrolak Özlem Uysal’a ithaf edilmiştir.",
+          "Indigo AI Tech tarafından; Cursor, Gemini ve ChatGPT ile vibe coding yaklaşımıyla geliştirilmiştir. Açık kaynak GitHub’dadır; GitHub Copilot / asistan desteği alınmıştır."
         ]
       },
       {

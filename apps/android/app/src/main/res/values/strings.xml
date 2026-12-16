@@ -179,6 +179,9 @@
     <string name="explore_signs_hint">Aries through Pisces.</string>
     <string name="about_short_title">About</string>
     <string name="about_fallback">Cosmographic Fixed Star Cards — offline fixed-star learning cards.</string>
+    <string name="about_github">Open source on GitHub</string>
+    <string name="wikipedia_section">Wikipedia</string>
+    <string name="wikipedia_source">Source: Wikipedia — %1$s</string>
 
     <string name="cd_random_toggle">Toggle random mode</string>
 </resources>

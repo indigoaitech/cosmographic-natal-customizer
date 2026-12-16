@@ -32,8 +32,10 @@ import com.sabityildizlar.app.data.CardBrowseMode
 import com.sabityildizlar.app.data.CardFilter
 import com.sabityildizlar.app.data.CatalogRepository
 import com.sabityildizlar.app.data.UserPreferencesStore
+import com.sabityildizlar.app.data.WikipediaCache
 import com.sabityildizlar.app.tts.StarTtsController
 import com.sabityildizlar.app.ui.components.CosmographicSplashHost
+import com.sabityildizlar.app.ui.screens.AboutScreen
 import com.sabityildizlar.app.ui.screens.StarDetailScreen
 import com.sabityildizlar.app.ui.screens.StarDetailsPageScreen
 import com.sabityildizlar.app.ui.theme.SabitYildizlarTheme
@@ -50,12 +52,13 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         val catalog = CatalogRepository(applicationContext)
         val prefs = UserPreferencesStore(applicationContext)
+        val wikipedia = WikipediaCache(applicationContext)
         setContent {
             // Drop system splash as soon as Compose is composing — Compose overlay takes over.
             LaunchedEffect(Unit) { keepSystemSplash = false }
 
             SabitYildizlarTheme {
-                SabitYildizlarApp(this, catalog, prefs)
+                SabitYildizlarApp(this, catalog, prefs, wikipedia)
             }
         }
     }
@@ -65,7 +68,8 @@ class MainActivity : ComponentActivity() {
 private fun SabitYildizlarApp(
     activity: ComponentActivity,
     catalog: CatalogRepository,
-    prefs: UserPreferencesStore
+    prefs: UserPreferencesStore,
+    wikipedia: WikipediaCache
 ) {
     val nav = rememberNavController()
     val scope = rememberCoroutineScope()
@@ -185,7 +189,17 @@ private fun SabitYildizlarApp(
                         catalog.randomItem(listId, avoidIds = randomHistory.takeLast(8))?.let { next ->
                             if (next.id !in randomHistory) randomHistory.add(next.id)
                         }
+                    },
+                    onAbout = {
+                        tts.stop()
+                        nav.navigate("about")
                     }
+                )
+            }
+            composable("about") {
+                AboutScreen(
+                    about = catalog.about(),
+                    onBack = { nav.popBackStack() }
                 )
             }
             composable(
@@ -196,12 +210,14 @@ private fun SabitYildizlarApp(
                 val item = id?.let {
                     catalog.findById(it)?.copy(inCurrentList = catalog.isInList(it, listId))
                 }
+                val wiki = id?.let { wikipedia.summaryFor(it, effectiveLang) }
                 StarDetailsPageScreen(
                     item = item,
                     isFavorite = id != null && id in favorites,
                     isLearned = id != null && id in learned,
                     isSpeaking = speaking,
                     ttsMessage = ttsMessage,
+                    wikipedia = wiki,
                     onToggleFavorite = { id?.let { scope.launch { prefs.toggleFavorite(it) } } },
                     onToggleLearned = { id?.let { scope.launch { prefs.toggleLearned(it) } } },
                     onListen = {

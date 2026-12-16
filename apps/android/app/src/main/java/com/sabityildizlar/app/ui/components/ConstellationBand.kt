@@ -1,13 +1,19 @@
 package com.sabityildizlar.app.ui.components
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -31,8 +37,8 @@ import com.sabityildizlar.app.domain.ZodiacSign
 
 /**
  * Cosmographic-original bottom footer: transparent Canvas constellation
- * (dots + lines tinted to the sign frame color), then glyph + sign name
- * auto-sized to nearly fill the inner width (~1 unit inset each side).
+ * (dots + lines tinted to the sign frame color), then glyph disc + sign name.
+ * Disc fill always matches the outer frame primary for that sign.
  */
 @Composable
 fun ConstellationBand(
@@ -43,7 +49,8 @@ fun ConstellationBand(
     val pattern = remember(sign) { ConstellationPatterns.forSign(sign) }
     val glyph = ZodiacStyle.glyph(sign)
     val label = sign?.englishName ?: "—"
-    val footer = "$glyph  $label"
+    // Disc MUST use the same primary as OrnateCardFrame (frameColors.primary).
+    val discFill = remember(sign) { ZodiacStyle.frameColors(sign).primary }
     val textMeasurer = rememberTextMeasurer()
     val density = LocalDensity.current
 
@@ -62,23 +69,25 @@ fun ConstellationBand(
 
         Spacer(modifier = Modifier.height(6.dp))
 
-        // Footer: glyph + name — longest names (Sagittarius) nearly fill width.
+        // Footer: frame-colored glyph disc + name — auto-sized to inner width.
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 4.dp) // ~1 unit inset from inner frame
+                .padding(horizontal = 4.dp)
                 .padding(bottom = 2.dp),
             contentAlignment = Alignment.Center
         ) {
             val maxPx = constraints.maxWidth.toFloat().coerceAtLeast(1f)
-            val fontSize = remember(footer, maxPx, density) {
+            val fontSize = remember(label, maxPx, density) {
                 var lo = 14f
-                var hi = 40f
+                var hi = 36f
                 var best = 18f
                 repeat(14) {
                     val mid = (lo + hi) / 2f
+                    val discPx = with(density) { (mid * 1.55f).dp.toPx() }
+                    val gapPx = with(density) { 8.dp.toPx() }
                     val measured = textMeasurer.measure(
-                        text = AnnotatedString(footer),
+                        text = AnnotatedString(label),
                         style = TextStyle(
                             fontFamily = FontFamily.Serif,
                             fontWeight = FontWeight.Medium,
@@ -86,7 +95,8 @@ fun ConstellationBand(
                             letterSpacing = (mid * 0.04f).sp
                         )
                     )
-                    if (measured.size.width <= maxPx) {
+                    val total = discPx + gapPx + measured.size.width
+                    if (total <= maxPx) {
                         best = mid
                         lo = mid
                     } else {
@@ -95,18 +105,42 @@ fun ConstellationBand(
                 }
                 best.sp
             }
-            Text(
-                text = footer,
-                color = accent.copy(alpha = 0.95f),
-                fontFamily = FontFamily.Serif,
-                fontWeight = FontWeight.Medium,
-                fontSize = fontSize,
-                letterSpacing = (fontSize.value * 0.04f).sp,
-                textAlign = TextAlign.Center,
-                maxLines = 1,
-                softWrap = false,
+            val discDp = (fontSize.value * 1.55f).dp
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center,
                 modifier = Modifier.fillMaxWidth()
-            )
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(discDp)
+                        .background(discFill, CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = glyph,
+                        color = Color.White.copy(alpha = 0.96f),
+                        fontFamily = FontFamily.Serif,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = (fontSize.value * 0.72f).sp,
+                        textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        softWrap = false
+                    )
+                }
+                Text(
+                    text = label,
+                    color = accent.copy(alpha = 0.95f),
+                    fontFamily = FontFamily.Serif,
+                    fontWeight = FontWeight.Medium,
+                    fontSize = fontSize,
+                    letterSpacing = (fontSize.value * 0.04f).sp,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    softWrap = false,
+                    modifier = Modifier.padding(start = 8.dp)
+                )
+            }
         }
     }
 }

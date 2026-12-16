@@ -31,20 +31,23 @@ data class SignFrameColors(
 )
 
 object ZodiacStyle {
+    /** Text-presentation VS15 — blocks Android color-emoji discs (pink/etc.). */
+    private const val TEXT_VS = "\uFE0E"
+
     /** Unicode line glyph for accessibility / constellation footer. */
     fun glyph(sign: ZodiacSign?): String = when (sign) {
-        ZodiacSign.Aries -> "♈"
-        ZodiacSign.Taurus -> "♉"
-        ZodiacSign.Gemini -> "♊"
-        ZodiacSign.Cancer -> "♋"
-        ZodiacSign.Leo -> "♌"
-        ZodiacSign.Virgo -> "♍"
-        ZodiacSign.Libra -> "♎"
-        ZodiacSign.Scorpio -> "♏"
-        ZodiacSign.Sagittarius -> "♐"
-        ZodiacSign.Capricorn -> "♑"
-        ZodiacSign.Aquarius -> "♒"
-        ZodiacSign.Pisces -> "♓"
+        ZodiacSign.Aries -> "♈$TEXT_VS"
+        ZodiacSign.Taurus -> "♉$TEXT_VS"
+        ZodiacSign.Gemini -> "♊$TEXT_VS"
+        ZodiacSign.Cancer -> "♋$TEXT_VS"
+        ZodiacSign.Leo -> "♌$TEXT_VS"
+        ZodiacSign.Virgo -> "♍$TEXT_VS"
+        ZodiacSign.Libra -> "♎$TEXT_VS"
+        ZodiacSign.Scorpio -> "♏$TEXT_VS"
+        ZodiacSign.Sagittarius -> "♐$TEXT_VS"
+        ZodiacSign.Capricorn -> "♑$TEXT_VS"
+        ZodiacSign.Aquarius -> "♒$TEXT_VS"
+        ZodiacSign.Pisces -> "♓$TEXT_VS"
         null -> "✧"
     }
 

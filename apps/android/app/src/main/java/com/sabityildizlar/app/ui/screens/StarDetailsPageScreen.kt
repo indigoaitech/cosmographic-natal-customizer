@@ -32,6 +32,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.sabityildizlar.app.R
+import com.sabityildizlar.app.data.WikipediaPageSummary
 import com.sabityildizlar.app.domain.ContentType
 import com.sabityildizlar.app.domain.LearningItem
 import com.sabityildizlar.app.ui.components.ConstellationBand
@@ -54,6 +55,7 @@ fun StarDetailsPageScreen(
     isLearned: Boolean,
     isSpeaking: Boolean,
     ttsMessage: String?,
+    wikipedia: WikipediaPageSummary? = null,
     onToggleFavorite: () -> Unit,
     onToggleLearned: () -> Unit,
     onListen: () -> Unit,
@@ -147,10 +149,20 @@ fun StarDetailsPageScreen(
                 item.interpretation
                     ?: (stringResource(R.string.source_pending) + " / " + stringResource(R.string.unverified))
             )
-            DetailBlock(
-                stringResource(R.string.interp_note),
-                listOfNotNull(item.interpretationNote, stringResource(R.string.interp_symbolic)).joinToString(" ")
-            )
+            // v4.6: no "Yorum notu" / interpretation-note disclaimer block on every open.
+            wikipedia?.let { wiki ->
+                DetailBlock(stringResource(R.string.wikipedia_section), wiki.extract)
+                Text(
+                    stringResource(R.string.wikipedia_source, wiki.title),
+                    color = TextMuted,
+                    modifier = Modifier.padding(top = 2.dp)
+                )
+                TextButton(onClick = {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(wiki.url)))
+                }) {
+                    Text(wiki.url, color = NeonMint)
+                }
+            }
             item.interpretationDifferences?.let { DetailBlock(stringResource(R.string.interp_diff), it) }
             if (item.contentType == ContentType.fixed_star) {
                 DetailBlock(

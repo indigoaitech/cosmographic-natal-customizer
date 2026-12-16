@@ -29,6 +29,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -98,7 +99,8 @@ fun StarDetailScreen(
     onOpenDetails: (String) -> Unit,
     onToggleRandom: () -> Unit,
     /** Append next random pick without navigating (keeps ↔ working at history end). */
-    onRandomPrefetch: (() -> Unit)? = null
+    onRandomPrefetch: (() -> Unit)? = null,
+    onAbout: (() -> Unit)? = null
 ) {
     val scope = rememberCoroutineScope()
     val haptics = LocalHapticFeedback.current
@@ -187,11 +189,23 @@ fun StarDetailScreen(
                     )
                 }
             }
+            if (onAbout != null) {
+                TextButton(
+                    onClick = onAbout,
+                    modifier = Modifier.padding(start = 2.dp)
+                ) {
+                    Text(
+                        stringResource(R.string.about_short_title),
+                        color = NeonCyan,
+                        style = MaterialTheme.typography.labelLarge
+                    )
+                }
+            }
             RandomPulseToggle(
                 active = randomMode,
                 contentDescription = stringResource(R.string.cd_random_toggle),
                 onToggle = onToggleRandom,
-                modifier = Modifier.padding(start = 8.dp, end = 4.dp)
+                modifier = Modifier.padding(start = 4.dp, end = 4.dp)
             )
         }
 
