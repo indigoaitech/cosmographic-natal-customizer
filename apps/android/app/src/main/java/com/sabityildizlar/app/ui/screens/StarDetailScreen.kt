@@ -2,7 +2,6 @@ package com.sabityildizlar.app.ui.screens
 
 import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -10,11 +9,9 @@ import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -47,10 +44,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -69,6 +64,7 @@ import com.sabityildizlar.app.domain.LearningListDef
 import com.sabityildizlar.app.domain.ZodiacMath
 import com.sabityildizlar.app.domain.ZodiacSign
 import com.sabityildizlar.app.ui.components.CardBackground
+import com.sabityildizlar.app.ui.components.ConstellationBand
 import com.sabityildizlar.app.ui.components.CosmographicStarSeal
 import com.sabityildizlar.app.ui.components.OrnateCardFrame
 import com.sabityildizlar.app.ui.components.RandomPulseToggle
@@ -240,8 +236,6 @@ private fun ReferenceCardFace(
 ) {
     var dragY by remember { mutableFloatStateOf(0f) }
     val sigil = ZodiacStyle.natureSigil(item.natureText, item.symbol)
-    val glyph = ZodiacStyle.glyph(item.sign)
-    val glyphRes = remember(item.sign) { ZodiacStyle.drawableRes(item.sign) }
     val frameColors = remember(item.sign) { ZodiacStyle.frameColors(item.sign) }
     val nameColor = remember(item.sign) { ZodiacStyle.nameColor(item.sign) }
     val elementAccent = remember(item.sign) { ZodiacStyle.elementAccent(item.sign) }
@@ -412,47 +406,17 @@ private fun ReferenceCardFace(
                 )
             }
 
-            Spacer(modifier = Modifier.weight(0.3f))
+            Spacer(modifier = Modifier.weight(0.22f))
 
-            // —— BOTTOM shared symbol slot ——
-            // Equal perceived size (normalized assets) · aspect-fit · no ColorFilter.
-            // Invisible L/R Spacers are layout-only scale guides → 1:1:1 optical balance.
-            BoxWithConstraints(
+            // —— BOTTOM: Cosmographic constellation band (frameless, ~78% width) ——
+            // White dots+lines over soft nebula; glyph + sign name as footer.
+            ConstellationBand(
+                sign = item.sign,
+                accent = Color.White.copy(alpha = 0.92f),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(bottom = 4.dp)
-            ) {
-                val slot = maxWidth / 3f
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Spacer(modifier = Modifier.weight(1f)) // invisible L guide
-                    Box(
-                        modifier = Modifier
-                            .width(slot)
-                            .aspectRatio(1f),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        if (glyphRes != null) {
-                            Image(
-                                painter = painterResource(glyphRes),
-                                contentDescription = glyph,
-                                contentScale = ContentScale.Fit,
-                                modifier = Modifier.fillMaxSize()
-                            )
-                        } else {
-                            Text(
-                                text = glyph,
-                                color = nameColor,
-                                fontSize = 56.sp,
-                                textAlign = TextAlign.Center
-                            )
-                        }
-                    }
-                    Spacer(modifier = Modifier.weight(1f)) // invisible R guide
-                }
-            }
+                    .padding(bottom = 2.dp)
+            )
         }
     }
 }

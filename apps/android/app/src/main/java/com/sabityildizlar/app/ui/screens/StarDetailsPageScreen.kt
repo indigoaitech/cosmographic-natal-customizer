@@ -3,7 +3,6 @@ package com.sabityildizlar.app.ui.screens
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -28,9 +26,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -38,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import com.sabityildizlar.app.R
 import com.sabityildizlar.app.domain.ContentType
 import com.sabityildizlar.app.domain.LearningItem
+import com.sabityildizlar.app.ui.components.ConstellationBand
 import com.sabityildizlar.app.ui.components.CosmographicStarSeal
 import com.sabityildizlar.app.ui.components.ZodiacStyle
 import com.sabityildizlar.app.ui.theme.CosmoGold
@@ -92,8 +89,6 @@ fun StarDetailsPageScreen(
             if (!item.inCurrentList) InfoBanner(stringResource(R.string.not_in_list))
 
             val sigil = ZodiacStyle.natureSigil(item.natureText, item.symbol)
-            val glyph = ZodiacStyle.glyph(item.sign)
-            val glyphRes = ZodiacStyle.drawableRes(item.sign)
             val nameColor = ZodiacStyle.nameColor(item.sign)
             if (item.contentType == ContentType.fixed_star) {
                 CosmographicStarSeal(
@@ -104,17 +99,12 @@ fun StarDetailsPageScreen(
                         .padding(bottom = 4.dp)
                 )
             }
-            glyphRes?.let { res ->
-                Image(
-                    painter = painterResource(res),
-                    contentDescription = glyph,
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier
-                        .size(120.dp)
-                        .align(Alignment.CenterHorizontally)
-                        .padding(bottom = 6.dp)
-                )
-            }
+            ConstellationBand(
+                sign = item.sign,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 4.dp)
+            )
             Text(
                 "$sigil  ${item.nameTr}",
                 color = nameColor,

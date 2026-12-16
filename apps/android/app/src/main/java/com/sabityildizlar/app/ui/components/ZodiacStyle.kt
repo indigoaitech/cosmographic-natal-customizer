@@ -1,6 +1,5 @@
 package com.sabityildizlar.app.ui.components
 
-import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.Color
 import com.sabityildizlar.app.R
@@ -32,7 +31,7 @@ data class SignFrameColors(
 )
 
 object ZodiacStyle {
-    /** Fallback Unicode (details / accessibility); card face uses [drawableRes]. */
+    /** Unicode line glyph for accessibility / constellation footer. */
     fun glyph(sign: ZodiacSign?): String = when (sign) {
         ZodiacSign.Aries -> "♈"
         ZodiacSign.Taurus -> "♉"
@@ -47,27 +46,6 @@ object ZodiacStyle {
         ZodiacSign.Aquarius -> "♒"
         ZodiacSign.Pisces -> "♓"
         null -> "✧"
-    }
-
-    /**
-     * Transparent PNG drawables synced from Mac Codex `assets/zodiac/{sign}.png`
-     * (native Codex sizes; aspect-fit in card slot — no harsh ColorFilter).
-     */
-    @DrawableRes
-    fun drawableRes(sign: ZodiacSign?): Int? = when (sign) {
-        ZodiacSign.Aries -> R.drawable.zodiac_aries
-        ZodiacSign.Taurus -> R.drawable.zodiac_taurus
-        ZodiacSign.Gemini -> R.drawable.zodiac_gemini
-        ZodiacSign.Cancer -> R.drawable.zodiac_cancer
-        ZodiacSign.Leo -> R.drawable.zodiac_leo
-        ZodiacSign.Virgo -> R.drawable.zodiac_virgo
-        ZodiacSign.Libra -> R.drawable.zodiac_libra
-        ZodiacSign.Scorpio -> R.drawable.zodiac_scorpio
-        ZodiacSign.Sagittarius -> R.drawable.zodiac_sagittarius
-        ZodiacSign.Capricorn -> R.drawable.zodiac_capricorn
-        ZodiacSign.Aquarius -> R.drawable.zodiac_aquarius
-        ZodiacSign.Pisces -> R.drawable.zodiac_pisces
-        null -> null
     }
 
     fun element(sign: ZodiacSign?): ZodiacElement? = when (sign) {
