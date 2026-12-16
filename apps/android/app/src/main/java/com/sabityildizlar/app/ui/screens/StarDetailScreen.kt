@@ -168,13 +168,20 @@ fun StarDetailScreen(
                 .padding(horizontal = 10.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            // Catalogs scroll; Karma leads. About is last in the strip so it only
+            // appears after horizontal scroll and does not permanently steal top space.
+            val menuLists = remember(lists) {
+                val visible = lists.filter { it.id != "dar-bati" }
+                visible.filter { it.id == "karma" } + visible.filter { it.id != "karma" }
+            }
             Row(
                 modifier = Modifier
                     .weight(1f)
                     .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                lists.filter { it.id != "dar-bati" }.forEach { list ->
+                menuLists.forEach { list ->
                     FilterChip(
                         selected = list.id == selectedListId,
                         onClick = { onSelectList(list.id) },
@@ -188,17 +195,14 @@ fun StarDetailScreen(
                         )
                     )
                 }
-            }
-            if (onAbout != null) {
-                TextButton(
-                    onClick = onAbout,
-                    modifier = Modifier.padding(start = 2.dp)
-                ) {
-                    Text(
-                        stringResource(R.string.about_short_title),
-                        color = NeonCyan,
-                        style = MaterialTheme.typography.labelLarge
-                    )
+                if (onAbout != null) {
+                    TextButton(onClick = onAbout) {
+                        Text(
+                            stringResource(R.string.about_short_title),
+                            color = NeonCyan,
+                            style = MaterialTheme.typography.labelLarge
+                        )
+                    }
                 }
             }
             RandomPulseToggle(

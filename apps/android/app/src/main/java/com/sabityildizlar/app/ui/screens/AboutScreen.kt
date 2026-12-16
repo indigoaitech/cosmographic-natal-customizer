@@ -26,6 +26,8 @@ import com.sabityildizlar.app.ui.theme.SpaceBrush
 import com.sabityildizlar.app.ui.theme.TextMuted
 import com.sabityildizlar.app.ui.theme.TextPrimary
 
+private const val INDIGO_GITHUB = "https://github.com/indigoaitech"
+
 @Composable
 fun AboutScreen(about: AboutContent, onBack: () -> Unit) {
     val context = LocalContext.current
@@ -58,12 +60,7 @@ fun AboutScreen(about: AboutContent, onBack: () -> Unit) {
         }
         TextButton(
             onClick = {
-                context.startActivity(
-                    Intent(
-                        Intent.ACTION_VIEW,
-                        Uri.parse("https://github.com/indigoaitech/cosmographic-natal-customizer")
-                    )
-                )
+                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(INDIGO_GITHUB)))
             },
             modifier = Modifier.padding(top = 12.dp)
         ) {

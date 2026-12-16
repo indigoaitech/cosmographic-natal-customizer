@@ -1,7 +1,7 @@
 {
   "meta": {
     "catalogVersion": "3.4.0",
-    "appVersionHint": "4.6.0",
+    "appVersionHint": "4.7.0",
     "defaultLearningListId": "orta",
     "defaultZodiacSystem": "tropical zodiac, geocentric",
     "defaultEpoch": "2000.0",
@@ -11,6 +11,28 @@
     "lastUpdated": "2026-12-16"
   },
   "learningLists": [
+    {
+      "id": "karma",
+      "nameTr": "Karma / karşılaştırmalı öğrenim",
+      "shortLabel": "Karma",
+      "contentType": "comparative",
+      "status": "ready",
+      "description": "Batı sabit yıldızları (Orta liste) ile Vedik nakşatra kavramlarını yan yana karşılaştırmalı sunar. Farklı gelenekleri tek zodyak/koordinat/yorum sisteminde birleştirmez. Yeni veya evrensel bir ekol değildir.",
+      "selectionCriteria": "Orta listedeki sabit yıldızlar + 27 nakşatra; her kartta içerik türü ve gelenek etiketi zorunlu.",
+      "zodiacSystem": "karşılaştırmalı — karıştırılmaz",
+      "defaultEpoch": "içerik türüne göre",
+      "sourceIds": [
+        "src-karma-summary-tr",
+        "src-naksatra-wikipedia",
+        "src-behenian-tradition"
+      ],
+      "relatedSourceIds": [
+        "src-brady-publisher",
+        "src-robson-astrowiki",
+        "src-astrodienst-fstarlist"
+      ],
+      "claimNote": "Karma mod = öğrenme karşılaştırması; birleşik ekol değil."
+    },
     {
       "id": "orta",
       "nameTr": "Orta liste",
@@ -84,28 +106,6 @@
       ],
       "relatedSourceIds": [],
       "claimNote": "Batı burç listesi bu modda gösterilmez."
-    },
-    {
-      "id": "karma",
-      "nameTr": "Karma / karşılaştırmalı öğrenim",
-      "shortLabel": "Karma",
-      "contentType": "comparative",
-      "status": "ready",
-      "description": "Batı sabit yıldızları (Orta liste) ile Vedik nakşatra kavramlarını yan yana karşılaştırmalı sunar. Farklı gelenekleri tek zodyak/koordinat/yorum sisteminde birleştirmez. Yeni veya evrensel bir ekol değildir.",
-      "selectionCriteria": "Orta listedeki sabit yıldızlar + 27 nakşatra; her kartta içerik türü ve gelenek etiketi zorunlu.",
-      "zodiacSystem": "karşılaştırmalı — karıştırılmaz",
-      "defaultEpoch": "içerik türüne göre",
-      "sourceIds": [
-        "src-karma-summary-tr",
-        "src-naksatra-wikipedia",
-        "src-behenian-tradition"
-      ],
-      "relatedSourceIds": [
-        "src-brady-publisher",
-        "src-robson-astrowiki",
-        "src-astrodienst-fstarlist"
-      ],
-      "claimNote": "Karma mod = öğrenme karşılaştırması; birleşik ekol değil."
     }
   ],
   "sources": [
@@ -9773,9 +9773,9 @@
         "id": "brand",
         "title": "Cosmographic Fixed Star Cards",
         "paragraphs": [
-          "Cosmographic Fixed Star Cards, sabit yıldızları her an — otobüste, takside, evde, ders aralarında — öğrenmenize yardımcı olan bir öğrenme aracıdır (tuvalet hariç).",
+          "Cosmographic Fixed Star Cards, sabit yıldızlar için kompakt bir öğrenme yardımcısıdır. Yolda, beklerken, evde veya ders aralarında — kısa aralıklarla çalışmak üzere tasarlanmıştır.",
           "Astrolak Özlem Uysal’a ithaf edilmiştir.",
-          "Indigo AI Tech tarafından; Cursor, Gemini ve ChatGPT ile vibe coding yaklaşımıyla geliştirilmiştir. Açık kaynak GitHub’dadır; GitHub Copilot / asistan desteği alınmıştır."
+          "Indigo AI Tech tarafından geliştirilmiştir. Cursor, Gemini ve ChatGPT ile; GitHub Copilot desteğiyle hazırlanmıştır. Açık kaynak çalışmalarımız GitHub’dadır."
         ]
       },
       {
