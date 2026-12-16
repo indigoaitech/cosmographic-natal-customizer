@@ -189,7 +189,7 @@ data class AboutContent(
 data class CatalogMeta(
     val catalogVersion: String,
     val appVersionHint: String? = null,
-    val defaultLearningListId: String = "orta",
+    val defaultLearningListId: String = "karma",
     val defaultZodiacSystem: String,
     val defaultEpoch: String,
     val framework: String,

@@ -68,7 +68,7 @@
     <string name="tradition_label">Gelenek/ekol: %1$s</string>
     <string name="unverified">bilgi doğrulanmadı</string>
     <string name="symbol_unverified">Sembol: doğrulanmadı (uydurulmadı)</string>
-    <string name="short_intro">Kısa tanıtım</string>
+    <string name="short_intro">Etki / yerleşim (geleneksel–sembolik)</string>
     <string name="interp_note">Yorum notu</string>
     <string name="interp_symbolic">Yorumlar geleneksel/semboliktir; bilimsel kanıt iddiası değildir.</string>
     <string name="interp_diff">Yorum farklılıkları</string>

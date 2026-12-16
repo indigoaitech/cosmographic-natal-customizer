@@ -68,7 +68,7 @@
     <string name="tradition_label">Tradition/school: %1$s</string>
     <string name="unverified">unverified</string>
     <string name="symbol_unverified">Symbol: unverified (not invented)</string>
-    <string name="short_intro">Short introduction</string>
+    <string name="short_intro">Effects / placement (traditional–symbolic)</string>
     <string name="interp_note">Interpretation note</string>
     <string name="interp_symbolic">Interpretations are traditional/symbolic; not scientific claims.</string>
     <string name="interp_diff">Interpretation differences</string>

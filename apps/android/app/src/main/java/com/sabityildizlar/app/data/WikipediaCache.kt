@@ -69,16 +69,23 @@ class WikipediaCache(private val context: Context) {
             add("en")
             addAll(pages.keys)
         }.distinct()
+        var chosen: WikipediaPageSummary? = null
         for (lang in order) {
             val page = pages[lang] ?: continue
             if (page.extract.isBlank() || page.url.isBlank()) continue
-            return WikipediaPageSummary(
+            chosen = WikipediaPageSummary(
                 title = page.title,
                 extract = page.extract,
                 url = page.url,
                 lang = lang
             )
+            break
         }
-        return null
+        // Prefer English Wikipedia URL as the citable source when both exist.
+        val en = pages["en"]
+        if (chosen != null && en != null && en.url.isNotBlank()) {
+            return chosen.copy(url = en.url)
+        }
+        return chosen
     }
 }
