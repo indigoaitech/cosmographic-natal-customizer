@@ -279,23 +279,37 @@ private fun ReferenceCardFace(
             )
             .clickable(role = Role.Button, onClick = onOpenDetails)
     ) {
+        // Natal-map art is full-bleed BACKGROUND — text overlays it; no mid art block.
         CardBackground(
             starId = item.id.takeIf { item.contentType == ContentType.fixed_star },
             preloadIds = preloadIds,
             modifier = Modifier.fillMaxSize()
         )
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            Color(0xCC05080F),
+                            Color(0x5505080F),
+                            Color(0x9905080F),
+                            Color(0xDD05080F)
+                        )
+                    )
+                )
+        )
 
         OrnateCardFrame(modifier = Modifier.fillMaxSize(), sign = item.sign)
 
-        // Collectible-card layout: identity (top) → art (mid) → science (footer).
-        // Top must carry the strongest signal — not an empty band above a bottom stack.
+        // Full-surface text stack: name+seal TOP · science MID · glyph BOTTOM.
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 28.dp, vertical = 28.dp),
+                .padding(horizontal = 26.dp, vertical = 30.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // —— PRIMARY: chrome + logo/seal + name ——
+            // —— TOP chrome ——
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -304,54 +318,45 @@ private fun ReferenceCardFace(
                 Text(
                     text = sigil,
                     color = elementAccent,
-                    fontSize = 26.sp,
+                    fontSize = 28.sp,
                     modifier = Modifier.width(40.dp),
                     textAlign = TextAlign.Center
                 )
-                // Badge tracks the sign rim color (whole-card identity)
                 NumberBadge(cardNumber, accent = frameColors.primary)
-                // Zodiac glyph sits in an element-colored ring (fire/earth/air/water)
-                Box(
-                    modifier = Modifier
-                        .size(44.dp)
-                        .border(1.5.dp, elementAccent, CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = glyph,
-                        color = elementAccent,
-                        fontSize = 28.sp,
-                        textAlign = TextAlign.Center
-                    )
-                }
+                // Small rectangular element frame (not circular) for a compact glyph cue
+                ElementGlyphPlaque(
+                    glyph = glyph,
+                    accent = elementAccent,
+                    glyphSize = 22.sp,
+                    modifier = Modifier.width(44.dp)
+                )
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
+            // —— PRIMARY identity (rises toward top, large) ——
             if (item.contentType == ContentType.fixed_star) {
                 CosmographicStarSeal(
                     item = item,
-                    sealSize = 108.dp,
-                    modifier = Modifier.padding(vertical = 2.dp)
+                    sealSize = 120.dp,
+                    modifier = Modifier.padding(bottom = 4.dp)
                 )
             } else {
                 Text(
                     text = sigil,
                     color = CosmoGold,
-                    fontSize = 56.sp,
-                    modifier = Modifier.padding(vertical = 8.dp)
+                    fontSize = 64.sp,
+                    modifier = Modifier.padding(vertical = 6.dp)
                 )
             }
-
-            Spacer(modifier = Modifier.height(6.dp))
 
             Text(
                 text = item.nameTr.uppercase(),
                 color = CosmoGold,
                 fontFamily = FontFamily.Serif,
                 fontWeight = FontWeight.Bold,
-                fontSize = 34.sp,
-                lineHeight = 38.sp,
+                fontSize = 40.sp,
+                lineHeight = 44.sp,
                 textAlign = TextAlign.Center,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -365,52 +370,26 @@ private fun ReferenceCardFace(
                     text = item.nameAlt,
                     color = NeonCyan,
                     fontFamily = FontFamily.Serif,
-                    fontSize = 16.sp,
+                    fontSize = 18.sp,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 2.dp)
+                        .padding(top = 4.dp)
                 )
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            // Flexible mid: science floats over the map background
+            Spacer(modifier = Modifier.weight(0.45f))
 
-            // —— ART WINDOW (fills remaining mid surface) ——
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
-                    .border(1.5.dp, frameColors.primary.copy(alpha = 0.55f), RoundedCornerShape(14.dp))
-            ) {
-                CardBackground(
-                    starId = item.id.takeIf { item.contentType == ContentType.fixed_star },
-                    preloadIds = emptyList(),
-                    modifier = Modifier.fillMaxSize()
-                )
-                Box(
-                    Modifier
-                        .fillMaxSize()
-                        .background(
-                            Brush.verticalGradient(
-                                listOf(Color(0x3305080F), Color.Transparent, Color(0x8805080F))
-                            )
-                        )
-                )
-            }
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            // —— SECOND TIER: compact scientific footer ——
             scienceLines.forEachIndexed { i, line ->
                 Text(
                     text = line,
-                    color = if (i == 0) TextPrimary.copy(alpha = 0.88f) else NeonCyan.copy(alpha = 0.72f),
+                    color = if (i == 0) TextPrimary.copy(alpha = 0.95f) else NeonCyan.copy(alpha = 0.85f),
                     fontFamily = FontFamily.Monospace,
-                    fontSize = if (i == 0) 12.sp else 10.sp,
-                    lineHeight = if (i == 0) 15.sp else 13.sp,
+                    fontSize = if (i == 0) 14.sp else 12.sp,
+                    lineHeight = if (i == 0) 18.sp else 15.sp,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -420,18 +399,70 @@ private fun ReferenceCardFace(
             if (blurb != null) {
                 Text(
                     text = blurb,
-                    color = TextMuted,
-                    fontSize = 11.sp,
-                    lineHeight = 14.sp,
+                    color = TextPrimary.copy(alpha = 0.78f),
+                    fontSize = 13.sp,
+                    lineHeight = 17.sp,
                     textAlign = TextAlign.Center,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 4.dp, start = 2.dp, end = 2.dp)
+                        .padding(top = 8.dp, start = 4.dp, end = 4.dp)
                 )
             }
+
+            Spacer(modifier = Modifier.weight(0.55f))
+
+            // —— BOTTOM: large free glyph (no circle) + ornate rectangular element plaque ——
+            Text(
+                text = glyph,
+                color = elementAccent,
+                fontSize = 72.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            ElementGlyphPlaque(
+                glyph = glyph,
+                accent = elementAccent,
+                glyphSize = 42.sp,
+                ornate = true,
+                modifier = Modifier
+                    .fillMaxWidth(0.55f)
+                    .height(72.dp)
+            )
         }
+    }
+}
+
+/** Element-colored rectangular (optionally ornate) frame for the zodiac glyph — never circular. */
+@Composable
+private fun ElementGlyphPlaque(
+    glyph: String,
+    accent: Color,
+    glyphSize: androidx.compose.ui.unit.TextUnit,
+    modifier: Modifier = Modifier,
+    ornate: Boolean = false
+) {
+    val shape = RoundedCornerShape(if (ornate) 8.dp else 4.dp)
+    Box(
+        modifier = modifier
+            .border(if (ornate) 2.5.dp else 1.5.dp, accent, shape)
+            .background(Color(0xAA05080F), shape)
+            .then(
+                if (ornate) {
+                    Modifier.padding(5.dp).border(1.dp, CosmoGold.copy(alpha = 0.4f), RoundedCornerShape(4.dp))
+                } else Modifier
+            )
+            .padding(horizontal = if (ornate) 14.dp else 6.dp, vertical = if (ornate) 8.dp else 2.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = glyph,
+            color = accent,
+            fontSize = glyphSize,
+            textAlign = TextAlign.Center
+        )
     }
 }
 
