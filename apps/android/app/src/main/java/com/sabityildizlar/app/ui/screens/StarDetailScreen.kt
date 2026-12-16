@@ -2,6 +2,7 @@ package com.sabityildizlar.app.ui.screens
 
 import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -9,9 +10,11 @@ import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -44,8 +47,10 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -236,7 +241,9 @@ private fun ReferenceCardFace(
     var dragY by remember { mutableFloatStateOf(0f) }
     val sigil = ZodiacStyle.natureSigil(item.natureText, item.symbol)
     val glyph = ZodiacStyle.glyph(item.sign)
+    val glyphRes = remember(item.sign) { ZodiacStyle.drawableRes(item.sign) }
     val frameColors = remember(item.sign) { ZodiacStyle.frameColors(item.sign) }
+    val nameColor = remember(item.sign) { ZodiacStyle.nameColor(item.sign) }
     val elementAccent = remember(item.sign) { ZodiacStyle.elementAccent(item.sign) }
     val scienceLines = remember(item.id, item.longitudeDegrees, item.epoch, item.bayerFlamsteed, item.sign) {
         scientificTeaserLines(item)
@@ -309,7 +316,7 @@ private fun ReferenceCardFace(
                 .padding(horizontal = 26.dp, vertical = 30.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // —— TOP chrome ——
+            // —— TOP chrome: nature sigil + card # only (no top-right zodiac mark) ——
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -323,13 +330,7 @@ private fun ReferenceCardFace(
                     textAlign = TextAlign.Center
                 )
                 NumberBadge(cardNumber, accent = frameColors.primary)
-                // Small rectangular element frame (not circular) for a compact glyph cue
-                ElementGlyphPlaque(
-                    glyph = glyph,
-                    accent = elementAccent,
-                    glyphSize = 22.sp,
-                    modifier = Modifier.width(44.dp)
-                )
+                Spacer(modifier = Modifier.width(40.dp))
             }
 
             Spacer(modifier = Modifier.height(14.dp))
@@ -344,7 +345,7 @@ private fun ReferenceCardFace(
             } else {
                 Text(
                     text = sigil,
-                    color = CosmoGold,
+                    color = nameColor,
                     fontSize = 64.sp,
                     modifier = Modifier.padding(vertical = 6.dp)
                 )
@@ -352,7 +353,7 @@ private fun ReferenceCardFace(
 
             Text(
                 text = item.nameTr.uppercase(),
-                color = CosmoGold,
+                color = nameColor,
                 fontFamily = FontFamily.Serif,
                 fontWeight = FontWeight.Bold,
                 fontSize = 40.sp,
@@ -368,7 +369,7 @@ private fun ReferenceCardFace(
             if (item.nameAlt.isNotBlank() && !item.nameAlt.equals(item.nameTr, ignoreCase = true)) {
                 Text(
                     text = item.nameAlt,
-                    color = NeonCyan,
+                    color = frameColors.secondary,
                     fontFamily = FontFamily.Serif,
                     fontSize = 18.sp,
                     textAlign = TextAlign.Center,
@@ -386,7 +387,7 @@ private fun ReferenceCardFace(
             scienceLines.forEachIndexed { i, line ->
                 Text(
                     text = line,
-                    color = if (i == 0) TextPrimary.copy(alpha = 0.95f) else NeonCyan.copy(alpha = 0.85f),
+                    color = if (i == 0) TextPrimary.copy(alpha = 0.95f) else frameColors.secondary.copy(alpha = 0.9f),
                     fontFamily = FontFamily.Monospace,
                     fontSize = if (i == 0) 14.sp else 12.sp,
                     lineHeight = if (i == 0) 18.sp else 15.sp,
@@ -411,58 +412,39 @@ private fun ReferenceCardFace(
                 )
             }
 
-            Spacer(modifier = Modifier.weight(0.55f))
+            Spacer(modifier = Modifier.weight(0.35f))
 
-            // —— BOTTOM: large free glyph (no circle) + ornate rectangular element plaque ——
-            Text(
-                text = glyph,
-                color = elementAccent,
-                fontSize = 72.sp,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            ElementGlyphPlaque(
-                glyph = glyph,
-                accent = elementAccent,
-                glyphSize = 42.sp,
-                ornate = true,
-                modifier = Modifier
-                    .fillMaxWidth(0.55f)
-                    .height(72.dp)
-            )
+            // —— BOTTOM: new glyph art, L : glyph : R = 1:1:1, size ≥ ~½ natal-map circle ——
+            // (map circle ≈ 0.72×min side → half ≈ 0.36×; ⅓ width ≈ 0.33× satisfies)
+            BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                val glyphSide = maxWidth / 3f
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Spacer(modifier = Modifier.weight(1f))
+                    if (glyphRes != null) {
+                        Image(
+                            painter = painterResource(glyphRes),
+                            contentDescription = glyph,
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier
+                                .width(glyphSide)
+                                .aspectRatio(1f)
+                        )
+                    } else {
+                        Text(
+                            text = glyph,
+                            color = nameColor,
+                            fontSize = 64.sp,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.width(glyphSide)
+                        )
+                    }
+                    Spacer(modifier = Modifier.weight(1f))
+                }
+            }
         }
-    }
-}
-
-/** Element-colored rectangular (optionally ornate) frame for the zodiac glyph — never circular. */
-@Composable
-private fun ElementGlyphPlaque(
-    glyph: String,
-    accent: Color,
-    glyphSize: androidx.compose.ui.unit.TextUnit,
-    modifier: Modifier = Modifier,
-    ornate: Boolean = false
-) {
-    val shape = RoundedCornerShape(if (ornate) 8.dp else 4.dp)
-    Box(
-        modifier = modifier
-            .border(if (ornate) 2.5.dp else 1.5.dp, accent, shape)
-            .background(Color(0xAA05080F), shape)
-            .then(
-                if (ornate) {
-                    Modifier.padding(5.dp).border(1.dp, CosmoGold.copy(alpha = 0.4f), RoundedCornerShape(4.dp))
-                } else Modifier
-            )
-            .padding(horizontal = if (ornate) 14.dp else 6.dp, vertical = if (ornate) 8.dp else 2.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = glyph,
-            color = accent,
-            fontSize = glyphSize,
-            textAlign = TextAlign.Center
-        )
     }
 }
 
