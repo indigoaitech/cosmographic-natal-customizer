@@ -1,0 +1,2083 @@
+{
+  "meta": {
+    "generatedFor": "Cosmographic Fixed Star Cards v4.6",
+    "source": "Wikipedia REST summary API",
+    "policy": "TR if page exists else EN; no invented facts; offline cache",
+    "starCount": 150,
+    "withAnyPage": 149,
+    "withTr": 61,
+    "withEn": 143,
+    "refetched": true
+  },
+  "stars": {
+    "aldebaran": {
+      "id": "aldebaran",
+      "nameLatin": "Aldebaran",
+      "pages": {
+        "tr": {
+          "title": "Aldebaran",
+          "extract": "Aldebaran, Boğa takımyıldızı yönünde yaklaşık olarak 65 ışık yılı uzaklıkta bulunan bir turuncu dev yıldızdır. 0,87 kadir ortalama büyüklüğüyle takımyıldızının en parlak yıldızı olan Aldebaran, gece gökyüzünün de en parlak yıldızlarından birisidir. Aldebaran, Arapça (الدبران) 'takip eden' veya 'izleyen' demektir. Bu konumda 'izlenen' V harfi şeklinde bir araya gelmiş bir yıldız kümesi olan Hyades'dir.",
+          "url": "https://tr.wikipedia.org/wiki/Aldebaran"
+        },
+        "en": {
+          "title": "Aldebaran",
+          "extract": "Aldebaran is a red giant star in the zodiac constellation of Taurus. It has the Bayer designation α Tauri, which is Latinized to Alpha Tauri and abbreviated Alpha Tau or α Tau. Aldebaran varies in brightness from an apparent visual magnitude of 0.75 down to 0.95, making it the brightest star in the constellation, as well as (typically) the fourteenth-brightest star in the night sky. It is at a distance of approximately 67 light-years. The star lies along the line of sight to the nearby Hyades cluster, but is unrelated and much older than the young cluster.",
+          "url": "https://en.wikipedia.org/wiki/Aldebaran"
+        }
+      },
+      "preferred": "tr"
+    },
+    "regulus": {
+      "id": "regulus",
+      "nameLatin": "Regulus",
+      "pages": {
+        "en": {
+          "title": "Regulus",
+          "extract": "Regulus is the brightest object in the constellation Leo and one of the brightest stars in the night sky. It has the Bayer designation designated α Leonis, which is Latinized to Alpha Leonis, and abbreviated Alpha Leo or α Leo. Regulus appears single, but is actually a quadruple star system composed of four stars that are organized into two pairs. The system lies approximately 79 light years from the Solar System.",
+          "url": "https://en.wikipedia.org/wiki/Regulus"
+        }
+      },
+      "preferred": "en"
+    },
+    "antares": {
+      "id": "antares",
+      "nameLatin": "Antares",
+      "pages": {
+        "tr": {
+          "title": "Antares",
+          "extract": "Antares, Akrep Takımyıldızı'nda yer alan ikili yıldızdır. Samanyolu'nda yer alan parlak yıldızların en kırmızı renkli olanlarından Antares, eskiden Mars'la karıştırılmıştır. Kırmızı dev yıldızın adı da bu karışıklığı yansıtır: \"Ant-Ares\", \"Anti-Mars\" yani \"Mars karşıtı\" demektir. Helence bir sözcük olan Ares, Latince adı Mars olan savaş tanrısının bir diğer adıdır. Büyüklüğü birinci dereceden olan Antares, gökyüzünün en parlak 15. yıldızıdır; ancak ışıması yarı-düzenli olduğundan parlaklığı yıl içinde az da olsa değişir.",
+          "url": "https://tr.wikipedia.org/wiki/Antares"
+        },
+        "en": {
+          "title": "Antares",
+          "extract": "Antares is the brightest star in the constellation of Scorpius. It has the Bayer designation α Scorpii, which is Latinised to Alpha Scorpii. Often referred to as \"the heart of the scorpion\", Antares is flanked by σ Scorpii and τ Scorpii near the center of the constellation. Distinctly reddish when viewed with the naked eye, Antares is a slow irregular variable star that ranges in brightness from an apparent visual magnitude of +0.6 down to +1.6. It is on average the fifteenth-brightest star in the night sky. Antares is the brightest and most evolved stellar member of the Scorpius–Centaurus association, the nearest OB association to the Sun. It is located about 170 parsecs (550 ly) from Earth at the rim of the Upper Scorpius subgroup, and is illuminating the Rho Ophiuchi cloud complex in its foreground.",
+          "url": "https://en.wikipedia.org/wiki/Antares"
+        }
+      },
+      "preferred": "tr"
+    },
+    "fomalhaut": {
+      "id": "fomalhaut",
+      "nameLatin": "Fomalhaut",
+      "pages": {
+        "tr": {
+          "title": "Fomalhaut",
+          "extract": "Fomalhaut, güney takımyıldızı Güneybalığı'nın en parlak yıldızı ve gece gökyüzündeki en parlak yıldızlardan biridir. α Piscis Austrini'den Latinceleştirilmiş olan ve Alfa PsA veya α PsA olarak kısaltılan Bayer belirtmesi Alfa Piscis Austrini'dir. Hipparcos astrometri uydusu tarafından yapılan ölçümlerle, Güneş'ten yaklaşık olarak 25 ışık yılı (7,7 pc) uzaklıkta bulunan bir A-tipi ana kol yıldızıdır. 1943'ten bu yana bu yıldızın spektrumu, diğer yıldızların sınıflandırılmasında sabit dayanak noktalarından biri olarak kullanılmıştır.",
+          "url": "https://tr.wikipedia.org/wiki/Fomalhaut"
+        },
+        "en": {
+          "title": "Fomalhaut",
+          "extract": "Fomalhaut is the brightest star in the southern constellation of Piscis Austrinus, the Southern Fish, and one of the brightest stars in the night sky. It has the Bayer designation Alpha Piscis Austrini, which is an alternative form of α Piscis Austrini, and is abbreviated Alpha PsA or α PsA. This is a class A star on the main sequence approximately 25 light-years (7.7 pc) from the Sun as measured by the Hipparcos astrometry satellite. Since 1943, the spectrum of this star has served as one of the stable anchor points by which other stars are classified.",
+          "url": "https://en.wikipedia.org/wiki/Fomalhaut"
+        }
+      },
+      "preferred": "tr"
+    },
+    "algol": {
+      "id": "algol",
+      "nameLatin": "Algol",
+      "pages": {
+        "tr": {
+          "title": "Algol (yıldız)",
+          "extract": "Algol, Kahraman takımyıldızında yaklaşık olarak 94 ışık yılı uzaklıkta bulunan ve halk arasında Şeytan Yıldızı olarak bilinen parlak bir çoklu yıldız sistemidir. Keşfedilen ilk nova olmayan değişen yıldızlardan biridir.",
+          "url": "https://tr.wikipedia.org/wiki/Algol_(y%C4%B1ld%C4%B1z)"
+        },
+        "en": {
+          "title": "Algol",
+          "extract": "Algol, designated Beta Persei, known colloquially as the Demon Star, is a bright multiple star in the constellation of Perseus and one of the first non-nova variable stars to be discovered.",
+          "url": "https://en.wikipedia.org/wiki/Algol"
+        }
+      },
+      "preferred": "tr"
+    },
+    "alcyone": {
+      "id": "alcyone",
+      "nameLatin": "Alcyone",
+      "pages": {
+        "tr": {
+          "title": "Alcyone (yıldız)",
+          "extract": "Alcyone, Boğa takımyıldızında yer alan bir yıldız sistemidir. Güneş'ten yaklaşık 440 ışık yılı uzaklıkta, yaklaşık 100 milyon yaşında genç bir küme olan Ülker açık kümesinin en parlak yıldızıdır.",
+          "url": "https://tr.wikipedia.org/wiki/Alcyone_(y%C4%B1ld%C4%B1z)"
+        },
+        "en": {
+          "title": "Alcyone and Ceyx",
+          "extract": "In Greek mythology, Alcyone and Ceyx were a wife and husband who incurred the wrath of the god Zeus for their romantic hubris.",
+          "url": "https://en.wikipedia.org/wiki/Alcyone_and_Ceyx"
+        }
+      },
+      "preferred": "tr"
+    },
+    "sirius": {
+      "id": "sirius",
+      "nameLatin": "Sirius",
+      "pages": {
+        "tr": {
+          "title": "Sirius",
+          "extract": "Sirius ya da Akyıldız, gece gökyüzündeki en parlak yıldızdır. Sirius adı Grekçe Σείριος kelimesinden türetilmiştir ve kelimenin tam anlamıyla \"parlayan\" veya \"yakıcı, kavurucu\" anlamına gelir. Yıldızın Bayer belirtmesi α Canis Majoris, Latinceleştirilmiş hali Alpha Canis Majoris ve kısaltılmışı α CMa veya Alpha CMa'dır. Görünür büyüklüğü -1,46 kadirdir ve bir sonraki en parlak yıldız olan Canopus'tan neredeyse iki kat daha parlaktır. Sirius, A0 veya A1 tayf tipine sahip bir anakol yıldızı olan Sirius A ve DA2 tayf tipine sahip sönük bir beyaz cüce olan yoldaşı Sirius B'den oluşan ikili yıldızdır. İki yıldız arasındaki mesafe, 50 yıllık yörüngelerinde 8,2 ila 31,5 astronomik birim arasında değişir.",
+          "url": "https://tr.wikipedia.org/wiki/Sirius"
+        },
+        "en": {
+          "title": "Sirius",
+          "extract": "Sirius is the brightest star in the night sky, located in the southern constellation of Canis Major. Its name is derived from the Ancient Greek word Σείριος. The star is designated α Canis Majoris, Romanized to Alpha Canis Majoris, and abbreviated α CMa or Alpha CMa. With a visual apparent magnitude of −1.46, Sirius is almost twice as bright as Canopus, the next brightest star. Sirius is a binary star consisting of a main-sequence star of spectral type A0 or A1, termed Sirius A, and a faint white dwarf companion of spectral type DA2, termed Sirius B. The distance between the two varies between 8.2 and 31.5 astronomical units as they orbit every 50 years.",
+          "url": "https://en.wikipedia.org/wiki/Sirius"
+        }
+      },
+      "preferred": "tr"
+    },
+    "spica": {
+      "id": "spica",
+      "nameLatin": "Spica",
+      "pages": {
+        "tr": {
+          "title": "Spica",
+          "extract": "Spica, Başak takımyıldızı bölgesinde yaklaşık olarak 249 ışık yılı uzaklıkta bulunan ikili yıldız sistemidir. Takımyıldızının en parlak yıldızı olan Spica, gece gökyüzünün de en parlak 15. yıldızıdır.",
+          "url": "https://tr.wikipedia.org/wiki/Spica"
+        },
+        "en": {
+          "title": "Spica",
+          "extract": "Spica is the brightest object in the constellation of Virgo and one of the 20 brightest stars in the night sky. It has the Bayer designation α Virginis, which is Latinised to Alpha Virginis and abbreviated Alpha Vir or α Vir. Analysis of its parallax shows that it is located 250±10 light-years from the Sun. It is triple star system, containing an inner spectroscopic binary and rotating ellipsoidal variable; a system whose two stars are so close together they are egg-shaped rather than spherical, and can only be separated by their spectra. The outer companion is orbiting farther away from the binary. The primary is a blue giant and a variable star of the Beta Cephei type. Spica is surrounded by a faint H II region or ultraviolet cloud.",
+          "url": "https://en.wikipedia.org/wiki/Spica"
+        }
+      },
+      "preferred": "tr"
+    },
+    "arcturus": {
+      "id": "arcturus",
+      "nameLatin": "Arcturus",
+      "pages": {
+        "tr": {
+          "title": "Arcturus",
+          "extract": "Arcturus, Çoban takımyıldızı'nın alfa yıldızı olup, Sirius ve Canopus'tan sonra göğün üçüncü parlak yıldızıdır. Güneş'ten 37 ışık yılı uzaklıkta bulunan Arcturus'un Görünür kadiri −0,04'tür. Bir turuncu dev yıldız olan Arcturus'un tayf türü K1.5 IIIpe olarak belirtilir. Çapı Güneş'imizin 20 katı olup, Güneş'ten 180 kat daha fazla enerji açığa çıkarır.",
+          "url": "https://tr.wikipedia.org/wiki/Arcturus"
+        },
+        "en": {
+          "title": "Arcturus",
+          "extract": "Arcturus is a red giant star in the northern constellation of Boötes, and the brightest star in the constellation. It has the Bayer designation α Boötis, which is Latinized to Alpha Boötis and abbreviated Alpha Boo or α Boo. With an apparent visual magnitude of −0.05, it is the fourth-brightest star in the night sky and the brightest in the northern celestial hemisphere. Arcturus forms one corner of the Spring Triangle asterism.",
+          "url": "https://en.wikipedia.org/wiki/Arcturus"
+        }
+      },
+      "preferred": "tr"
+    },
+    "vega": {
+      "id": "vega",
+      "nameLatin": "Vega",
+      "pages": {
+        "en": {
+          "title": "Vega",
+          "extract": "Vega is the brightest star in the northern constellation of Lyra. It has the Bayer designation α Lyrae, which is Latinised to Alpha Lyrae and abbreviated Alpha Lyr or α Lyr. This star is relatively close to the Solar System, at only 25 light-years from the Sun, and one of the most luminous stars in the Sun's neighborhood, being intrinsically brighter than any star nearer to the Sun. It is the fifth-brightest star in the night sky, and the second-brightest star in the northern celestial hemisphere, after Arcturus.",
+          "url": "https://en.wikipedia.org/wiki/Vega"
+        }
+      },
+      "preferred": "en"
+    },
+    "capella": {
+      "id": "capella",
+      "nameLatin": "Capella",
+      "pages": {
+        "en": {
+          "title": "Capella",
+          "extract": "Capella is the brightest star in the northern constellation of Auriga. It has the Bayer designation α Aurigae, which is Latinised to Alpha Aurigae and abbreviated Alpha Aur or α Aur. Capella is the sixth-brightest star in the night sky, and the third-brightest in the northern celestial hemisphere after Arcturus and Vega. A prominent object in the northern sky, it is circumpolar to observers north of 44°N. Its name meaning \"little goat\" in Latin, Capella depicted the goat Amalthea that suckled Zeus in classical mythology. Capella is relatively close, at 42.9 light-years. It is one of the brightest X-ray sources in the sky, thought to come primarily from the corona of Capella Aa.",
+          "url": "https://en.wikipedia.org/wiki/Capella"
+        }
+      },
+      "preferred": "en"
+    },
+    "betelgeuse": {
+      "id": "betelgeuse",
+      "nameLatin": "Betelgeuse",
+      "pages": {
+        "tr": {
+          "title": "Betelgeuse",
+          "extract": "Betelgeuse, Avcı Takımyıldızı'nda yer alan kırmızı süperdev yıldızdır.",
+          "url": "https://tr.wikipedia.org/wiki/Betelgeuse"
+        },
+        "en": {
+          "title": "Betelgeuse",
+          "extract": "Betelgeuse is a red supergiant star in the equatorial constellation of Orion. It is usually the tenth-brightest star in the night sky and, after Rigel, the second brightest in its constellation. It is a distinctly reddish, semiregular variable star whose apparent magnitude, varying between +0.0 and +1.6, with a main period near 400 days, has the widest range displayed by any first-magnitude star. Betelgeuse is the brightest star in the night sky at near-infrared wavelengths. Its Bayer designation is α Orionis, Latinised to Alpha Orionis and abbreviated Alpha Ori or α Ori.",
+          "url": "https://en.wikipedia.org/wiki/Betelgeuse"
+        }
+      },
+      "preferred": "tr"
+    },
+    "rigel": {
+      "id": "rigel",
+      "nameLatin": "Rigel",
+      "pages": {
+        "en": {
+          "title": "Rigel",
+          "extract": "Rigel is a blue supergiant star in the equatorial constellation of Orion. It has the Bayer designation β Orionis, which is Latinized to Beta Orionis and abbreviated Beta Ori or β Ori. Rigel is the brightest and most massive component – and the eponym – of a star system of at least four stars that appear as a single blue-white point of light to the naked eye. This system is located at a distance of approximately 850 light-years (260 pc).",
+          "url": "https://en.wikipedia.org/wiki/Rigel"
+        }
+      },
+      "preferred": "en"
+    },
+    "procyon": {
+      "id": "procyon",
+      "nameLatin": "Procyon",
+      "pages": {
+        "tr": {
+          "title": "Procyon",
+          "extract": "Procyon, Küçük Köpek takımyıldızı'nın en parlak yıldızıdır. 0,34 kadir görünen parlaklığıyla gece gökyüzünün en parlak sekizinci yıldızıdır. Çıplak gözle bakıldığında tek bir yıldız gibi görünür fakat aslında ikili yıldız sistemidir. Procyon A olarak adlandırılan birincil bileşen, sarı-beyaz bir F-tipi ana kol yıldızıdır. Procyon B olarak adlandırılan ikincil bileşen ise, tayf sınıfı DQZ olan soluk bir beyaz cücedir. Parlaklığının nedeni Güneş'e olan göreceli yakınlığından değil, kendi içsel ışıma gücünden kaynaklanmaktadır. ESA'nın Hipparcos uydusuyla yapılan ölçümlerde, yıldızın uzaklığı 11,4 ışık yılı olarak hesaplanmıştır ve bu da Procyon'u en yakın komşu yıldızlardan birisi yapmaktadır.",
+          "url": "https://tr.wikipedia.org/wiki/Procyon"
+        },
+        "en": {
+          "title": "Procyon",
+          "extract": "Procyon is the brightest star in the constellation of Canis Minor and usually the eighth-brightest star in the night sky, with an apparent visual magnitude of 0.34. It has the Bayer designation α Canis Minoris, which is Latinized to Alpha Canis Minoris, and abbreviated α CMi or Alpha CMi, respectively. As determined by the European Space Agency Hipparcos astrometry satellite, this system lies at a distance of just 11.46 light-years, and is therefore one of Earth's nearest stellar neighbors. A binary star system, Procyon consists of a white-hued main-sequence star of spectral type F5 IV–V, designated component A, in orbit with a faint white dwarf companion of spectral type DQZ, named Procyon B. The pair orbit each other with a period of 40.84 years and an eccentricity of 0.4.",
+          "url": "https://en.wikipedia.org/wiki/Procyon"
+        }
+      },
+      "preferred": "tr"
+    },
+    "castor": {
+      "id": "castor",
+      "nameLatin": "Castor",
+      "pages": {
+        "tr": {
+          "title": "Kunduz",
+          "extract": "Kunduz, kunduzgiller (Castoridae) familyasından Castor cinsine mensup, Kuzey yarımküre su kıyılarında yaşayan kemiricilerin ortak adıdır. Yaşayan iki türü vardır: Eski Dünya kunduzu ile Yeni Dünya kunduzu.",
+          "url": "https://tr.wikipedia.org/wiki/Kunduz"
+        },
+        "en": {
+          "title": "Castor (star)",
+          "extract": "Castor is the second-brightest object in the zodiac constellation of Gemini. It has the Bayer designation α Geminorum, which is Latinised to Alpha Geminorum and abbreviated Alpha Gem or α Gem. With an apparent visual magnitude of 1.58, it is one of the brightest stars in the night sky. Castor appears singular to the naked eye, but it is actually a sextuple star system organized into three binary pairs. Although it is the 'α' (alpha) member of the constellation, it is half a magnitude fainter than 'β' (beta) Geminorum, Pollux.",
+          "url": "https://en.wikipedia.org/wiki/Castor_(star)"
+        }
+      },
+      "preferred": "tr"
+    },
+    "pollux": {
+      "id": "pollux",
+      "nameLatin": "Pollux",
+      "pages": {
+        "tr": {
+          "title": "Pollux",
+          "extract": "Pollux, İkizler takımyıldızı içinde yer alan ve yaklaşık olarak 34 ışık yılı uzaklıkta bulunan bir yıldızdır. Tayf sınıfı K0IIIb olan turuncu dev yıldızın görünen parlaklığı +1,15 kadirdir. Pollux, komşusu Castor dan daha parlaktır ve takımyıldızın en parlak yıldızıdır. Gökada içinde Güneş'e göre 31 km/sn'lik bir hızla hareket eder. Gökada merkezinden uzaklığı, 24.100 ile 36.400 ışık yılı aralığında tahmin edilmektedir. 2006 yılında, Pollux'un yörüngesinde bir gezegenin varlığı doğrulandı.",
+          "url": "https://tr.wikipedia.org/wiki/Pollux"
+        },
+        "en": {
+          "title": "Pollux (star)",
+          "extract": "Pollux is the brightest star in the constellation of Gemini. It has the Bayer designation β Geminorum, which is Latinised to Beta Geminorum and abbreviated Beta Gem or β Gem. This is an orange-hued red giant located at a distance of 34 light-years, making it the closest red giant to the Sun. Since 1943, the spectrum of this star has served as one of the stable anchor points by which other stars are classified. In 2006, an exoplanet was announced to be orbiting it.",
+          "url": "https://en.wikipedia.org/wiki/Pollux_(star)"
+        }
+      },
+      "preferred": "tr"
+    },
+    "polaris": {
+      "id": "polaris",
+      "nameLatin": "Polaris",
+      "pages": {
+        "tr": {
+          "title": "Kutup Yıldızı",
+          "extract": "Kutup Yıldızı ya da bilimsel adıyla Polaris, Küçükayı takımyıldızının en parlak yıldızı.",
+          "url": "https://tr.wikipedia.org/wiki/Kutup_Y%C4%B1ld%C4%B1z%C4%B1"
+        },
+        "en": {
+          "title": "Polaris",
+          "extract": "Polaris is a yellow supergiant star in the northern circumpolar constellation of Ursa Minor. It is designated α Ursae Minoris and is commonly called the North Star. With an apparent magnitude that fluctuates around 1.98, it is the brightest star in the constellation and is readily visible to the naked eye at night. The position of the star lies less than 1° away from the north celestial pole, making it the current northern pole star. The stable position of the star in the Northern Sky makes it useful for navigation.",
+          "url": "https://en.wikipedia.org/wiki/Polaris"
+        }
+      },
+      "preferred": "tr"
+    },
+    "canopus": {
+      "id": "canopus",
+      "nameLatin": "Canopus",
+      "pages": {
+        "tr": {
+          "title": "Canopus",
+          "extract": "Canopus (Kanopus) Karina takımyıldızının güneyinde yer alan en parlak ve gökyüzünün de ikinci en parlak yıldızdır. Görsel büyüklüğü -0,72 olup, birincilik Akyıldız'a aittir.",
+          "url": "https://tr.wikipedia.org/wiki/Canopus"
+        },
+        "en": {
+          "title": "Canopus",
+          "extract": "Canopus is the brightest star in the southern constellation of Carina and the second-brightest star in the night sky. It is designated α Carinae, which is romanized (transliterated) to Alpha Carinae. With a visual apparent magnitude of −0.74, it is outshone only by Sirius.",
+          "url": "https://en.wikipedia.org/wiki/Canopus"
+        }
+      },
+      "preferred": "tr"
+    },
+    "deneb-algedi": {
+      "id": "deneb-algedi",
+      "nameLatin": "Deneb Algedi",
+      "pages": {
+        "tr": {
+          "title": "Delta Capricorni",
+          "extract": "Delta Capricorni, Oğlak takımyıldızında, Güneş'ten 38,7 ışıkyılı uzaklıkta bulunan ikili bir yıldızdır. Sistem, ana yıldız olan Delta Capricorni A ve ayrıca B ve C olarak adlandırılan, 10 kadirden daha sönük iki tamamlayıcıdan oluşur. Delta Capricorni A'nın iki bileşeni, Delta Capricorni Aa resmi olarak Deneb Algedi, sistemin geleneksel adı olarak adlandırılır. Birincil yıldız Aa beyaz bir devdir ve Aa ile Ab'nin birleşik ışığı onu takımyıldızındaki en parlak yıldız yapar.",
+          "url": "https://tr.wikipedia.org/wiki/Delta_Capricorni"
+        },
+        "en": {
+          "title": "Delta Capricorni",
+          "extract": "Delta Capricorni is the brightest star in the constellation of Capricornus, the Sea Goat. It is a binary star system whose components are seen to eclipse each other, known as an eclipsing binary. The baseline apparent magnitude is 2.81, and during the primary and secondary eclipse it dims to 3.05 and 2.90, respectively. The system lies at a distance of 38.7 light-years (11.9 pc), based on parallax measurements.",
+          "url": "https://en.wikipedia.org/wiki/Delta_Capricorni"
+        }
+      },
+      "preferred": "tr"
+    },
+    "algorab": {
+      "id": "algorab",
+      "nameLatin": "Algorab",
+      "pages": {
+        "en": {
+          "title": "Delta Corvi",
+          "extract": "Delta Corvi is a star in the southern constellation of Corvus. It has the proper name Algorab, pronounced ; Delta Corvi is its Bayer designation. With an apparent visual magnitude of +2.962, this star is visible to the naked eye. Based on parallax measurements, it is located at a distance of 86.9 light-years from the Sun The star is receding with a line of sight velocity component of +9 km/s.",
+          "url": "https://en.wikipedia.org/wiki/Delta_Corvi"
+        }
+      },
+      "preferred": "en"
+    },
+    "alphard": {
+      "id": "alphard",
+      "nameLatin": "Alphard",
+      "pages": {
+        "tr": {
+          "title": "Alphard",
+          "extract": "Alphard, Hydra takımyıldızında yer alan bir yıldızdır. Alphard, Hydra takımyıldızının en parlak yıldızıdır. Adını Arapçada yalnız anlamına gelen el-Ferd (الفرد) kelimesinden almaktadır.",
+          "url": "https://tr.wikipedia.org/wiki/Alphard"
+        },
+        "en": {
+          "title": "Alphard",
+          "extract": "Alphard is the brightest star in the constellation of Hydra. It has the Bayer designation Alpha Hydrae, which is that is Latinized from α Hydrae, and abbreviated Alpha Hya or α Hya. It is a giant star, cooler than the Sun but larger and more luminous. It is about 177 light-years away.",
+          "url": "https://en.wikipedia.org/wiki/Alphard"
+        }
+      },
+      "preferred": "tr"
+    },
+    "zubenelgenubi": {
+      "id": "zubenelgenubi",
+      "nameLatin": "Zubenelgenubi",
+      "pages": {
+        "en": {
+          "title": "Alpha Librae",
+          "extract": "Alpha Librae is a quadruple star system and, despite its 'alpha' designation, it is the second-brightest star in the constellation of Libra. The two components are designated α1 Librae and α2 Librae. The system bore the traditional name of Zubenelgenubi, though the International Astronomical Union now regards that name as only applying to α2 Librae.",
+          "url": "https://en.wikipedia.org/wiki/Alpha_Librae"
+        }
+      },
+      "preferred": "en"
+    },
+    "altair": {
+      "id": "altair",
+      "nameLatin": "Altair",
+      "pages": {
+        "tr": {
+          "title": "Altair",
+          "extract": "Altair, 0,77'lik kadiri ile, Kartal takımyıldızının en parlak ve gökyüzünün de 12. parlak yıldızıdır. A-tipi ana kol yıldızı olup Yer'den 17 ışık yılı uzaklıkta bulunmaktadır. Gözle görülebilen en yakın yıldızlardandır.",
+          "url": "https://tr.wikipedia.org/wiki/Altair"
+        },
+        "en": {
+          "title": "Altair",
+          "extract": "Altair is the brightest star in the equatorial constellation of Aquila and the twelfth-brightest star in the night sky. It has the Bayer designation Alpha Aquilae, which is Latinised from α Aquilae and abbreviated Alpha Aql or α Aql. Altair is an A-type main-sequence star with an apparent visual magnitude of 0.77 and is one of the vertices of the Summer Triangle asterism; the other two vertices are marked by Deneb and Vega. It is located at a distance of 16.7 light-years from the Sun. Altair is currently in the G-cloud—a nearby interstellar cloud formed from an accumulation of gas and dust.",
+          "url": "https://en.wikipedia.org/wiki/Altair"
+        }
+      },
+      "preferred": "tr"
+    },
+    "deneb": {
+      "id": "deneb",
+      "nameLatin": "Deneb",
+      "pages": {
+        "tr": {
+          "title": "Deneb",
+          "extract": "Deneb, Kuğu Takımyıldızı'nda yer alan en parlak yıldız.",
+          "url": "https://tr.wikipedia.org/wiki/Deneb"
+        },
+        "en": {
+          "title": "Deneb",
+          "extract": "Deneb is a blue supergiant star in the northern constellation of Cygnus. It is the brightest star in the constellation and the 19th brightest in the night sky, with an apparent magnitude slightly varying between +1.21 and +1.29. Deneb is one of the vertices of the asterism known as the Summer Triangle and the \"head\" of the Northern Cross. Its Bayer designation is α Cygni, which is Latinised to Alpha Cygni, abbreviated to Alpha Cyg or α Cyg.",
+          "url": "https://en.wikipedia.org/wiki/Deneb"
+        }
+      },
+      "preferred": "tr"
+    },
+    "achernar": {
+      "id": "achernar",
+      "nameLatin": "Achernar",
+      "pages": {
+        "tr": {
+          "title": "Ağız (yıldız)",
+          "extract": "Ağız, Irmak takımyıldızının en parlak ve gökyüzünün de sekizinci en parlak yıldızıdır.",
+          "url": "https://tr.wikipedia.org/wiki/A%C4%9F%C4%B1z_(y%C4%B1ld%C4%B1z)"
+        },
+        "en": {
+          "title": "Achernar",
+          "extract": "Achernar is the brightest star in the constellation of Eridanus and the ninth-brightest in the night sky. It has the Bayer designation Alpha Eridani, which is Latinized from α Eridani and abbreviated Alpha Eri or α Eri. The name Achernar applies to the primary component of a binary system. The two components are designated Alpha Eridani A and B, with the latter known informally as Achernar B. As determined by the Hipparcos astrometry satellite, this system is located at a distance of approximately 139 light-years from the Sun.",
+          "url": "https://en.wikipedia.org/wiki/Achernar"
+        }
+      },
+      "preferred": "tr"
+    },
+    "acrux": {
+      "id": "acrux",
+      "nameLatin": "Acrux",
+      "pages": {
+        "en": {
+          "title": "Acrux",
+          "extract": "Acrux is a multiple star system and the brightest star in the southern constellation of Crux. It has the Bayer designation α Crucis, which is Latinised to Alpha Crucis and abbreviated Alpha Cru or α Cru. With a combined visual magnitude of +0.76, it is the 13th-brightest star in the night sky. It is the most southerly star of the asterism known as the Southern Cross and is the southernmost first-magnitude star, 2.3 degrees more southerly than Alpha Centauri. This system is located at a distance of 348 light-years from the Sun.",
+          "url": "https://en.wikipedia.org/wiki/Acrux"
+        }
+      },
+      "preferred": "en"
+    },
+    "aculeus": {
+      "id": "aculeus",
+      "nameLatin": "Aculeus",
+      "pages": {
+        "en": {
+          "title": "Aculeus",
+          "extract": "In biology, an aculeus a sharp, elongated spike or process that may refer to:Thorns, spines, and prickles in plants\nA modified ovipositor in some insects\nThe stinger of scorpions",
+          "url": "https://en.wikipedia.org/wiki/Aculeus"
+        }
+      },
+      "preferred": "en"
+    },
+    "acumen": {
+      "id": "acumen",
+      "nameLatin": "Acumen",
+      "pages": {},
+      "preferred": null
+    },
+    "adhara": {
+      "id": "adhara",
+      "nameLatin": "Adhara",
+      "pages": {
+        "tr": {
+          "title": "Epsilon Canis Majoris",
+          "extract": "Epsilon Canis Majoris veya Adara, Büyük Köpek takımyıldızında bulunan bir ikili yıldızdır. Dünyadan 430 ışık yılı uzaklıkta yer almakta olup Büyük Köpek takımyıldızındaki ikinci en parlak nesnedir ve 1.50 görünen büyüklüğü ile gece gökyüzündeki en parlak yıldızlardan biridir. Yaklaşık 4,7 milyon yıl önce, −3.99 görünen büyüklüğü ile gökyüzündeki en parlak yıldızdı.",
+          "url": "https://tr.wikipedia.org/wiki/Epsilon_Canis_Majoris"
+        },
+        "en": {
+          "title": "Epsilon Canis Majoris",
+          "extract": "Epsilon Canis Majoris is a binary star system and the second-brightest star in the constellation of Canis Major. Its name is a Bayer designation that is Latinised from ε Canis Majoris, and abbreviated Epsilon CMa or ε CMa. This is the 22nd-brightest star in the night sky with an apparent magnitude of 1.50. About 4.7 million years ago, it was the brightest star in the night sky, with an apparent magnitude of −3.99. Based upon parallax measurements obtained during the Hipparcos and the Gaia mission, it is about 405–428 light-years distant.",
+          "url": "https://en.wikipedia.org/wiki/Epsilon_Canis_Majoris"
+        }
+      },
+      "preferred": "tr"
+    },
+    "agena": {
+      "id": "agena",
+      "nameLatin": "Agena",
+      "pages": {
+        "en": {
+          "title": "Beta Centauri",
+          "extract": "Beta Centauri is a triple star system in the southern constellation of Centaurus. It is officially called Hadar. The Bayer designation of Beta Centauri is Latinised from β Centauri, and abbreviated Beta Cen or β Cen. The system's combined apparent visual magnitude of 0.61 makes it the second-brightest object in Centaurus and the eleventh brightest star in the night sky. According to dynamical parallax measurements, the distance to this system is about 361 light-years.",
+          "url": "https://en.wikipedia.org/wiki/Beta_Centauri"
+        },
+        "tr": {
+          "title": "Beta Centauri",
+          "extract": "Beta Centauri, Erboğa takımyıldızının güneyinde bulunan bir üçlü yıldız sistemidir. Resmi adı Hadar olan Beta Centauri'nin Bayer belirtmesi, β Centauri'den Latinceleştirilmiş ve Beta Cen veya β Cen olarak kısaltılmıştır. Sistemin 0,61'lik birleşik görünür büyüklüğü onu Erboğa'daki en parlak ikinci ve gece gökyüzündeki en parlak on birinci yıldız yapar. Astrometrik Hipparcos uydusundan alınan paralaks ölçümlerine göre bu sistemin uzaklığı yaklaşık 390 ışık yılıdır.",
+          "url": "https://tr.wikipedia.org/wiki/Beta_Centauri"
+        }
+      },
+      "preferred": "tr"
+    },
+    "ain": {
+      "id": "ain",
+      "nameLatin": "Ain",
+      "pages": {
+        "en": {
+          "title": "Ain",
+          "extract": "Ain is a French department in the Auvergne-Rhône-Alpes region, Eastern France. Named after the Ain river, it is bordered by the Saône and Rhône rivers. Ain is on the country's eastern edge, on the Swiss border, where it borders the cantons of Geneva and Vaud. In 2023 it had a population of 679,344.",
+          "url": "https://en.wikipedia.org/wiki/Ain"
+        }
+      },
+      "preferred": "en"
+    },
+    "al-hecka": {
+      "id": "al-hecka",
+      "nameLatin": "Al Hecka",
+      "pages": {
+        "en": {
+          "title": "Zeta Tauri",
+          "extract": "Zeta Tauri is a binary star in the zodiac constellation of Taurus, the Bull. It has an apparent visual magnitude of about 3.0, which is bright enough to be seen with the naked eye. Parallax measurements place it at a distance of roughly 440 light-years from the Sun. The position of this system near the ecliptic means it is subject to lunar occultation.",
+          "url": "https://en.wikipedia.org/wiki/Zeta_Tauri"
+        }
+      },
+      "preferred": "en"
+    },
+    "al-nair": {
+      "id": "al-nair",
+      "nameLatin": "Al Na'ir",
+      "pages": {
+        "en": {
+          "title": "Alpha Gruis",
+          "extract": "Alpha Gruis is the brightest star in the southern constellation of Grus. It is officially named Alnair; Alpha Gruis is the star's Bayer designation, which is Latinized from α Gruis and abbreviated α Gru. With a magnitude of 1.74, it is one of the brightest stars in the sky and one of the fifty-eight stars selected for celestial navigation. Alpha Gruis is a single, B-type main-sequence star located at a distance of 31 pc.",
+          "url": "https://en.wikipedia.org/wiki/Alpha_Gruis"
+        }
+      },
+      "preferred": "en"
+    },
+    "albireo": {
+      "id": "albireo",
+      "nameLatin": "Albireo",
+      "pages": {
+        "en": {
+          "title": "Albireo",
+          "extract": "Albireo is a double star in the southern constellation of Cygnus. It has the Bayer designation Beta Cygni. The International Astronomical Union uses the name \"Albireo\" specifically for the brightest star in the system. Although designated 'beta', it is fainter than Gamma Cygni, Delta Cygni, and Epsilon Cygni and is the fifth-brightest point of light in the constellation of Cygnus. Appearing to the naked eye to be a single star of magnitude 3, viewing through even a low-magnification telescope resolves it into its two components. The brighter yellow star, itself a very close trinary system, makes a striking colour contrast with its fainter blue companion.",
+          "url": "https://en.wikipedia.org/wiki/Albireo"
+        },
+        "tr": {
+          "title": "Albireo",
+          "extract": "Albireo, Kuğu takımyıldızı içinde yaklaşık olarak 433 ışık yılı uzaklıkta bulunan ikili yıldızdır. Birincil bileşen, tayf sınıfı K2II olan turuncu parlak devin görünen parlaklığı +3,18 kadirdir. İkincil bileşen, tayf sınıfı B8V olan mavi ana kol yıldızının görünen parlaklığı ise +5,82 kadirdir. Bayer belirtmesi beta olmasına rağmen, Gama Cygni, Delta Cygni ve Epsilon Cygni'den daha soluktur. Albireo, 3 kadir büyüklüğüyle çıplak gözle tek yıldız olarak gözlenebilir. Çift yıldız olarak gözlemlenebilmesi için basit bir dürbün yeterlidir. Parlak sarı rengi ve sönük mavi bileşeni ile çarpıcı bir kontrast oluşturur.",
+          "url": "https://tr.wikipedia.org/wiki/Albireo"
+        }
+      },
+      "preferred": "tr"
+    },
+    "alchiba": {
+      "id": "alchiba",
+      "nameLatin": "Alchiba",
+      "pages": {
+        "en": {
+          "title": "Alpha Corvi",
+          "extract": "Alpha Corvi is a binary star system in the southern constellation of Corvus. It has the proper name Alchiba, pronounced ; Alpha Corvi is its Bayer designation. Despite its \"alpha\" designation, it is the fifth-brightest star in Corvus with an apparent visual magnitude of 4.03. Based on parallax measurements made by the Gaia mission, it is approximately 49 light-years (15 pc) from the Sun.",
+          "url": "https://en.wikipedia.org/wiki/Alpha_Corvi"
+        }
+      },
+      "preferred": "en"
+    },
+    "algenib": {
+      "id": "algenib",
+      "nameLatin": "Algenib",
+      "pages": {
+        "en": {
+          "title": "Gamma Pegasi",
+          "extract": "Gamma Pegasi is a binary star in the constellation of Pegasus, located at the southeast corner of the asterism known as the Great Square. It has the formal name Algenib ; the Bayer designation Gamma Pegasi is Latinized from γ Pegasi and abbreviated Gamma Peg or γ Peg. The average apparent visual magnitude of +2.84 makes this the fourth-brightest star in the constellation. The distance to this system has been measured using the parallax technique, yielding a value of roughly 470 light-years.",
+          "url": "https://en.wikipedia.org/wiki/Gamma_Pegasi"
+        }
+      },
+      "preferred": "en"
+    },
+    "algieba": {
+      "id": "algieba",
+      "nameLatin": "Algieba",
+      "pages": {
+        "en": {
+          "title": "Gamma Leonis",
+          "extract": "Gamma Leonis, also named Algieba, is a binary star system in the constellation of Leo, made up of two red giants. The primary star is orbited by one known exoplanet.",
+          "url": "https://en.wikipedia.org/wiki/Gamma_Leonis"
+        }
+      },
+      "preferred": "en"
+    },
+    "alhena": {
+      "id": "alhena",
+      "nameLatin": "Alhena",
+      "pages": {
+        "en": {
+          "title": "Gamma Geminorum",
+          "extract": "Gamma Geminorum, formally named Alhena, is the third-brightest object in the constellation of Gemini. It has an apparent visual magnitude of 1.9, making it easily visible to the naked eye even in urban regions. Based upon parallax measurements with the Hipparcos satellite, it is located at a distance of roughly 109 light-years.",
+          "url": "https://en.wikipedia.org/wiki/Gamma_Geminorum"
+        }
+      },
+      "preferred": "en"
+    },
+    "alioth": {
+      "id": "alioth",
+      "nameLatin": "Alioth",
+      "pages": {
+        "en": {
+          "title": "Alioth",
+          "extract": "Alioth, also called Epsilon Ursae Majoris, is a star in the northern constellation of Ursa Major. Despite being designated \"ε\" (epsilon), it is the brightest star in the constellation and at magnitude 1.77 is the thirty-third brightest star in the sky.",
+          "url": "https://en.wikipedia.org/wiki/Alioth"
+        }
+      },
+      "preferred": "en"
+    },
+    "alkaid": {
+      "id": "alkaid",
+      "nameLatin": "Alkaid",
+      "pages": {
+        "en": {
+          "title": "Alkaid",
+          "extract": "Alkaid, also called Eta Ursae Majoris, is a star in the constellation of Ursa Major. It is the easternmost star in the Big Dipper asterism. However, unlike most stars of the Big Dipper, it is not a member of the Ursa Major moving group. With an apparent visual magnitude of +1.86, it is the third-brightest star in the constellation and one of the brightest stars in the night sky.",
+          "url": "https://en.wikipedia.org/wiki/Alkaid"
+        }
+      },
+      "preferred": "en"
+    },
+    "alkes": {
+      "id": "alkes",
+      "nameLatin": "Alkes",
+      "pages": {
+        "en": {
+          "title": "Alpha Crateris",
+          "extract": "Alpha Crateris is an orange-hued star in the southern constellation of Crater. It has the proper name Alkes, pronounced ; Alpha Crateris is its Bayer designation. This is a cool giant star that is visible to the naked eye with an apparent visual magnitude of 4.07. Based on parallax measurements, it is located at a distance of approximately 160 light-years (49 pc) from the Earth. It is drifting further away with a line of sight velocity component of 47.5 km/s.",
+          "url": "https://en.wikipedia.org/wiki/Alpha_Crateris"
+        }
+      },
+      "preferred": "en"
+    },
+    "almach": {
+      "id": "almach",
+      "nameLatin": "Almach",
+      "pages": {
+        "en": {
+          "title": "Gamma Andromedae",
+          "extract": "Gamma Andromedae is a multiple star system in the northern constellation of Andromeda. It is the third-brightest star in the constellation, after Alpheratz and Mirach. Its identifier is a Bayer designation that is Latinized from γ Andromedae, and is abbreviated Gam1 And or γ1 And, respectively. The system has the proper name Almach, pronounced. Based on parallax measurements, it is estimated to be about 390 light-years distant. The system is drifting closer to the Sun with a radial velocity of −11.7 km/s.",
+          "url": "https://en.wikipedia.org/wiki/Gamma_Andromedae"
+        }
+      },
+      "preferred": "en"
+    },
+    "alnair": {
+      "id": "alnair",
+      "nameLatin": "Alnair",
+      "pages": {
+        "en": {
+          "title": "Alpha Gruis",
+          "extract": "Alpha Gruis is the brightest star in the southern constellation of Grus. It is officially named Alnair; Alpha Gruis is the star's Bayer designation, which is Latinized from α Gruis and abbreviated α Gru. With a magnitude of 1.74, it is one of the brightest stars in the sky and one of the fifty-eight stars selected for celestial navigation. Alpha Gruis is a single, B-type main-sequence star located at a distance of 31 pc.",
+          "url": "https://en.wikipedia.org/wiki/Alpha_Gruis"
+        }
+      },
+      "preferred": "en"
+    },
+    "alnasl": {
+      "id": "alnasl",
+      "nameLatin": "Alnasl",
+      "pages": {
+        "en": {
+          "title": "Gamma2 Sagittarii",
+          "extract": "Gamma2 Sagittarii, formally named Alnasl, is a 3rd-magnitude star in the zodiac constellation of Sagittarius. The location of this star is in the handle of the Bow of Sagittarius the Centaur. It is approximately 32.6 parsecs from the Sun and has an apparent visual magnitude of +2.96, making it the seventh-brightest star in the constellation.",
+          "url": "https://en.wikipedia.org/wiki/Gamma2_Sagittarii"
+        }
+      },
+      "preferred": "en"
+    },
+    "alnilam": {
+      "id": "alnilam",
+      "nameLatin": "Alnilam",
+      "pages": {
+        "en": {
+          "title": "Alnilam",
+          "extract": "Alnilam is the central star of Orion's Belt in the equatorial constellation of Orion. It has the Bayer designation ε Orionis, which is Latinised to Epsilon Orionis and abbreviated Epsilon Ori or ε Ori. This is a massive, blue supergiant star some 1,250 light-years distant. It is estimated to be 270,000 times as luminous as the Sun, and 28 times as massive.",
+          "url": "https://en.wikipedia.org/wiki/Alnilam"
+        },
+        "tr": {
+          "title": "Alnilam",
+          "extract": "Alnilam, Avcı takımyıldızı yönünde yaklaşık olarak 1.300 ışık yılı uzaklıkta bulunan B-tipi mavi süperdev yıldızdır.",
+          "url": "https://tr.wikipedia.org/wiki/Alnilam"
+        }
+      },
+      "preferred": "tr"
+    },
+    "alnitak": {
+      "id": "alnitak",
+      "nameLatin": "Alnitak",
+      "pages": {
+        "en": {
+          "title": "Alnitak",
+          "extract": "Alnitak is a triple star system in the constellation of Orion. It has the designations ζ Orionis, which is Latinised to Zeta Orionis and abbreviated Zeta Ori or ζ Ori, and 50 Orionis, abbreviated 50 Ori. The system is located at a distance of several hundred parsecs from the Sun and is one of the three main stars of Orion's Belt along with Alnilam and Mintaka.",
+          "url": "https://en.wikipedia.org/wiki/Alnitak"
+        },
+        "tr": {
+          "title": "Alnitak",
+          "extract": "Alnitak, Avcı takımyıldızı yönünde yaklaşık olarak 815 ışık yılı uzaklıkta bulunan üçlü yıldız sistemidir. Mintaka ve Alnilam ile birlikte bu üç yıldız, eski kültürler arasında pek çok isimle de bilinen Avcı'nın Kuşağı'nı oluştururlar.",
+          "url": "https://tr.wikipedia.org/wiki/Alnitak"
+        }
+      },
+      "preferred": "tr"
+    },
+    "alphecca": {
+      "id": "alphecca",
+      "nameLatin": "Alphecca",
+      "pages": {
+        "en": {
+          "title": "Alpha Coronae Borealis",
+          "extract": "Alpha Coronae Borealis is an eclipsing binary star system in the northern constellation of Corona Borealis. It has the official name Alphecca, pronounced ; Alpha Coronae Borealis is its Bayer designation. This star is located about 75 light years from the Sun and contains two main sequence stars, one class A and one class G.",
+          "url": "https://en.wikipedia.org/wiki/Alpha_Coronae_Borealis"
+        }
+      },
+      "preferred": "en"
+    },
+    "alpheratz": {
+      "id": "alpheratz",
+      "nameLatin": "Alpheratz",
+      "pages": {
+        "en": {
+          "title": "Alpheratz",
+          "extract": "Alpheratz is a prominent star system in the constellation of Andromeda. Pronounced, it has the Bayer designation Alpha Andromedae, Latinised from α Andromedae, and abbreviated Alpha And or α And, respectively. Alpheratz is the brightest star in the constellation when Mirach undergoes its periodical dimming. Immediately northeast of the constellation of Pegasus, it is the upper left star of the Great Square of Pegasus. It is located at a distance of 97 light-years from Earth.",
+          "url": "https://en.wikipedia.org/wiki/Alpheratz"
+        },
+        "tr": {
+          "title": "Alfa Andromedae",
+          "extract": "Alfa Andromedae, Güneş'ten 97 ışık yılı uzaklıkta bulunan ve Beta Andromedae periyodik olarak kararmaya başladığında Andromeda takımyıldızındaki en parlak yıldızdır. Kanatlı At takımyıldızının hemen kuzeydoğusunda yer alır ve Kanatlı At Büyük Kare'sinin sol üstteki yıldızıdır.",
+          "url": "https://tr.wikipedia.org/wiki/Alfa_Andromedae"
+        }
+      },
+      "preferred": "tr"
+    },
+    "alrescha": {
+      "id": "alrescha",
+      "nameLatin": "Alrescha",
+      "pages": {
+        "en": {
+          "title": "Alpha Piscium",
+          "extract": "Alpha Piscium (α Piscium) is a triple star system in the equatorial constellation of Pisces. Based upon dynamical parallax measurements, it is about 157 light-years from the Solar System.",
+          "url": "https://en.wikipedia.org/wiki/Alpha_Piscium"
+        }
+      },
+      "preferred": "en"
+    },
+    "alshain": {
+      "id": "alshain",
+      "nameLatin": "Alshain",
+      "pages": {
+        "en": {
+          "title": "Beta Aquilae",
+          "extract": "Beta Aquilae is a triple star system in the equatorial constellation of Aquila. Its name is a Bayer designation that is Latinized from β Aquilae, and abbreviated Beta Aql or β Aql. This system is visible to the naked eye as a point-like source with an apparent visual magnitude of 3.87. Based on parallax measurements, it is located at a distance of 44.4 light-years. It is drifting closer to the Sun with a radial velocity of −40 km/s, and is predicted to approach to within 27 light-years (8.4 pc) in roughly 207,000 years.",
+          "url": "https://en.wikipedia.org/wiki/Beta_Aquilae"
+        }
+      },
+      "preferred": "en"
+    },
+    "ankaa": {
+      "id": "ankaa",
+      "nameLatin": "Ankaa",
+      "pages": {
+        "en": {
+          "title": "Alpha Phoenicis",
+          "extract": "Alpha Phoenicis, formally named Ankaa, is the brightest star in the constellation of Phoenix.",
+          "url": "https://en.wikipedia.org/wiki/Alpha_Phoenicis"
+        }
+      },
+      "preferred": "en"
+    },
+    "ascella": {
+      "id": "ascella",
+      "nameLatin": "Ascella",
+      "pages": {
+        "en": {
+          "title": "Zeta Sagittarii",
+          "extract": "Zeta Sagittarii is a triple star system and the third-brightest star in the constellation of Sagittarius after Kaus Australis and Nunki. Based upon parallax measurements, it is about 88 light-years from the Sun.",
+          "url": "https://en.wikipedia.org/wiki/Zeta_Sagittarii"
+        }
+      },
+      "preferred": "en"
+    },
+    "asellus-australis": {
+      "id": "asellus-australis",
+      "nameLatin": "Asellus Australis",
+      "pages": {
+        "en": {
+          "title": "Delta Cancri",
+          "extract": "Delta Cancri is a star in the constellation of Cancer. It has the proper name Asellus Australis, Delta Cancri is its Bayer designation. This star is visible to the naked eye with an apparent visual magnitude of +3.94. Based on parallax measurements, it is located at a distance of 137 light-years (42 pc) from Earth. It is drifting further away with a line of sight velocity of 16 km/s.",
+          "url": "https://en.wikipedia.org/wiki/Delta_Cancri"
+        }
+      },
+      "preferred": "en"
+    },
+    "asellus-borealis": {
+      "id": "asellus-borealis",
+      "nameLatin": "Asellus Borealis",
+      "pages": {
+        "en": {
+          "title": "Gamma Cancri",
+          "extract": "Gamma Cancri is a star in the northern constellation of Cancer. Its name is a Bayer designation that is Latinized from γ Cancri, and abbreviated Gamma Cnc or γ Cnc. This star is formally named Asellus Borealis, pronounced, the traditional name of the system. Based on parallax measurements, it is located at a distance of approximately 175 light-years (54 pc) from the Sun. The star is drifting further away with a radial velocity of 29 km/s.",
+          "url": "https://en.wikipedia.org/wiki/Gamma_Cancri"
+        }
+      },
+      "preferred": "en"
+    },
+    "bellatrix": {
+      "id": "bellatrix",
+      "nameLatin": "Bellatrix",
+      "pages": {
+        "en": {
+          "title": "Bellatrix",
+          "extract": "Bellatrix is the third-brightest star in the constellation of Orion, positioned 5° west of the red supergiant Betelgeuse. It has the Bayer designation γ Orionis, which is Latinized to Gamma Orionis. With a slightly variable magnitude of around 1.6, it is typically the 25th-brightest star in the night sky. At only 244.6 light-years from the Solar System, it is the closest major star in Orion.",
+          "url": "https://en.wikipedia.org/wiki/Bellatrix"
+        },
+        "tr": {
+          "title": "Bellatrix",
+          "extract": "Bellatrix ya da Gama Orionis, Orion (Avcı) Takımyıldızı'ndaki en parlak 3. ve gökyüzündeki en parlak 27. yıldızdır.",
+          "url": "https://tr.wikipedia.org/wiki/Bellatrix"
+        }
+      },
+      "preferred": "tr"
+    },
+    "benetnash": {
+      "id": "benetnash",
+      "nameLatin": "Benetnash",
+      "pages": {
+        "en": {
+          "title": "Alkaid",
+          "extract": "Alkaid, also called Eta Ursae Majoris, is a star in the constellation of Ursa Major. It is the easternmost star in the Big Dipper asterism. However, unlike most stars of the Big Dipper, it is not a member of the Ursa Major moving group. With an apparent visual magnitude of +1.86, it is the third-brightest star in the constellation and one of the brightest stars in the night sky.",
+          "url": "https://en.wikipedia.org/wiki/Alkaid"
+        }
+      },
+      "preferred": "en"
+    },
+    "botein": {
+      "id": "botein",
+      "nameLatin": "Botein",
+      "pages": {
+        "en": {
+          "title": "Delta Arietis",
+          "extract": "Delta Arietis is a star in the northern constellation of Aries, positioned 1.8 degrees north of the ecliptic. Its identifier is a Bayer designation that is Latinized from δ Arietis, and abbreviated Delta Ari or δ Ari. This star is officially named Botein, pronounced. The apparent visual magnitude of Delta Arietis is 4.35, so it is visible to the naked eye. It has an annual parallax shift of 19.77 mas; corresponding to a distance of about 165 ly (51 pc) from the Sun. This star is receding from the Sun with a radial velocity of +23 km/s.",
+          "url": "https://en.wikipedia.org/wiki/Delta_Arietis"
+        }
+      },
+      "preferred": "en"
+    },
+    "caph": {
+      "id": "caph",
+      "nameLatin": "Caph",
+      "pages": {
+        "en": {
+          "title": "Beta Cassiopeiae",
+          "extract": "Beta Cassiopeiae is a Delta Scuti variable star in the constellation of Cassiopeia. It has the proper name Caph, pronounced ; Beta Cassiopeiae is its Bayer designation, which is Latinized from β Cassiopeiae and abbreviated Beta Cas or β Cas. This is a giant star belonging to the spectral class F2. This white star of second magnitude has an absolute magnitude of +1.3 mag.",
+          "url": "https://en.wikipedia.org/wiki/Beta_Cassiopeiae"
+        },
+        "tr": {
+          "title": "Beta Cassiopeiae",
+          "extract": "Beta Cassiopeiae, Kraliçe takımyıldızında yer alan Delta Scuti türü bir değişen yıldızdır. Caph olarak adlandırılan ve F2 tayf sınıfından bir dev olan bu yıldızın ortalama görünür büyüklüğü +2,28 kadir, mutlak büyüklüğü ise +1,3'tür.",
+          "url": "https://tr.wikipedia.org/wiki/Beta_Cassiopeiae"
+        }
+      },
+      "preferred": "tr"
+    },
+    "cebalrai": {
+      "id": "cebalrai",
+      "nameLatin": "Cebalrai",
+      "pages": {
+        "en": {
+          "title": "Beta Ophiuchi",
+          "extract": "Beta Ophiuchi or β Ophiuchi, also named Cebalrai, is a star in the equatorial constellation of Ophiuchus. The apparent visual magnitude of this star is 2.7, which is readily visible to the naked eye even from urban skies. The distance to this star can be estimated using parallax measurements, yielding a value of 83.4 light-years from the Sun.",
+          "url": "https://en.wikipedia.org/wiki/Beta_Ophiuchi"
+        }
+      },
+      "preferred": "en"
+    },
+    "cor-caroli": {
+      "id": "cor-caroli",
+      "nameLatin": "Cor Caroli",
+      "pages": {
+        "en": {
+          "title": "Cor Caroli",
+          "extract": "Cor Caroli is a binary star in the northern constellation of Canes Venatici. It is the brightest star in the constellation, lying at the third magnitude. The International Astronomical Union uses the name \"Cor Caroli\" specifically for the brighter star of the binary. The system has the Bayer designation Alpha Canum Venaticorum or α Canum Venaticorum.",
+          "url": "https://en.wikipedia.org/wiki/Cor_Caroli"
+        },
+        "tr": {
+          "title": "Cor Caroli",
+          "extract": "Cor Caroli, Alfa Canum Venaticorum veya α Canum Venaticorum olarak belirtilen ikili yıldızdır. Uluslararası Astronomi Birliği \"Cor Caroli\" adını özellikle ikilinin daha parlak olan yıldızı için kullanır. Alfa Canum Venaticorum, kuzey takımyıldızı Av köpekleri'nin en parlak yıldızdır.",
+          "url": "https://tr.wikipedia.org/wiki/Cor_Caroli"
+        }
+      },
+      "preferred": "tr"
+    },
+    "dabih": {
+      "id": "dabih",
+      "nameLatin": "Dabih",
+      "pages": {
+        "en": {
+          "title": "Beta Capricorni",
+          "extract": "Beta Capricorni is a multiple star system in the constellation of Capricornus. Its name is a Bayer designation that is Latinized from β Capricorni, and abbreviated Beta Cap or β Cap. Based on Parallax measurements, it is located at a distance of approximately 390 light years from the Sun. The system is drifting closer with a line of sight velocity of −19 km/s. Because it is positioned near the ecliptic, Beta Capricorni can be occulted by the Moon, and also (rarely) by planets.",
+          "url": "https://en.wikipedia.org/wiki/Beta_Capricorni"
+        },
+        "tr": {
+          "title": "Beta Capricorni",
+          "extract": "Beta Capricorni veya Dabih, Oğlak takımyıldızında bulunan bir çift yıldızdır. Dünyadan 328 ışık yılı uzaklıkta yer almakta olup tutuluma yakın olduğundan Ay ve diğer gezegenler tarafından da gizlenebilmektedir.",
+          "url": "https://tr.wikipedia.org/wiki/Beta_Capricorni"
+        }
+      },
+      "preferred": "tr"
+    },
+    "denebola": {
+      "id": "denebola",
+      "nameLatin": "Denebola",
+      "pages": {
+        "en": {
+          "title": "Denebola",
+          "extract": "Denebola is the second-brightest star in the zodiac constellation of Leo. It is the easternmost of the bright stars of Leo. It has the Bayer designation Beta Leonis or β Leonis, which are abbreviated Beta Leo or β Leo. Denebola is an A-type main sequence star with 75% more mass than the Sun and 15 times the Sun's luminosity. Based on parallax measurements from the Hipparcos astrometry satellite, the star is at a distance of 36 light-years from the Sun. Its apparent visual magnitude is 2.14, making it readily visible to the naked eye. Denebola is a Delta Scuti type variable star, meaning its luminosity varies very slightly over a period of a few hours.",
+          "url": "https://en.wikipedia.org/wiki/Denebola"
+        },
+        "tr": {
+          "title": "Denebola",
+          "extract": "Denebola, Aslan takımyıldızı bölgesinde yaklaşık olarak 36 ışık yılı uzaklıkta bulunan A-tipi beyaz bir anakol yıldızıdır. 2,13 kadir olan görünen parlaklığı Denebola'yı takımyıldızının üçüncü parlak yıldızı yaptığı gibi, çıplak gözle de görünebilir kılar. Denebola, parlaklığı birkaç saatlik bir süre içerisinde çok hafif değişkenlik gösteren Delta Scuti türü bir değişen yıldızdır.",
+          "url": "https://tr.wikipedia.org/wiki/Denebola"
+        }
+      },
+      "preferred": "tr"
+    },
+    "diphda": {
+      "id": "diphda",
+      "nameLatin": "Diphda",
+      "pages": {
+        "tr": {
+          "title": "Beta Ceti",
+          "extract": "Beta Ceti ya da Deneb Kaitos, Cetus takımyıldızındaki en parlak yıldızdır. Arapçadaki Dhanab Qaiṭus sözcüğünden türemiştir. Alpha Ceti'den daha parlak bir yapıya sahiptir.",
+          "url": "https://tr.wikipedia.org/wiki/Beta_Ceti"
+        },
+        "en": {
+          "title": "Beta Ceti",
+          "extract": "Beta Ceti is the brightest star in the constellation of Cetus. It is officially named Diphda, pronounced ; Beta Ceti is its Bayer designation, which is Latinized from β Ceti and abbreviated Beta Cet and β Cet. Although designated 'beta', it is actually brighter than the 'alpha' star in the constellation, Menkar, by half a magnitude. This orange giant is easy to identify due to its location in an otherwise dark section of the celestial sphere. Based on parallax measurements, it lies at an estimated distance of 96.3 light-years from the Sun.",
+          "url": "https://en.wikipedia.org/wiki/Beta_Ceti"
+        }
+      },
+      "preferred": "tr"
+    },
+    "dschubba": {
+      "id": "dschubba",
+      "nameLatin": "Dschubba",
+      "pages": {
+        "tr": {
+          "title": "Delta Scorpii",
+          "extract": "Delta Scorpii, Akrep takımyıldızında yer alan ikili yıldızdır. Birincil yıldıza Dschubba adı verilmiştir. Dschubba, Akrep takımyıldızının en parlak yıldızı olan Antares'in çaprazında bulunan üç yıldızdan ortada olanıdır. Çıplak gözle görülebilen yıldız, Akrep'in en parlak 4. yıldızıdır. Güneşten 490 ışık yılı uzaklıkta bulunmaktadır.",
+          "url": "https://tr.wikipedia.org/wiki/Delta_Scorpii"
+        },
+        "en": {
+          "title": "Delta Scorpii",
+          "extract": "Delta Scorpii is a binary star in the constellation of Scorpius. The primary star is named Dschubba.",
+          "url": "https://en.wikipedia.org/wiki/Delta_Scorpii"
+        }
+      },
+      "preferred": "tr"
+    },
+    "dubhe": {
+      "id": "dubhe",
+      "nameLatin": "Dubhe",
+      "pages": {
+        "tr": {
+          "title": "Alfa Ursae Majoris",
+          "extract": "Alfa Ursae Majoris, Büyük Ayı takımyıldızının ikinci en parlak yıldızıdır. Geleneksel adı Dubhe olan yıldızın nadir olarak kullanılan diğer bir adı Ak'tır.",
+          "url": "https://tr.wikipedia.org/wiki/Alfa_Ursae_Majoris"
+        },
+        "en": {
+          "title": "Dubhe",
+          "extract": "Dubhe is a multiple star system in the northern constellation of Ursa Major. It is formally designated Alpha Ursae Majoris, Latinised from α Ursae Majoris, Despite being designated \"α\" (alpha), it is the second-brightest object in the constellation. Alpha Ursae Majoris is the northern of the 'pointers', the second being Beta Ursae Majoris, or 'Merak' – this pair of stars point towards Polaris, the North Star. α Ursae Majoris is located at a distance of approximately 123 light years from the Sun, based on parallax measurements.",
+          "url": "https://en.wikipedia.org/wiki/Dubhe"
+        }
+      },
+      "preferred": "tr"
+    },
+    "el-nath": {
+      "id": "el-nath",
+      "nameLatin": "El Nath",
+      "pages": {
+        "en": {
+          "title": "Beta Tauri",
+          "extract": "Beta Tauri is the second-brightest star in the constellation of Taurus. It has the official name Elnath; Beta Tauri is the current Bayer designation, which is Latinised from β Tauri and abbreviated Beta Tau or β Tau. The original designation of Gamma Aurigae is now rarely used. It is a chemically peculiar B7 giant star, 134 light years away from the Sun with an apparent magnitude of 1.65.",
+          "url": "https://en.wikipedia.org/wiki/Beta_Tauri"
+        },
+        "tr": {
+          "title": "Beta Tauri",
+          "extract": "Beta Tauri, Boğa takımyıldızının en parlak ikinci yıldızıdır. Orijinal Gama Aurigae belirtmesi günümüzde çok nadir kullanılır. Kimyasal olarak tuhaf olan bu B7 sınıfı dev yıldız, Güneş'ten 134 ışık yılı uzaklıkta yer alır ve görünür büyüklüğü 1,65 kadirdir.",
+          "url": "https://tr.wikipedia.org/wiki/Beta_Tauri"
+        }
+      },
+      "preferred": "tr"
+    },
+    "eltanin": {
+      "id": "eltanin",
+      "nameLatin": "Eltanin",
+      "pages": {
+        "tr": {
+          "title": "Eltanin",
+          "extract": "Eltanin, Ejderha Takımyıldızı'nda yer alan bir yıldızdır. 19. yüzyılda verilen bilimsel adı Gamma Draconis'tir. Yıldızlar bulundukları burçta görünen parlaklıklarına göre isimlendirilirler. Buna göre Eltanin'in burcun üçüncü parlak yıldızı olması gerekir. Oysa Eltanin burcun en parlak yıldızıdır. Bu çelişkinin sebebi Eltanin'in bir değişken yıldız olması ve zaman içinde bu yıldızın parlaklıklığının artmış olması olabilir.",
+          "url": "https://tr.wikipedia.org/wiki/Eltanin"
+        },
+        "en": {
+          "title": "Gamma Draconis",
+          "extract": "Gamma Draconis is a star in the northern constellation of Draco. It has the proper name Eltanin, pronounced ; Gamma Draconis is its Bayer designation. Contrary to its gamma-designation, it is the brightest object in Draco at magnitude 2.2, outshining Beta Draconis by nearly half a magnitude and Alpha Draconis by over a magnitude.",
+          "url": "https://en.wikipedia.org/wiki/Gamma_Draconis"
+        }
+      },
+      "preferred": "tr"
+    },
+    "enif": {
+      "id": "enif",
+      "nameLatin": "Enif",
+      "pages": {
+        "en": {
+          "title": "Epsilon Pegasi",
+          "extract": "Epsilon Pegasi, formally named Enif, is the brightest star in the northern constellation of Pegasus.",
+          "url": "https://en.wikipedia.org/wiki/Epsilon_Pegasi"
+        }
+      },
+      "preferred": "en"
+    },
+    "etamin": {
+      "id": "etamin",
+      "nameLatin": "Etamin",
+      "pages": {
+        "en": {
+          "title": "Gamma Draconis",
+          "extract": "Gamma Draconis is a star in the northern constellation of Draco. It has the proper name Eltanin, pronounced ; Gamma Draconis is its Bayer designation. Contrary to its gamma-designation, it is the brightest object in Draco at magnitude 2.2, outshining Beta Draconis by nearly half a magnitude and Alpha Draconis by over a magnitude.",
+          "url": "https://en.wikipedia.org/wiki/Gamma_Draconis"
+        }
+      },
+      "preferred": "en"
+    },
+    "facies": {
+      "id": "facies",
+      "nameLatin": "Facies",
+      "pages": {
+        "en": {
+          "title": "Facies",
+          "extract": "In geology, a facies is a body of rock with distinctive characteristics. The characteristics can be any observable attribute of rocks and the changes that may occur in those attributes over a geographic area. A facies encompasses all the characteristics of a rock including its chemical, physical, and biological features that distinguish it from adjacent rock.",
+          "url": "https://en.wikipedia.org/wiki/Facies"
+        }
+      },
+      "preferred": "en"
+    },
+    "gacrux": {
+      "id": "gacrux",
+      "nameLatin": "Gacrux",
+      "pages": {
+        "en": {
+          "title": "Gacrux",
+          "extract": "Gacrux is the third-brightest star in the southern constellation of Crux, the Southern Cross. It has the Bayer designation Gamma Crucis, which is Latinised from γ Crucis and abbreviated Gamma Cru or γ Cru. With an apparent visual magnitude of +1.63, it is the 26th brightest star in the night sky. A line from the two \"Pointers\", Alpha Centauri through Beta Centauri, leads to within 1° north of this star. Using parallax measurements made during the Hipparcos mission, it is 88.6 light-years distant. It is the nearest M-type red giant star.",
+          "url": "https://en.wikipedia.org/wiki/Gacrux"
+        }
+      },
+      "preferred": "en"
+    },
+    "gienah": {
+      "id": "gienah",
+      "nameLatin": "Gienah",
+      "pages": {
+        "en": {
+          "title": "Gienah",
+          "extract": "Gienah was the traditional name of two stars, each marking a wing of its constellation:Gamma Corvi a.k.a. Gienah Corvi, in Corvus\nEpsilon Cygni a.k.a. Gienah Cygni, in Cygnus",
+          "url": "https://en.wikipedia.org/wiki/Gienah"
+        }
+      },
+      "preferred": "en"
+    },
+    "gomeisa": {
+      "id": "gomeisa",
+      "nameLatin": "Gomeisa",
+      "pages": {
+        "en": {
+          "title": "Beta Canis Minoris",
+          "extract": "Beta Canis Minoris is a variable star in the constellation of Canis Minor. It has the proper name Gomeisa, pronounced ; Beta Canis Minoris is its Bayer designation. In the night sky it is notable for its proximity to the prominent star Procyon. This is a probable binary star system.",
+          "url": "https://en.wikipedia.org/wiki/Beta_Canis_Minoris"
+        }
+      },
+      "preferred": "en"
+    },
+    "hadar": {
+      "id": "hadar",
+      "nameLatin": "Hadar",
+      "pages": {
+        "tr": {
+          "title": "Beta Centauri",
+          "extract": "Beta Centauri, Erboğa takımyıldızının güneyinde bulunan bir üçlü yıldız sistemidir. Resmi adı Hadar olan Beta Centauri'nin Bayer belirtmesi, β Centauri'den Latinceleştirilmiş ve Beta Cen veya β Cen olarak kısaltılmıştır. Sistemin 0,61'lik birleşik görünür büyüklüğü onu Erboğa'daki en parlak ikinci ve gece gökyüzündeki en parlak on birinci yıldız yapar. Astrometrik Hipparcos uydusundan alınan paralaks ölçümlerine göre bu sistemin uzaklığı yaklaşık 390 ışık yılıdır.",
+          "url": "https://tr.wikipedia.org/wiki/Beta_Centauri"
+        }
+      },
+      "preferred": "tr"
+    },
+    "hamal": {
+      "id": "hamal",
+      "nameLatin": "Hamal",
+      "pages": {
+        "tr": {
+          "title": "Hamal",
+          "extract": "Hamal, taşınabilir yükleri, omuzda veya sırtta bir arkalık üzerinde bir küfede, sırık ve iple, semerle veya bir çekçekte, bir el arabasında bir ücret karşılığında taşıyan ve sadece bu iş ile geçinen kişidir. Hamallar için Türkiye'de en yaygın biçimde büyük kentlerdeki hanlarda çalışma ortamı bulunuyordu.",
+          "url": "https://tr.wikipedia.org/wiki/Hamal"
+        },
+        "en": {
+          "title": "Hamal",
+          "extract": "Hamal,, is a star in the northern zodiacal constellation of Aries. It has the Bayer designation Alpha Arietis, which is Latinized from α Arietis and abbreviated Alpha Ari or α Ari. This star is visible to the naked eye with an apparent visual magnitude of 2.0. Hamal is the brightest star in the constellation and, on average, the 50th-brightest star in the night sky. Based upon parallax measurements made with the Hipparcos astrometry satellite, Hamal is about 65.8 light-years from Earth. It is drifting closer to the Sun with a radial velocity of −14 km/s.",
+          "url": "https://en.wikipedia.org/wiki/Hamal"
+        }
+      },
+      "preferred": "tr"
+    },
+    "hassaleh": {
+      "id": "hassaleh",
+      "nameLatin": "Hassaleh",
+      "pages": {
+        "en": {
+          "title": "Iota Aurigae",
+          "extract": "Iota Aurigae is a star in the northern constellation of Auriga. Its name is a Bayer designation that is Latinized from ι Aurigae, abbreviated Iota Aur or ι Aur. The star has the official name Hassaleh, pronounced. It has an apparent visual magnitude of 2.7, which is bright enough to be readily visible to the naked eye. Parallax measurements give a distance estimate of roughly 450 light-years from the Sun. It is drifting further away with a radial velocity of +18 km/s.",
+          "url": "https://en.wikipedia.org/wiki/Iota_Aurigae"
+        }
+      },
+      "preferred": "en"
+    },
+    "heze": {
+      "id": "heze",
+      "nameLatin": "Heze",
+      "pages": {
+        "tr": {
+          "title": "Heze",
+          "extract": "Heze, Çin'in Shandong eyaletinin batısında yer alır, doğuda Jining, batıda Henan eyaleti ve güneyde Anhui eyaleti ile komşu olan bir şehirdir.",
+          "url": "https://tr.wikipedia.org/wiki/Heze"
+        },
+        "en": {
+          "title": "Heze",
+          "extract": "Heze is the westernmost prefecture-level city in Shandong province, China. The Peony Capital of China, formerly known as Caozhou, the city borders Jining to the east, and the provinces of Henan and Anhui to the west and south respectively. The total area is 12238.62 square kilometers and the population is 10.58 million. It governs Mudan District and Dingtao District, 2 districts and 7 counties including Caoxian, Chengwu, Shanxian, Juye, Yuncheng, Juancheng and Dongming.",
+          "url": "https://en.wikipedia.org/wiki/Heze"
+        }
+      },
+      "preferred": "tr"
+    },
+    "homam": {
+      "id": "homam",
+      "nameLatin": "Homam",
+      "pages": {
+        "tr": {
+          "title": "Homam",
+          "extract": "Homam, İran'ın Gilan Eyaleti'nde şehir.",
+          "url": "https://tr.wikipedia.org/wiki/Homam"
+        }
+      },
+      "preferred": "tr"
+    },
+    "izar": {
+      "id": "izar",
+      "nameLatin": "Izar",
+      "pages": {
+        "en": {
+          "title": "Epsilon Boötis",
+          "extract": "Epsilon Boötis is a binary star system in the northern constellation of Boötes. The two components have the proper names Izar and Pulcherrima respectively; both are traditional names for the system. The star system can be viewed with the unaided eye at night, but resolving the pair with a small telescope is challenging; an aperture of 76 mm (3.0 in) or greater is required. Based on parallax measurements, it is located at a distance of 236 light-years (72 pc). The system is drifting closer to the Sun with a radial velocity of −16 km/s.",
+          "url": "https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis"
+        }
+      },
+      "preferred": "en"
+    },
+    "kaus-australis": {
+      "id": "kaus-australis",
+      "nameLatin": "Kaus Australis",
+      "pages": {
+        "en": {
+          "title": "Epsilon Sagittarii",
+          "extract": "Epsilon Sagittarii, formally named Kaus Australis, is a binary star system in the southern zodiac constellation of Sagittarius. The apparent visual magnitude of +1.85 makes it the brightest star in Sagittarius. Based upon parallax measurements, this star is around 143 light-years from the Sun.",
+          "url": "https://en.wikipedia.org/wiki/Epsilon_Sagittarii"
+        }
+      },
+      "preferred": "en"
+    },
+    "kaus-borealis": {
+      "id": "kaus-borealis",
+      "nameLatin": "Kaus Borealis",
+      "pages": {
+        "en": {
+          "title": "Lambda Sagittarii",
+          "extract": "Lambda Sagittarii, formally named Kaus Borealis, is a star in the southern constellation of Sagittarius. The star marks the top of the Archer's bow.",
+          "url": "https://en.wikipedia.org/wiki/Lambda_Sagittarii"
+        }
+      },
+      "preferred": "en"
+    },
+    "kaus-media": {
+      "id": "kaus-media",
+      "nameLatin": "Kaus Media",
+      "pages": {
+        "en": {
+          "title": "Delta Sagittarii",
+          "extract": "Delta Sagittarii, formally named Kaus Media, is a star in the southern zodiac constellation of Sagittarius. The apparent visual magnitude of this star is +2.70, making it easily visible to the naked eye. Parallax measurements place the distance at roughly 348 light-years from the Sun.",
+          "url": "https://en.wikipedia.org/wiki/Delta_Sagittarii"
+        }
+      },
+      "preferred": "en"
+    },
+    "kochab": {
+      "id": "kochab",
+      "nameLatin": "Kochab",
+      "pages": {
+        "en": {
+          "title": "Kochab",
+          "extract": "Kochab, Bayer designation Beta Ursae Minoris, is the brightest star in the bowl of the Little Dipper asterism, and only slightly fainter than Polaris, the northern pole star and brightest star in Ursa Minor. Kochab is 16 degrees from Polaris and has an apparent visual magnitude of 2.08. The distance to this star from the Sun can be deduced from the parallax measurements made during the Hipparcos mission, yielding a value of 130.9 light-years.",
+          "url": "https://en.wikipedia.org/wiki/Kochab"
+        }
+      },
+      "preferred": "en"
+    },
+    "kornephoros": {
+      "id": "kornephoros",
+      "nameLatin": "Kornephoros",
+      "pages": {
+        "tr": {
+          "title": "Beta Herculis",
+          "extract": "Beta Herculis, resmi olarak Kornephoros, veya Rutilicus olarak adlandırılır, bir ikili yıldız sistemi ve Herkül takımyıldızında 2.81 kadir derecesiyle takımyıldızın en parlak yıldızdır. Bu, görünen büyüklüğü 2,76'ya kadar çıkabilen değişken bir yıldız olduğu zannediyor. Güneş'ten 139 ışıkyılı uzaklıkta yer almaktadır.",
+          "url": "https://tr.wikipedia.org/wiki/Beta_Herculis"
+        },
+        "en": {
+          "title": "Beta Herculis",
+          "extract": "Beta Herculis, formally named Kornephoros, is a binary star and the brightest star in the northern constellation of Hercules at a base apparent visual magnitude of 2.81. This is a suspected variable star with an apparent magnitude that may rise as high as 2.76. Based upon parallax measurements, it is located at a distance of 139 light-years from the Sun.",
+          "url": "https://en.wikipedia.org/wiki/Beta_Herculis"
+        }
+      },
+      "preferred": "tr"
+    },
+    "labrum": {
+      "id": "labrum",
+      "nameLatin": "Labrum",
+      "pages": {
+        "en": {
+          "title": "Delta Crateris",
+          "extract": "Delta Crateris is a solitary star in the southern constellation of Crater. Its name is a Bayer designation that is Latinized from δ Crateris and abbreviated Delta Crt or δ Crt. With an apparent visual magnitude of 3.56, it is the brightest star in this rather dim constellation. It has an annual parallax shift of 17.017 mas as measured from Earth, indicating Delta Crateris lies at a distance of approximately 192 light-years (59 pc) from the Sun.",
+          "url": "https://en.wikipedia.org/wiki/Delta_Crateris"
+        }
+      },
+      "preferred": "en"
+    },
+    "lesath": {
+      "id": "lesath",
+      "nameLatin": "Lesath",
+      "pages": {
+        "tr": {
+          "title": "Upsilon Scorpii",
+          "extract": "Upsilon Scorpii, Akrep takımyıldızı yönünde yaklaşık olarak 580 ışık yılı uzaklıkta bulunan B-tipi mavi-beyaz altdev yıldızdır. Geleneksel adı olan Lesath, Arapça: اللسعة‎ El-lesʿa \"zehirli hayvan sokması\" anlamına gelmektedir.",
+          "url": "https://tr.wikipedia.org/wiki/Upsilon_Scorpii"
+        },
+        "en": {
+          "title": "Upsilon Scorpii",
+          "extract": "Upsilon Scorpii, formally named Lesath, is a star located in the \"stinger\" of the southern zodiac constellation of Scorpius, the scorpion. Based on parallax measurements obtained during the Hipparcos mission, it is approximately 580 light-years from the Sun. In the night sky it lies near the 1.6 magnitude star Lambda Scorpii, and the two form an optical pair that is sometimes called the \"Cat's Eyes\".",
+          "url": "https://en.wikipedia.org/wiki/Upsilon_Scorpii"
+        }
+      },
+      "preferred": "tr"
+    },
+    "manubrium": {
+      "id": "manubrium",
+      "nameLatin": "Manubrium",
+      "pages": {
+        "en": {
+          "title": "Omicron Sagittarii",
+          "extract": "Omicron Sagittarii, also named Alqiladah, is a single star in the constellation Sagittarius. It is yellow in hue and visible to the naked eye with an apparent visual magnitude of +3.77. The distance to this star is approximately 142 light years based on parallax. It is drifting further away from the Sun with a radial velocity of +26 km/s, having come to within 86 ly around a million years ago.",
+          "url": "https://en.wikipedia.org/wiki/Omicron_Sagittarii"
+        }
+      },
+      "preferred": "en"
+    },
+    "markab": {
+      "id": "markab",
+      "nameLatin": "Markab",
+      "pages": {
+        "tr": {
+          "title": "Markab",
+          "extract": "Markab, ayrıca Margat olarak da bilinir, Haçlı kalesi ve Hospitalier Şövalyeleri'nin en önemli kalelerinden biri olan Suriye'nin Baniyas yakınlarındaki bir kaledir. Yaklaşık 2 kilometre (1,2 mi) Akdeniz kıyısından uzaklıkta ve yaklaşık 6 kilometre (3,7 mi) Baniyas'ın güneyindedir.",
+          "url": "https://tr.wikipedia.org/wiki/Markab"
+        }
+      },
+      "preferred": "tr"
+    },
+    "marsic": {
+      "id": "marsic",
+      "nameLatin": "Marsic",
+      "pages": {
+        "en": {
+          "title": "Kappa Herculis",
+          "extract": "Kappa Herculis is an optical double star in the constellation of Hercules. The two components, Kappa Herculis A and B, were 27.3 arc seconds apart in 2000. Based on parallax measurements from the Gaia mission, κ Her A is about 117 parsecs from the Sun and κ Her B is 600 parsecs ; more recent parallax measurements suggest that B is around 5% more distant than A.",
+          "url": "https://en.wikipedia.org/wiki/Kappa_Herculis"
+        }
+      },
+      "preferred": "en"
+    },
+    "menkalinan": {
+      "id": "menkalinan",
+      "nameLatin": "Menkalinan",
+      "pages": {
+        "en": {
+          "title": "Beta Aurigae",
+          "extract": "Beta Aurigae is a binary star system in the northern constellation of Auriga. Its identifier is a Bayer designation that is Latinized from β Aurigae, and abbreviated Beta Aur or β Aur. This star has the official name Menkalinan, pronounced. The combined apparent visual magnitude of the system is 1.9, making it the second-brightest member of the constellation after Capella. Dynamical parallax measurements yield a distance of 24.299 ± 0.015 parsecs. It is drifting closer to the Sun with a radial velocity of −18 km/s.",
+          "url": "https://en.wikipedia.org/wiki/Beta_Aurigae"
+        },
+        "tr": {
+          "title": "Beta Aurigae",
+          "extract": "Beta Aurigae, Arabacı takımyıldızı bölgesinde bulunan ikili yıldız sistemidir. Geleneksel adı Menkalinen منكب ذي العنان olup Arapçadan gelmektedir. Geleneksel Çin gök biliminde 五車三 olarak tanımlanır. Sistemin birleşik görünen parlaklığı 1,9'dur ve bu da Beta Aurigae'yi takımyıldızında Capella'dan sonra en parlak ikinci yıldız yapmaktadır. Hipparcos görevi sırasında yapılan ıraklık ölçümleri kullanılarak yıldızın uzaklığı 81,1 ışık yılı olarak tahmin edilebilir.",
+          "url": "https://tr.wikipedia.org/wiki/Beta_Aurigae"
+        }
+      },
+      "preferred": "tr"
+    },
+    "menkar": {
+      "id": "menkar",
+      "nameLatin": "Menkar",
+      "pages": {
+        "en": {
+          "title": "Alpha Ceti",
+          "extract": "Alpha Ceti is the second-brightest star in the constellation of Cetus. Its official name is Menkar, pronounced ; Alpha Ceti is its Bayer designation, which is Latinized from α Ceti and abbreviated Alpha Cet or α Cet. This is a cool luminous red giant estimated to be about 250 light years away based on parallax.",
+          "url": "https://en.wikipedia.org/wiki/Alpha_Ceti"
+        }
+      },
+      "preferred": "en"
+    },
+    "menkent": {
+      "id": "menkent",
+      "nameLatin": "Menkent",
+      "pages": {
+        "en": {
+          "title": "Theta Centauri",
+          "extract": "Theta Centauri is a single star in the southern constellation of Centaurus, the centaur. It has the official name Menkent, pronounced ; Theta Centauri is its Bayer designation, which is Latinized from θ Centauri and abbreviated Theta Cen or θ Cen. With an apparent visual magnitude of +2.06, it is the fourth-brightest member of the constellation. Based on parallax measurements obtained during the Hipparcos mission, it is about 58.8 light-years distant. It has a relatively high proper motion, traversing the celestial sphere at the rate of 0.73 arcsecond/yr. This suggests that Menkent may have originated in the outer disk of the Milky Way and is merely passing through the solar neighborhood.",
+          "url": "https://en.wikipedia.org/wiki/Theta_Centauri"
+        }
+      },
+      "preferred": "en"
+    },
+    "merak": {
+      "id": "merak",
+      "nameLatin": "Merak",
+      "pages": {
+        "tr": {
+          "title": "Merak",
+          "extract": "Merak, insanlarda ve diğer hayvanlarda görülen, keşif, araştırma ve öğrenme gibi düşünmeyle ilgili bir niteliktir.",
+          "url": "https://tr.wikipedia.org/wiki/Merak"
+        }
+      },
+      "preferred": "tr"
+    },
+    "mesarthim": {
+      "id": "mesarthim",
+      "nameLatin": "Mesarthim",
+      "pages": {
+        "en": {
+          "title": "Gamma Arietis",
+          "extract": "Gamma Arietis is a binary or possibly trinary star system in the northern constellation of Aries. Its name is a Bayer designation that is Latinized from γ Arietis, and abbreviated Gamma Ari or γ Ari. This system is called \"The First Star in Aries\" as having been at one time the nearest visible star to the equinoctial point. The combined apparent visual magnitude of the stars is 3.86, which is readily visible to the naked eye and makes this the fourth-brightest member of Aries. Based upon parallax measurements, the distance to Gamma Arietis from the Sun is approximately 166 light-years.",
+          "url": "https://en.wikipedia.org/wiki/Gamma_Arietis"
+        }
+      },
+      "preferred": "en"
+    },
+    "miaplacidus": {
+      "id": "miaplacidus",
+      "nameLatin": "Miaplacidus",
+      "pages": {
+        "en": {
+          "title": "Beta Carinae",
+          "extract": "Beta Carinae is the second-brightest star in the southern constellation of Carina. It has the official name Miaplacidus; Beta Carinae is the star's Bayer designation, which is Latinised from β Carinae and abbreviated Beta Car or β Car. With apparent magnitude of 1.69, it is one of the brightest stars in the night sky. It is the brightest star in the southern asterism known as the Diamond Cross, marking the southwestern end of the asterism. It lies near the planetary nebula IC 2448. Parallax measurements place it at a distance of 113.2 light-years from the Sun.",
+          "url": "https://en.wikipedia.org/wiki/Beta_Carinae"
+        }
+      },
+      "preferred": "en"
+    },
+    "mimosa": {
+      "id": "mimosa",
+      "nameLatin": "Mimosa",
+      "pages": {
+        "en": {
+          "title": "Mimosa",
+          "extract": "Mimosa is a genus of about 600 species of herbs and shrubs, in the mimosoid clade of the legume family Fabaceae. Species are native to the Americas, from North Dakota to northern Argentina, and to eastern Africa as well as the Indian subcontinent and Indochina. The generic name is derived from the Greek word μῖμος (mimos), 'actor' or 'mime', and the feminine suffix -osa, 'resembling', suggesting its 'sensitive leaves' which seem to 'mimic conscious life'.",
+          "url": "https://en.wikipedia.org/wiki/Mimosa"
+        },
+        "tr": {
+          "title": "Mimosa",
+          "extract": "Mimosa Fabaceae familyasına bağlı bir bitki cinsidir.",
+          "url": "https://tr.wikipedia.org/wiki/Mimosa"
+        }
+      },
+      "preferred": "tr"
+    },
+    "mintaka": {
+      "id": "mintaka",
+      "nameLatin": "Mintaka",
+      "pages": {
+        "en": {
+          "title": "Mintaka",
+          "extract": "Mintaka, designation Delta Orionis and 34 Orionis, is a quintuple star system some 1,200 light-years away in the constellation of Orion. Together with Alnitak and Alnilam, the three stars form Orion's Belt, known by many names among ancient cultures. The star is located very close to the celestial equator. When Orion is near the meridian, Mintaka is the rightmost of the Belt's stars when viewed from the Northern Hemisphere facing south.",
+          "url": "https://en.wikipedia.org/wiki/Mintaka"
+        },
+        "tr": {
+          "title": "Mintaka",
+          "extract": "Mintaka, Avcı takımyıldızı yönünde yaklaşık olarak 1.070 ışık yılı uzaklıkta bulunan bir yıldız sistemidir. Arapça adı منطقة Mıntaka, \"kuşak\" anlamına gelmektedir. Alnitak ve Alnilam ile birlikte bu üç yıldız, eski kültürler arasında pek çok isimle de bilinen Avcı'nın Kuşağı'nı oluştururlar. Avcı (Orion) meridyene yaklaştığında güney yönüne bakan kuzey yarıküredeki bir gözlemci, Mintaka'yı kuşağın en sağında görebilir.",
+          "url": "https://tr.wikipedia.org/wiki/Mintaka"
+        }
+      },
+      "preferred": "tr"
+    },
+    "mirach": {
+      "id": "mirach",
+      "nameLatin": "Mirach",
+      "pages": {
+        "en": {
+          "title": "Mirach",
+          "extract": "Mirach is a prominent star in the northern constellation of Andromeda. It is pronounced and has the Bayer designation Beta Andromedae, which is Latinized from β Andromedae. This star is positioned northeast of the Great Square of Pegasus and is potentially visible to all observers north of latitude 54° S. It is commonly used by stargazers to find the Andromeda Galaxy. The galaxy NGC 404, also known as Mirach's Ghost, is seven arcminutes away from Mirach.",
+          "url": "https://en.wikipedia.org/wiki/Mirach"
+        }
+      },
+      "preferred": "en"
+    },
+    "mirfak": {
+      "id": "mirfak",
+      "nameLatin": "Mirfak",
+      "pages": {
+        "en": {
+          "title": "Alpha Persei",
+          "extract": "Alpha Persei, formally named Mirfak, is the brightest star in the northern constellation of Perseus, outshining the constellation's best-known star, Algol. Alpha Persei has an apparent visual magnitude of 1.8, and is a circumpolar star when viewed from mid-northern latitudes.",
+          "url": "https://en.wikipedia.org/wiki/Alpha_Persei"
+        },
+        "tr": {
+          "title": "Alfa Persei",
+          "extract": "Alfa Persei, resmi adı Mirfak, Kuzey takımyıldızı Kahraman'ın en parlak yıldızıdır ve takımyıldızın en tanınmış yıldızı Algol'ü gölgede bırakır. Alfa Persei'nin görünen görsel kadiri 1,85'tir ve orta kuzey enlemlerinden bakıldığında kutup çevresi yıldızıdır.",
+          "url": "https://tr.wikipedia.org/wiki/Alfa_Persei"
+        }
+      },
+      "preferred": "tr"
+    },
+    "mirzam": {
+      "id": "mirzam",
+      "nameLatin": "Mirzam",
+      "pages": {
+        "en": {
+          "title": "Beta Canis Majoris",
+          "extract": "Beta Canis Majoris is a star in the southern constellation of Canis Major, the \"Great Dog\". Its name is a Bayer designation; it has the proper name Mirzam, pronounced. Visible to the naked eye, this is a variable star that ranges in apparent visual magnitude from 1.97 to 2.01 over a period of six hours. Based on asteroseismic and interferometric observations, it is located at a distance of about 580 light-years (179 pc) from the Earth. The star is drifting further away from the Sun with a line of sight velocity of +34 km/s. In the modern constellation it lies at the position of the dog's front leg.",
+          "url": "https://en.wikipedia.org/wiki/Beta_Canis_Majoris"
+        },
+        "tr": {
+          "title": "Beta Canis Majoris",
+          "extract": "Beta Canis Majoris, Büyük Köpek takımyıldızı bölgesinde yaklaşık olarak 492 ışık yılı uzaklıkta bulunan ve çoklu yıldız sisteminin birincil bileşeni olan B-tipi mavi-beyaz bir parlak devdir. Takımyıldızında köpeğin ön ayakları konumunda yer alır. Geleneksel isimleri olan Murzim, Al-Murzim veya Mirzam, Arapça Mirzem sözcüğünden (مرزم) gelmektedir ve \"haberci\" anlamındadır. Bu isim, Sirius'dan önce doğarak onun gelişini haber verdiği için verilmiştir.",
+          "url": "https://tr.wikipedia.org/wiki/Beta_Canis_Majoris"
+        }
+      },
+      "preferred": "tr"
+    },
+    "mizar": {
+      "id": "mizar",
+      "nameLatin": "Mizar",
+      "pages": {
+        "en": {
+          "title": "Mizar",
+          "extract": "Mizar is a second-magnitude star in the handle of the Big Dipper asterism in the constellation of Ursa Major. It has the Bayer designation ζ Ursae Majoris. It forms a well-known naked eye double star with the fainter star Alcor, and is itself a quadruple star system. The Mizar and Alcor system lies about 83 light-years away from the Sun, as measured by the Hipparcos astrometry satellite, and is part of the Ursa Major Moving Group.",
+          "url": "https://en.wikipedia.org/wiki/Mizar"
+        }
+      },
+      "preferred": "en"
+    },
+    "muphrid": {
+      "id": "muphrid",
+      "nameLatin": "Muphrid",
+      "pages": {
+        "en": {
+          "title": "Eta Boötis",
+          "extract": "Eta Boötis is a candidate binary star system in the constellation of Boötes. Its name is a Bayer designation that is Latinized from η Boötis, and abbreviated Eta Boo or η Boo. This system is visible to the naked eye as a point of light with an apparent visual magnitude of 2.68. Based on parallax measurements obtained during the Hipparcos mission, it is approximately 37 light-years (11 pc) distant from the Sun. It is drifting closer with a radial velocity of −5.3 km/s.",
+          "url": "https://en.wikipedia.org/wiki/Eta_Bo%C3%B6tis"
+        }
+      },
+      "preferred": "en"
+    },
+    "naos": {
+      "id": "naos",
+      "nameLatin": "Naos",
+      "pages": {
+        "tr": {
+          "title": "Naos",
+          "extract": "Naos, bir Yunan tapınağında Tanrı'nın heykelinin yer aldığı, çevresi sütunlu ana hacimdir. Ortodoks kilisesinde ise halka açık ibadet mekanıdır.",
+          "url": "https://tr.wikipedia.org/wiki/Naos"
+        }
+      },
+      "preferred": "tr"
+    },
+    "nashira": {
+      "id": "nashira",
+      "nameLatin": "Nashira",
+      "pages": {
+        "en": {
+          "title": "Gamma Capricorni",
+          "extract": "Gamma Capricorni is a binary star in the constellation of Capricornus. It has the proper name Nashira, pronounced ; Gamma Capricorni is its Bayer designation. Based on parallax measurements, it is located at a distance of approximately 135 light-years (41.5 pc) from the Sun. The star is drifting closer with a radial velocity of −33.3 km/s. It is 2.56 degrees south of the ecliptic, so it can be occulted by the Moon, and (rarely) by planets.",
+          "url": "https://en.wikipedia.org/wiki/Gamma_Capricorni"
+        }
+      },
+      "preferred": "en"
+    },
+    "nunki": {
+      "id": "nunki",
+      "nameLatin": "Nunki",
+      "pages": {
+        "en": {
+          "title": "Sigma Sagittarii",
+          "extract": "Sigma Sagittarii, Latinized from σ Sagittarii; formally named Nunki, is the second-brightest star in the constellation of Sagittarius. It is a binary star system, viewed as a single star of combined apparent magnitude +2.05, about the same brightness as Saiph in Orion. The distance to this system, determined using a dynamical parallax measurement, is 225 light-years.",
+          "url": "https://en.wikipedia.org/wiki/Sigma_Sagittarii"
+        }
+      },
+      "preferred": "en"
+    },
+    "nusakan": {
+      "id": "nusakan",
+      "nameLatin": "Nusakan",
+      "pages": {
+        "en": {
+          "title": "Beta Coronae Borealis",
+          "extract": "Beta Coronae Borealis is a binary star in the constellation of Corona Borealis. Its name is a Bayer designation. This system appears to the naked eye as a point of light, which is the second-brightest star in its constellation with an apparent visual magnitude varying between 3.65 and 3.72. Based on parallax measurements taken during the Hipparcos mission, it is approximately 112 light-years from the Sun.",
+          "url": "https://en.wikipedia.org/wiki/Beta_Coronae_Borealis"
+        }
+      },
+      "preferred": "en"
+    },
+    "peacock": {
+      "id": "peacock",
+      "nameLatin": "Peacock",
+      "pages": {
+        "en": {
+          "title": "Peafowl",
+          "extract": "Peafowl is a common name for two bird species of the genus Pavo and one species of the closely related genus Afropavo within the tribe Pavonini of the family Phasianidae. Male peafowl are referred to as peacocks, and female peafowl are referred to as peahens. Despite this, peacock is usually used to refer to both sexes, in common language.",
+          "url": "https://en.wikipedia.org/wiki/Peafowl"
+        }
+      },
+      "preferred": "en"
+    },
+    "phact": {
+      "id": "phact",
+      "nameLatin": "Phact",
+      "pages": {
+        "en": {
+          "title": "Alpha Columbae",
+          "extract": "Alpha Columbae is a third magnitude star in the southern constellation of Columba. It has the proper name Phact ; Alpha Columbae is the Bayer designation, which is Latinized from α Columbae. This star has an apparent visual magnitude of 2.6, making it the brightest member of Columba. Based upon parallax measurements made during the Hipparcos mission, Alpha Columbae is located at a distance of around 261 light-years.",
+          "url": "https://en.wikipedia.org/wiki/Alpha_Columbae"
+        }
+      },
+      "preferred": "en"
+    },
+    "phecda": {
+      "id": "phecda",
+      "nameLatin": "Phecda",
+      "pages": {
+        "en": {
+          "title": "Phecda",
+          "extract": "Phecda, also called Gamma Ursae Majoris, is a star in the constellation of Ursa Major. Since 1943, the spectrum of this star has served as one of the stable anchor points by which other stars are classified. Based upon parallax measurements with the Hipparcos astrometry satellite, it is located at a distance of around 83.2 light-years from the Sun.",
+          "url": "https://en.wikipedia.org/wiki/Phecda"
+        }
+      },
+      "preferred": "en"
+    },
+    "pherkad": {
+      "id": "pherkad",
+      "nameLatin": "Pherkad",
+      "pages": {
+        "en": {
+          "title": "Pherkad",
+          "extract": "Pherkad, Bayer designation Gamma Ursae Minoris, is a star in the northern constellation of Ursa Minor. Together with Beta Ursae Minoris (Kochab), it forms the end of the dipper pan of the \"Little Dipper\", which is an asterism forming the tail of the bear. Based upon parallax measurements obtained during the Hipparcos mission, it is approximately 487 light-years from the Sun.",
+          "url": "https://en.wikipedia.org/wiki/Pherkad"
+        }
+      },
+      "preferred": "en"
+    },
+    "porrima": {
+      "id": "porrima",
+      "nameLatin": "Porrima",
+      "pages": {
+        "en": {
+          "title": "Gamma Virginis",
+          "extract": "Gamma Virginis, officially named Porrima, is a binary star system in the constellation of Virgo. It consists of two almost identical main sequence stars at a distance of about 38 light-years.",
+          "url": "https://en.wikipedia.org/wiki/Gamma_Virginis"
+        }
+      },
+      "preferred": "en"
+    },
+    "praesepe": {
+      "id": "praesepe",
+      "nameLatin": "Praesepe",
+      "pages": {
+        "tr": {
+          "title": "Messier 44",
+          "extract": "Messier 44, Yengeç takımyıldızı yönünde bulunan bir açık yıldız kümesi. Güneş Sistemi'ne en yakın açık yıldız kümesidir ve diğer pek çok yakın kümeden daha fazla yıldız içerir. Arıkovanı yıldız kümesi, karanlık bir gökyüzünde çıplak gözle belli belirsiz şekilde gözlemlenebilir, dolayısıyla antik çağlardan beri bilinmektedir. Antik dönem gök bilimcisi Batlamyus bu kümeyi \"Cancer'in göğsündeki bulutsu bir kütle\" olarak nitelendirmiştir ve Galileo'nun teleskopuyla incelediği ilk gök cisimlerinden birisidir.",
+          "url": "https://tr.wikipedia.org/wiki/Messier_44"
+        },
+        "en": {
+          "title": "Beehive Cluster",
+          "extract": "The Beehive Cluster is an open cluster in the constellation Cancer. One of the nearest open clusters to Earth, it contains a larger population of stars than other nearby bright open clusters holding around 1,000 stars. Under dark skies, the Beehive Cluster looks like a small nebulous object to the naked eye, and has been known since ancient times. Classical astronomer Ptolemy described it as a \"nebulous mass in the breast of Cancer\". It was among the first objects that Galileo studied with his\ntelescope. The Beehive Cluster gets its name because a tight swarm of roughly 1,000 stars in the constellation Cancer looks like a buzzing crowd of bees when viewed through binoculars or a telescope.",
+          "url": "https://en.wikipedia.org/wiki/Beehive_Cluster"
+        }
+      },
+      "preferred": "tr"
+    },
+    "propus": {
+      "id": "propus",
+      "nameLatin": "Propus",
+      "pages": {
+        "en": {
+          "title": "Eta Geminorum",
+          "extract": "Eta Geminorum, formally named Propus, is a triple star system in the constellation of Gemini. It is a variable star visible to the naked eye, around 380 light years from the Sun. The position of this system near the ecliptic means it is subject to lunar occultation.",
+          "url": "https://en.wikipedia.org/wiki/Eta_Geminorum"
+        }
+      },
+      "preferred": "en"
+    },
+    "ras-elased-australis": {
+      "id": "ras-elased-australis",
+      "nameLatin": "Ras Elased Australis",
+      "pages": {
+        "en": {
+          "title": "Epsilon Leonis",
+          "extract": "Epsilon Leonis is the fifth-brightest star in the constellation Leo, consistent with its Bayer designation Epsilon. It is known as Algenubi or Ras Elased Australis. Both names mean \"the southern star of the lion's head\". Australis is Latin for \"southern\" and Genubi is Arabic for \"south\".",
+          "url": "https://en.wikipedia.org/wiki/Epsilon_Leonis"
+        }
+      },
+      "preferred": "en"
+    },
+    "rasalas": {
+      "id": "rasalas",
+      "nameLatin": "Rasalas",
+      "pages": {
+        "en": {
+          "title": "Mu Leonis",
+          "extract": "Mu Leonis, also named Rasalas, is a star in the equatorial-northern constellation of Leo. The apparent visual magnitude of this star is 3.88, which is bright enough to be seen with the naked eye. Based upon an annual parallax shift of 0.02628 arc seconds as measured by the Hipparcos satellite, this system is 124 light-years from the Sun. In 2014, an exoplanet was discovered to be orbiting the star.",
+          "url": "https://en.wikipedia.org/wiki/Mu_Leonis"
+        }
+      },
+      "preferred": "en"
+    },
+    "rasalgethi": {
+      "id": "rasalgethi",
+      "nameLatin": "Rasalgethi",
+      "pages": {
+        "en": {
+          "title": "Alpha Herculis",
+          "extract": "Alpha Herculis, also designated Rasalgethi and 64 Herculis, is a multiple star system in the constellation of Hercules. Appearing as a single point of light to the naked eye, it is resolvable into a number of components through a telescope. It has a combined apparent magnitude of 3.08, although the brightest component is variable in brightness. Based on parallax measurements obtained during the Gaia mission, it is approximately 329 light-years (101 parsecs) distant from the Sun. Five degrees east-south-east of Rasalgethi lies Rasalhague, the brightest star in Ophiuchus. These stars may be among the closest-lying pair of alpha stars in the entire sky. Despite the star designated as \"alpha\", it is actually the 5th brightest star in Hercules.",
+          "url": "https://en.wikipedia.org/wiki/Alpha_Herculis"
+        }
+      },
+      "preferred": "en"
+    },
+    "rasalhague": {
+      "id": "rasalhague",
+      "nameLatin": "Rasalhague",
+      "pages": {
+        "tr": {
+          "title": "Alfa Ophiuchi",
+          "extract": "Alfa Ophiuchi veya Res'ülhavva, Yılancı takımyıldızında bulunan bir ikili yıldızdır. Dünyadan 48.6 ışık yılı uzaklıkta yer almakta olup Yılancı takımyıldızının en parlak yıldızıdır.",
+          "url": "https://tr.wikipedia.org/wiki/Alfa_Ophiuchi"
+        },
+        "en": {
+          "title": "Alpha Ophiuchi",
+          "extract": "Alpha Ophiuchi, also named Rasalhague, is a binary star and the brightest star in the constellation of Ophiuchus. Five degrees west-north-west of Rasalhague lies Rasalgethi, one of the brightest stars in the nearby constellation Hercules.",
+          "url": "https://en.wikipedia.org/wiki/Alpha_Ophiuchi"
+        }
+      },
+      "preferred": "tr"
+    },
+    "rastaban": {
+      "id": "rastaban",
+      "nameLatin": "Rastaban",
+      "pages": {
+        "en": {
+          "title": "Beta Draconis",
+          "extract": "Beta Draconis is a binary star system and the third-brightest star in the northern circumpolar constellation of Draco. Its name is a Bayer designation that is Latinized from β Draconis and abbreviated Beta Dra or β Dra. The two components are designated Beta Draconis A and B respectively. With a combined apparent visual magnitude of 2.79, it is bright enough to be easily seen with the naked eye. Based upon parallax measurements from the Hipparcos astrometry satellite, it lies at a distance of about 380 light-years from the Sun. The system is drifting closer with a radial velocity of −21 km/s.",
+          "url": "https://en.wikipedia.org/wiki/Beta_Draconis"
+        }
+      },
+      "preferred": "en"
+    },
+    "rigel-kentaurus": {
+      "id": "rigel-kentaurus",
+      "nameLatin": "Rigel Kentaurus",
+      "pages": {
+        "tr": {
+          "title": "Alfa Centauri",
+          "extract": "Alfa Centauri, Erboğa takımyıldızının güneyinde bulunan bir yıldız sistemidir. Sistem üç yıldızdan oluşur: Rigil Kentaurus, Toliman (B) ve Proxima Centauri (C). Proxima Centauri, 4,2465 ışık yılı uzaklığıyla aynı zamanda Güneş'e en yakın yıldızdır.",
+          "url": "https://tr.wikipedia.org/wiki/Alfa_Centauri"
+        },
+        "en": {
+          "title": "Alpha Centauri",
+          "extract": "Alpha Centauri is a star system in the southern constellation of Centaurus. It consists of three stars: Rigil Kentaurus, Toliman, and Proxima Centauri. Proxima Centauri is the closest star to the Sun at 4.2465 light-years (ly), which is 1.3020 parsecs (pc), while Alpha Centauri A and B are the nearest stars visible to the naked eye.",
+          "url": "https://en.wikipedia.org/wiki/Alpha_Centauri"
+        }
+      },
+      "preferred": "tr"
+    },
+    "rukbat": {
+      "id": "rukbat",
+      "nameLatin": "Rukbat",
+      "pages": {
+        "en": {
+          "title": "Alpha Sagittarii",
+          "extract": "Alpha Sagittarii, also named Rukbat, is a star in the constellation of Sagittarius.",
+          "url": "https://en.wikipedia.org/wiki/Alpha_Sagittarii"
+        }
+      },
+      "preferred": "en"
+    },
+    "sabik": {
+      "id": "sabik",
+      "nameLatin": "Sabik",
+      "pages": {
+        "tr": {
+          "title": "Eta Ophiuchi",
+          "extract": "Eta Ophiuchi, Yılancı takımyıldızında yer alan ikili yıldız sistemidir. Hipparcos görevi sırasında yapılan paralaks ölçümlerine göre, Güneş'ten yaklaşık 88 ışık yılı uzaklıktadır.",
+          "url": "https://tr.wikipedia.org/wiki/Eta_Ophiuchi"
+        },
+        "en": {
+          "title": "Eta Ophiuchi",
+          "extract": "Eta Ophiuchi is a binary star in the constellation of Ophiuchus. Its name is a Bayer designation that is Latinized from η Ophiuchi, and abbreviated Eta Oph or η Oph. With a combined apparent magnitude of +2.43, it is the second-brightest of the constellation and one of the brightest stars in the night sky. Based on parallax measurements taken during the Hipparcos mission, it is approximately 88 light-years away.",
+          "url": "https://en.wikipedia.org/wiki/Eta_Ophiuchi"
+        }
+      },
+      "preferred": "tr"
+    },
+    "sadalmelik": {
+      "id": "sadalmelik",
+      "nameLatin": "Sadalmelik",
+      "pages": {
+        "en": {
+          "title": "Alpha Aquarii",
+          "extract": "Alpha Aquarii is a yellow supergiant star in the constellation of Aquarius. Its identifier is a Bayer designation that is Latinized from α Aquarii, and is abbreviated Alf Aqr or α Aqr, respectively. This star has the official name Sadalmelik, pronounced. At an apparent visual magnitude of 2.94, it is the second-brightest star in Aquarius, just marginally fainter than Beta Aquarii. Based upon parallax measurements made by the Gaia spacecraft, it is located at a distance of roughly 690 light-years. It is drifting further away from the Sun with a radial velocity of 7.5 km/s.",
+          "url": "https://en.wikipedia.org/wiki/Alpha_Aquarii"
+        }
+      },
+      "preferred": "en"
+    },
+    "sadalsuud": {
+      "id": "sadalsuud",
+      "nameLatin": "Sadalsuud",
+      "pages": {
+        "tr": {
+          "title": "Beta Aquarii",
+          "extract": "Beta Aquarii, Kova takımyıldızında bulunan tekli bir sarı süperdev yıldızdır. Resmi adı Sadalsuud ve Bayer adı olan β Aquarii, kısaltılmış Beta Aqr veya β Aqr'dır. Hipparcos görevi sırasında elde edilen paralaks ölçümlerine göre bu bileşen Güneş'ten yaklaşık 540 ışıkyılı uzaklıkta yer almaktadır. 6,5 km/s'lik radyal hız ile Güneşten daha da uzaklaşmaktadır. Yıldız, IAU radyal hız standardı olarak kullanılmaktadır.",
+          "url": "https://tr.wikipedia.org/wiki/Beta_Aquarii"
+        },
+        "en": {
+          "title": "Beta Aquarii",
+          "extract": "Beta Aquarii is a single yellow supergiant star in the constellation of Aquarius. It has the official name Sadalsuud and the Bayer designation β Aquarii, abbreviated Beta Aqr or β Aqr. Based upon parallax measurements obtained during the Hipparcos mission, this component is located at a distance of approximately 540 light years (165 parsecs) from the Sun. It is drifting further away with a radial velocity of 6.5 km/s. The star serves as an IAU radial velocity standard.",
+          "url": "https://en.wikipedia.org/wiki/Beta_Aquarii"
+        }
+      },
+      "preferred": "tr"
+    },
+    "sadr": {
+      "id": "sadr",
+      "nameLatin": "Sadr",
+      "pages": {
+        "en": {
+          "title": "Gamma Cygni",
+          "extract": "Gamma Cygni is a star in the northern constellation of Cygnus, forming the intersection of an asterism of five stars called the Northern Cross. It is officially named Sadr ; Gamma Cygni is its Bayer designation. Based upon parallax measurements obtained during the Hipparcos mission, it is approximately 1,800 light-years (560 parsecs) from the Sun.",
+          "url": "https://en.wikipedia.org/wiki/Gamma_Cygni"
+        },
+        "tr": {
+          "title": "Gama Cygni",
+          "extract": "Gama Cygni, kuzey takımyıldızı Kuğu'da yer alan ve Kuzey haçı olarak adlandırılan beş yıldızdan oluşan bir asterizmin kesişim noktasını oluşturan bir yıldızdır. Hipparcos görevi sırasında elde edilen paralaks ölçümlerine göre Güneş'ten yaklaşık olarak 1.800 ışık yılı uzaklıkta bulunur.",
+          "url": "https://tr.wikipedia.org/wiki/Gama_Cygni"
+        }
+      },
+      "preferred": "tr"
+    },
+    "saiph": {
+      "id": "saiph",
+      "nameLatin": "Saiph",
+      "pages": {
+        "en": {
+          "title": "Saiph",
+          "extract": "Saiph, designation Kappa Orionis and 53 Orionis, is a blue supergiant star and the sixth-brightest star in the constellation of Orion. Of the four bright stars that compose Orion's main quadrangle, it is the star at the south-eastern corner. A northern-hemisphere observer facing south would see it at the lower left of Orion, and a southern-hemisphere observer facing north would see it at the upper right. Parallax measurements yield an estimated distance of 650 light-years from the Sun. It is smaller, less luminous but hotter at its surface than Rigel with an apparent visual magnitude of 2.1. The luminosity of this star changes slightly, varying by 0.04 magnitudes.",
+          "url": "https://en.wikipedia.org/wiki/Saiph"
+        }
+      },
+      "preferred": "en"
+    },
+    "sargas": {
+      "id": "sargas",
+      "nameLatin": "Sargas",
+      "pages": {
+        "en": {
+          "title": "Theta Scorpii",
+          "extract": "Theta Scorpii is a binary star in the southern zodiac constellation of Scorpius. The apparent visual magnitude of this star is +1.87, making it readily visible to the naked eye and one of the brightest stars in the night sky. It is sufficiently near that the distance can be measured directly using the parallax technique and such measurements obtained during the Hipparcos mission yield an estimate of approximately 329 light-years from the Sun.",
+          "url": "https://en.wikipedia.org/wiki/Theta_Scorpii"
+        }
+      },
+      "preferred": "en"
+    },
+    "scheat": {
+      "id": "scheat",
+      "nameLatin": "Scheat",
+      "pages": {
+        "en": {
+          "title": "Beta Pegasi",
+          "extract": "Beta Pegasi, formally named Scheat, is a red giant star and the second-brightest star in the constellation of Pegasus. It forms the upper right corner of the Great Square of Pegasus, a prominent rectangular asterism.",
+          "url": "https://en.wikipedia.org/wiki/Beta_Pegasi"
+        }
+      },
+      "preferred": "en"
+    },
+    "schedar": {
+      "id": "schedar",
+      "nameLatin": "Schedar",
+      "pages": {
+        "en": {
+          "title": "Alpha Cassiopeiae",
+          "extract": "Alpha Cassiopeiae is a star in the northern constellation of Cassiopeia. It has the proper name Schedar, pronounced ); Alpha Cassiopeiae is its Bayer designation, which is Latinized from α Cassiopeiae and abbreviated Alpha Cas or α Cas. Though listed as the \"alpha star\" by Johann Bayer, α Cas's visual brightness closely matches the 'beta' (β) star in the constellation and it may appear marginally brighter or dimmer, depending on which passband is used. However, recent calculations from NASA's WISE telescope confirm that α Cas is the brightest in Cassiopeia, with an apparent magnitude of 2.240. Its absolute magnitude is 18 times greater than β Cas, and it is located over four times farther away from the Sun.",
+          "url": "https://en.wikipedia.org/wiki/Alpha_Cassiopeiae"
+        }
+      },
+      "preferred": "en"
+    },
+    "seginus": {
+      "id": "seginus",
+      "nameLatin": "Seginus",
+      "pages": {
+        "tr": {
+          "title": "Gama Boötis",
+          "extract": "Gama Boötis, Çoban takımyıldızı yönünde yaklaşık olarak 85 ışık yılı uzaklıkta bulunan ve çoklu yıldız sisteminin birincil bileşeni olan A-tipi beyaz bir dev yıldızdır.",
+          "url": "https://tr.wikipedia.org/wiki/Gama_Bo%C3%B6tis"
+        },
+        "en": {
+          "title": "Gamma Boötis",
+          "extract": "Gamma Boötis is a binary star system in the northern constellation of Boötes the herdsman, forming the left shoulder of this asterism. Its name is a Bayer designation that is Latinised from γ Boötis, and abbreviated Gamma Boo or γ Boo. The primary component has the proper name Seginus, pronounced, the traditional name of the Gamma Bootis system. It has a white hue and is visible to the naked eye with a typical apparent visual magnitude of +3.03. Based on parallax measurements, it is located at a distance of 86 light-years, but is drifting closer to the Sun with a radial velocity of −32 km/s.",
+          "url": "https://en.wikipedia.org/wiki/Gamma_Bo%C3%B6tis"
+        }
+      },
+      "preferred": "tr"
+    },
+    "shaula": {
+      "id": "shaula",
+      "nameLatin": "Shaula",
+      "pages": {
+        "en": {
+          "title": "Lambda Scorpii",
+          "extract": "Lambda Scorpii is a triple star system and the second-brightest object in the constellation of Scorpius. It is formally named Shaula; Lambda Scorpii is its Bayer designation, which is Latinised from λ Scorpii and abbreviated Lambda Sco or λ Sco. With an apparent visual magnitude of 1.63, it is one of the brightest stars in the night sky.",
+          "url": "https://en.wikipedia.org/wiki/Lambda_Scorpii"
+        }
+      },
+      "preferred": "en"
+    },
+    "sheliak": {
+      "id": "sheliak",
+      "nameLatin": "Sheliak",
+      "pages": {
+        "en": {
+          "title": "Beta Lyrae",
+          "extract": "Beta Lyrae, officially named Sheliak, the traditional name of the system, is a multiple star system in the constellation of Lyra. Based on parallax measurements obtained during the Hipparcos mission, it is approximately 960 light-years distant from the Sun.",
+          "url": "https://en.wikipedia.org/wiki/Beta_Lyrae"
+        }
+      },
+      "preferred": "en"
+    },
+    "sheratan": {
+      "id": "sheratan",
+      "nameLatin": "Sheratan",
+      "pages": {
+        "en": {
+          "title": "Beta Arietis",
+          "extract": "Beta Arietis is a binary star system in the constellation of Aries, marking the ram's second horn. Its identifier is a Bayer designation that is Latinized from β Arietis, and abbreviated Beta Ari or β Ari. It has the official name Sheratan, pronounced. This system is visible to the naked eye as a point of light with a combined apparent visual magnitude of 2.65, making this the second-brightest star in the constellation. Located at a distance of 58.4 light-years (17.9 pc), the pair orbit each other with a period of 107 days.",
+          "url": "https://en.wikipedia.org/wiki/Beta_Arietis"
+        }
+      },
+      "preferred": "en"
+    },
+    "skat": {
+      "id": "skat",
+      "nameLatin": "Skat",
+      "pages": {
+        "en": {
+          "title": "Delta Aquarii",
+          "extract": "Delta Aquarii is a binary star system in the constellation of Aquarius. Its identifier is a Bayer designation that is Latinized from δ Aquarii, and abbreviated Delta Aqr or δ Aqr, respectively. This system has the official name Skat, pronounced. It is the third-brightest star in Aquarius with an apparent visual magnitude of 3.3, and is readily visible to the naked eye at night. The distance to this system is about 113 light-years based upon parallax measurements. It is drifting further away from the Sun with a radial velocity of +17 km/s.",
+          "url": "https://en.wikipedia.org/wiki/Delta_Aquarii"
+        },
+        "tr": {
+          "title": "Delta Aquarii",
+          "extract": "Delta Aquarii, Kova takımyıldızında yer alan ikili yıldız sistemidir. Yıldızın bu adı, Bayer belirtmesi olan δ Aquarii'nin romanizasyonuyla elde edilir ve sırasıyla Delta Aqr veya δ Aqr olarak kısaltılır. Sistemin resmi adı Skat'tır. Görünür görsel büyüklüğü 3,3 kadir olan yıldız, Kova takımyıldızının en parlak üçüncü yıldızıdır ve geceleri çıplak gözle rahatlıkla görülebilir. Paralaks ölçümlerine dayanılarak yapılan hesaplamalara göre, sistemin uzaklığı yaklaşık 113 ışık yılıdır ve saniyede +17 kilometrelik bir radyal hızla Güneş'ten uzaklaşmaktadır.",
+          "url": "https://tr.wikipedia.org/wiki/Delta_Aquarii"
+        }
+      },
+      "preferred": "tr"
+    },
+    "suhail": {
+      "id": "suhail",
+      "nameLatin": "Suhail",
+      "pages": {
+        "en": {
+          "title": "Lambda Velorum",
+          "extract": "Lambda Velorum, officially named Suhail, is a star in the southern constellation of Vela. With a mean apparent visual magnitude of 2.21, this is the third-brightest star in the constellation and one of the brighter stars in the sky. The distance to this star can be measured directly using the parallax technique, yielding an estimated 545 light-years from the Sun.",
+          "url": "https://en.wikipedia.org/wiki/Lambda_Velorum"
+        }
+      },
+      "preferred": "en"
+    },
+    "sulaphat": {
+      "id": "sulaphat",
+      "nameLatin": "Sulaphat",
+      "pages": {
+        "en": {
+          "title": "Gamma Lyrae",
+          "extract": "Gamma Lyrae, Latinised from γ Lyrae, and formally named Sulafat, is the second-brightest star in the northern constellation of Lyra. With an apparent visual magnitude of 3.3, it is readily visible to the naked eye. Parallax measurements yield an estimated distance of 620 light-years from the Sun. At that distance, the visual magnitude of the star is diminished by an extinction factor of 0.12±0.03 due to interstellar dust.",
+          "url": "https://en.wikipedia.org/wiki/Gamma_Lyrae"
+        }
+      },
+      "preferred": "en"
+    },
+    "tarazed": {
+      "id": "tarazed",
+      "nameLatin": "Tarazed",
+      "pages": {
+        "en": {
+          "title": "Gamma Aquilae",
+          "extract": "Gamma Aquilae is a star in the constellation of Aquila. Its Bayer designation is Latinized from γ Aquilae, and abbreviated Gamma Aql or γ Aql. The star has the proper name Tarazed, pronounced. It has an apparent visual magnitude of 2.712, making it readily visible to the naked eye at night. Parallax measurements place it at a distance of 395 light-years from the Sun. The star is drifting closer to the Sun with a radial velocity of −2.8 km/s.",
+          "url": "https://en.wikipedia.org/wiki/Gamma_Aquilae"
+        }
+      },
+      "preferred": "en"
+    },
+    "terebellum": {
+      "id": "terebellum",
+      "nameLatin": "Terebellum",
+      "pages": {
+        "en": {
+          "title": "Omega Sagittarii",
+          "extract": "Omega Sagittarii, which is Latinized from ω Sagittarii, is a binary star system in the constellation of Sagittarius, near the eastern constellation border with Capricornus. It is formally named Terebellum. This system has a yellow hue and is faintly visible to the naked eye with an apparent visual magnitude of 4.70. It is located at a distance of 76 light years away from the Sun based on parallax, and is drifting closer with a radial velocity of −16 km/s. The position of this star near the ecliptic means it is subject to lunar occultations.",
+          "url": "https://en.wikipedia.org/wiki/Omega_Sagittarii"
+        }
+      },
+      "preferred": "en"
+    },
+    "thuban": {
+      "id": "thuban",
+      "nameLatin": "Thuban",
+      "pages": {
+        "en": {
+          "title": "Thuban",
+          "extract": "Thuban is a binary star system in the northern constellation of Draco. It has the Bayer designation Alpha Draconis or α Draconis. A relatively inconspicuous star in the night sky of the Northern Hemisphere, it is historically significant as having been the north pole star from the 4th to 2nd millennium BC.",
+          "url": "https://en.wikipedia.org/wiki/Thuban"
+        },
+        "tr": {
+          "title": "Thuban",
+          "extract": "Thuban ile Bayer ataması Alpha Draconis veya α Draconis, Draco'nun kuzey takımyıldızında bulunan bir ikili yıldız sistemidir. Kuzey Yarımküre'nin gece gökyüzünde nispeten göze çarpmayan bir yıldız, MÖ 4. ila 2. binyıl arasında kuzey kutbu yıldızı olması nedeniyle tarihsel olarak önemlidir.",
+          "url": "https://tr.wikipedia.org/wiki/Thuban"
+        }
+      },
+      "preferred": "tr"
+    },
+    "unukalhai": {
+      "id": "unukalhai",
+      "nameLatin": "Unukalhai",
+      "pages": {
+        "tr": {
+          "title": "Alfa Serpentis",
+          "extract": "Alfa Serpentis, ekvatoral takımyıldız Yılan'ın başında bulunan üçlü yıldız sistemidir. 2,6 kadir görünür görsel büyüklüğüyle, takımyıldızındaki en parlak yıldızdır ve Dünya'nın büyük bir kısmından çıplak gözle görülebilir. Paralaks ölçümleri, Güneş'ten yaklaşık 74 ışık yılı uzaklıkta olduğunu göstermektedir.",
+          "url": "https://tr.wikipedia.org/wiki/Alfa_Serpentis"
+        },
+        "en": {
+          "title": "Alpha Serpentis",
+          "extract": "Alpha Serpentis or α Serpentis, formally named Unukalhai, is a star in the head of the equatorial constellation of Serpens. With an apparent visual magnitude of 2.6, this star is the brightest in the constellation and it can be viewed with the naked eye from most of the Earth. Parallax measurements yield an estimated distance of about 74 light-years from the Sun.",
+          "url": "https://en.wikipedia.org/wiki/Alpha_Serpentis"
+        }
+      },
+      "preferred": "tr"
+    },
+    "vindemiatrix": {
+      "id": "vindemiatrix",
+      "nameLatin": "Vindemiatrix",
+      "pages": {
+        "en": {
+          "title": "Epsilon Virginis",
+          "extract": "Epsilon Virginis, formally named Vindemiatrix, is a star in the zodiac constellation of Virgo. The apparent visual magnitude of this star is +2.8, making it the third-brightest member of Virgo. Based upon parallax measurements made by the Hipparcos spacecraft, Vindemiatrix lies at a distance of about 110 light-years from the Sun, give or take half a light-year.",
+          "url": "https://en.wikipedia.org/wiki/Epsilon_Virginis"
+        }
+      },
+      "preferred": "en"
+    },
+    "wasat": {
+      "id": "wasat",
+      "nameLatin": "Wasat",
+      "pages": {
+        "tr": {
+          "title": "Wasat",
+          "extract": "Delta Geminorum Gemini Takımyıldızı'nda bir yıldızdır. Yıldız ayrıca geleneksel olarak Wasat adına sahiptir.",
+          "url": "https://tr.wikipedia.org/wiki/Wasat"
+        }
+      },
+      "preferred": "tr"
+    },
+    "wezen": {
+      "id": "wezen",
+      "nameLatin": "Wezen",
+      "pages": {
+        "tr": {
+          "title": "Wezen",
+          "extract": "Delta Canis Majoris diğer geleneksel adı \n'Wezen veya \nWesen Büyük Köpek takımyıldızında bulunan bir yıldızdır. Geleneksel adı Arapçadan gelen وزن wazn, ağırlık anlamındadır. Dünyadan yaklaşık 1790 ışık yılı uzaklıktadır.",
+          "url": "https://tr.wikipedia.org/wiki/Wezen"
+        },
+        "en": {
+          "title": "Delta Canis Majoris",
+          "extract": "Delta Canis Majoris is a supergiant star in the constellation of Canis Major. It is formally named Wezen ; Delta Canis Majoris is its Bayer designation. At an apparent magnitude of +1.83, it is the third-brightest star in the constellation. Based on parallax measurements, it is located at a distance of approximately 1,600 light years. Since 1943, the spectrum of this star has served as one of the stable anchor points by which other stars are classified.",
+          "url": "https://en.wikipedia.org/wiki/Delta_Canis_Majoris"
+        }
+      },
+      "preferred": "tr"
+    },
+    "yed-posterior": {
+      "id": "yed-posterior",
+      "nameLatin": "Yed Posterior",
+      "pages": {
+        "en": {
+          "title": "Epsilon Ophiuchi",
+          "extract": "Epsilon Ophiuchi or ε Ophiuchi, formally named Yed Posterior, is a red giant star in the constellation of Ophiuchus. Located less than five degrees south of the celestial equator in the eastern part of the constellation, it forms a naked eye optical double with Delta Ophiuchi. With an apparent visual magnitude of 3.220, the star can be seen with the naked eye from most of the Earth under suitably dark skies. Parallax measurements yield an estimated distance of 106.4 light-years from the Sun.",
+          "url": "https://en.wikipedia.org/wiki/Epsilon_Ophiuchi"
+        }
+      },
+      "preferred": "en"
+    },
+    "yed-prior": {
+      "id": "yed-prior",
+      "nameLatin": "Yed Prior",
+      "pages": {
+        "en": {
+          "title": "Delta Ophiuchi",
+          "extract": "Delta Ophiuchi, formally named Yed Prior, is a star in the constellation of Ophiuchus. It forms a naked-eye optical double with Epsilon Ophiuchi. The apparent visual magnitude is 2.75, making this a third-magnitude star and the fourth-brightest in the constellation. Parallax measurements from the Hipparcos spacecraft yield a distance estimate of approximately 171 light-years from the Sun, while Epsilon Ophiuchi is approximately 108 light-years away.",
+          "url": "https://en.wikipedia.org/wiki/Delta_Ophiuchi"
+        }
+      },
+      "preferred": "en"
+    },
+    "zaniah": {
+      "id": "zaniah",
+      "nameLatin": "Zaniah",
+      "pages": {
+        "en": {
+          "title": "Eta Virginis",
+          "extract": "Eta Virginis is a triple star system in the zodiac constellation of Virgo. From parallax measurements, it is about 246 light-years from the Sun. It has a combined apparent visual magnitude of 3.89, bright enough to be seen with the naked eye in dark skies.",
+          "url": "https://en.wikipedia.org/wiki/Eta_Virginis"
+        }
+      },
+      "preferred": "en"
+    },
+    "zaurak": {
+      "id": "zaurak",
+      "nameLatin": "Zaurak",
+      "pages": {
+        "en": {
+          "title": "Gamma Eridani",
+          "extract": "Gamma Eridani, formally named Zaurak, is a variable star in the constellation of Eridanus. It is visible to the naked eye with an apparent visual magnitude that varies around 2.9, and lies at a distance of about 203 light years from the Sun, as determined by the Hipparcos astrometry satellite.",
+          "url": "https://en.wikipedia.org/wiki/Gamma_Eridani"
+        }
+      },
+      "preferred": "en"
+    },
+    "zavijava": {
+      "id": "zavijava",
+      "nameLatin": "Zavijava",
+      "pages": {
+        "en": {
+          "title": "Beta Virginis",
+          "extract": "Beta Virginis, a name Latinised from β Virginis, is a star in the equatorial constellation of Virgo. It has the proper name Zavijava, and, despite its designation 'beta', is the fifth-brightest star in Virgo with an apparent visual magnitude of 3.604. The distance to this star is around 35.7 light-years based on parallax; it is drifting further away with a radial velocity of +4.1 km/s. It is 0.69 of a degree north of the ecliptic, so it can be occulted by the Moon and (rarely) by planets. The next planetary occultation of Beta Virginis will take place on 9 November 2210, by Venus; although an occultation by the same planet might be visible on 11 August 2069 from the South Pole.",
+          "url": "https://en.wikipedia.org/wiki/Beta_Virginis"
+        }
+      },
+      "preferred": "en"
+    },
+    "zosma": {
+      "id": "zosma",
+      "nameLatin": "Zosma",
+      "pages": {
+        "en": {
+          "title": "Delta Leonis",
+          "extract": "Delta Leonis, also named Zosma, is a star in the zodiac constellation of Leo. Based upon parallax measurements, it lies at a distance of about 58.4 light-years from the Sun.",
+          "url": "https://en.wikipedia.org/wiki/Delta_Leonis"
+        }
+      },
+      "preferred": "en"
+    },
+    "zuben-elakrab": {
+      "id": "zuben-elakrab",
+      "nameLatin": "Zuben Elakrab",
+      "pages": {
+        "en": {
+          "title": "Gamma Librae",
+          "extract": "Gamma Librae is a suspected binary star system in the constellation of Libra. It is visible to the naked eye, having an apparent visual magnitude of +3.91. Based upon an annual parallax shift of 19.99 mas as seen from Earth, it lies at a distance of 163 light years.",
+          "url": "https://en.wikipedia.org/wiki/Gamma_Librae"
+        }
+      },
+      "preferred": "en"
+    },
+    "zubeneschamali": {
+      "id": "zubeneschamali",
+      "nameLatin": "Zubeneschamali",
+      "pages": {
+        "en": {
+          "title": "Beta Librae",
+          "extract": "Beta Librae is the brightest star in the zodiac constellation of Libra. It has the proper name Zubeneschamali, Beta Librae is its Bayer designation. From parallax measurements taken by the Hipparcos mission, its distance is measured to be 185 light-years.",
+          "url": "https://en.wikipedia.org/wiki/Beta_Librae"
+        }
+      },
+      "preferred": "en"
+    }
+  }
+}

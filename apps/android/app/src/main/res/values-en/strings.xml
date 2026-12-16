@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Fixed Stars</string>
+    <string name="app_name">Cosmographic Fixed Star Cards</string>
     <string name="language_system">System language</string>
     <string name="language_turkish">Türkçe</string>
     <string name="language_english">English</string>
@@ -8,13 +8,13 @@
     <string name="back_home">← Home</string>
     <string name="back">← Back</string>
     <string name="settings">Settings</string>
-    <string name="about">About Fixed Stars</string>
+    <string name="about">About Cosmographic Fixed Star Cards</string>
     <string name="help_howto">Help / How to use</string>
     <string name="catalog_search">Catalog / search</string>
     <string name="favorites_learned">Favorites / Learned</string>
     <string name="learning_list">My learning list</string>
     <string name="learning_list_hint">Saved on device; daily cards and catalog follow this choice.</string>
-    <string name="version_offline">Version 2 · offline learning</string>
+    <string name="version_offline">Version 3.4 · Cosmographic Fixed Star Cards</string>
     <string name="daily_section">1 · Daily learning card</string>
     <string name="daily_hint">Today’s learning cards — deterministic from local date + selected list. No transit activity claim.</string>
     <string name="daily_badge">Today’s learning card</string>
@@ -29,6 +29,7 @@
     <string name="no_transit">No live transit provider. This area is not filled with sample data.</string>
     <string name="no_daily_cards">No suitable learning card for today in this list, or source still pending.</string>
     <string name="records_count">%1$d records</string>
+    <string name="records_count_named">%1$s · %2$d records</string>
     <string name="sort_by_name">Sort by name</string>
     <string name="search_label">Search</string>
     <string name="all">All</string>
@@ -67,7 +68,7 @@
     <string name="tradition_label">Tradition/school: %1$s</string>
     <string name="unverified">unverified</string>
     <string name="symbol_unverified">Symbol: unverified (not invented)</string>
-    <string name="short_intro">Short introduction</string>
+    <string name="short_intro">Effects / placement (traditional–symbolic)</string>
     <string name="interp_note">Interpretation note</string>
     <string name="interp_symbolic">Interpretations are traditional/symbolic; not scientific claims.</string>
     <string name="interp_diff">Interpretation differences</string>
@@ -124,4 +125,64 @@
     <string name="nak_secondary">Nakshatra #%1$d · lunar mansion (not a fixed star)</string>
     <string name="list_awaiting">This list’s primary source is not verified yet.</string>
     <string name="list_partial">This list is only partially ready.</string>
+
+    <string name="element_fire">Fire</string>
+    <string name="element_earth">Earth</string>
+    <string name="element_air">Air</string>
+    <string name="element_water">Water</string>
+    <string name="swipe_hint">Swipe ←→ stars · ↑↓ signs · Random: ←→ cards, tap for details</string>
+    <string name="unplaced_sign">Unplaced</string>
+    <string name="card_basic_info">Basics</string>
+    <string name="sigil_label">Sigil / nature</string>
+
+    <string name="tap_for_details">Tap for details</string>
+    <string name="open_details">Details</string>
+    <string name="back_to_card">← Card</string>
+    <string name="random_tap_hint">Tap opens details · Swipe ←→ for random cards</string>
+    <string name="swipe_hint_short">←→ stars · ↑↓ signs</string>
+
+    <string name="coach_title">Card gestures</string>
+    <string name="coach_swipe_horizontal">Swipe left/right for previous/next star.</string>
+    <string name="coach_swipe_vertical">Swipe up/down to jump by zodiac sign.</string>
+    <string name="coach_tap_details">Tap the card to open full details.</string>
+    <string name="coach_random">Random mode: swipe left/right for cards; tap opens details. Return to sequential from the mode control.</string>
+    <string name="coach_buttons">Prev/Next buttons and TalkBack actions work without swiping.</string>
+    <string name="coach_reopen_hint">Reopen anytime from Settings → Card gestures.</string>
+    <string name="coach_got_it">Got it</string>
+    <string name="show_gesture_coach">Show card gesture guide</string>
+    <string name="position_indicator">%1$d / %2$d</string>
+    <string name="sign_progress">%1$s · %2$d / %3$d in sign</string>
+    <string name="prev_star">Previous</string>
+    <string name="next_star">Next</string>
+    <string name="jump_sign">Jump to sign</string>
+    <string name="filter_all">All</string>
+    <string name="filter_favorites">Favorites</string>
+    <string name="filter_learned">Learned</string>
+    <string name="filter_empty">No cards in this filter.</string>
+    <string name="cd_card_face">Star card for %1$s. Double tap for details.</string>
+    <string name="cd_prev">Go to previous star</string>
+    <string name="cd_next">Go to next star</string>
+    <string name="cd_favorite">Toggle favorite</string>
+    <string name="cd_learned">Toggle learned</string>
+    <string name="cd_open_details">Open details</string>
+    <string name="cd_sign_jump">Jump to zodiac sign</string>
+    <string name="resume_last_card">Continue last card</string>
+    <string name="unplaced_section">Unplaced</string>
+
+
+    <string name="browse_cards">Browse cards</string>
+    <string name="browse_cards_hint">Starts on the first Aries placement in order. Resume last card is optional.</string>
+    <string name="mode_random">Random</string>
+    <string name="mode_sequential">Sequential</string>
+    <string name="random_progress_hint">Random trail · swipe ←→ · tap for details</string>
+    <string name="swipe_hint_random">←→ random · tap details</string>
+    <string name="explore_signs_hint">Aries through Pisces.</string>
+    <string name="about_short_title">About</string>
+    <string name="about_fallback">Cosmographic Fixed Star Cards — offline fixed-star learning cards.</string>
+    <string name="about_github">Indigo AI Tech on GitHub</string>
+    <string name="buy_coffee">Buy me a coffee</string>
+    <string name="wikipedia_section">Wikipedia</string>
+    <string name="wikipedia_source">Source: Wikipedia — %1$s</string>
+
+    <string name="cd_random_toggle">Toggle random mode</string>
 </resources>

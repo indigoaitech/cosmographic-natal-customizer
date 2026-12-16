@@ -14,13 +14,16 @@ import androidx.compose.ui.unit.sp
 
 val SpaceBg = Color(0xFF070B18)
 val SpaceBgAlt = Color(0xFF0D1430)
-val NeonViolet = Color(0xFFA78BFA)
-val NeonCyan = Color(0xFF22D3EE)
-val NeonMint = Color(0xFF34D399)
+val NeonViolet = Color(0xFFC4B5FD) // lilac, less phosphor purple
+val NeonCyan = Color(0xFF38BDF8) // sky
+val NeonMint = Color(0xFF6EE7B7)
+val CosmoGold = Color(0xFFFCD34D) // brighter amber-gold
+val CosmoIndigo = Color(0xFF4338CA)
+val CosmoCoral = Color(0xFFFB7185)
 val CardSurface = Color(0xFF121A33)
-val CardStroke = Color(0x33A78BFA)
-val TextPrimary = Color(0xFFE8EEFF)
-val TextMuted = Color(0xFF9AA6C7)
+val CardStroke = Color(0x55FCD34D)
+val TextPrimary = Color(0xFFF4F7FF)
+val TextMuted = Color(0xFFB4C0DC)
 val WarningAmber = Color(0xFFFBBF24)
 
 private val ColorScheme = darkColorScheme(

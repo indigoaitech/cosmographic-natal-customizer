@@ -2,162 +2,526 @@ package com.sabityildizlar.app.ui.screens
 
 import android.content.Intent
 import android.net.Uri
+import android.view.HapticFeedbackConstants
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.sabityildizlar.app.R
 import com.sabityildizlar.app.domain.ContentType
 import com.sabityildizlar.app.domain.LearningItem
-import com.sabityildizlar.app.ui.components.StarMapCanvas
+import com.sabityildizlar.app.domain.LearningListDef
+import com.sabityildizlar.app.domain.ZodiacMath
+import com.sabityildizlar.app.domain.ZodiacSign
+import com.sabityildizlar.app.ui.components.CardBackground
+import com.sabityildizlar.app.ui.components.ConstellationBand
+import com.sabityildizlar.app.ui.components.CosmographicStarSeal
+import com.sabityildizlar.app.ui.components.OrnateCardFrame
+import com.sabityildizlar.app.ui.components.RandomPulseToggle
+import com.sabityildizlar.app.ui.components.ZodiacStyle
+import com.sabityildizlar.app.ui.theme.CosmoGold
 import com.sabityildizlar.app.ui.theme.NeonCyan
 import com.sabityildizlar.app.ui.theme.NeonMint
-import com.sabityildizlar.app.ui.theme.NeonViolet
-import com.sabityildizlar.app.ui.theme.SpaceBrush
 import com.sabityildizlar.app.ui.theme.TextMuted
 import com.sabityildizlar.app.ui.theme.TextPrimary
-import com.sabityildizlar.app.ui.theme.WarningAmber
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.launch
+import kotlin.math.abs
 
+/**
+ * Full-screen learning card — reference-model layout.
+ *
+ * Sequential: HorizontalPager owns ↔ (next/prev star in ordered deck).
+ * Vertical-only gesture detector owns ↕ (adjacent sign’s first card).
+ * Random: ↔ among random picks; ↕ disabled. Overscroll at history ends loads next/prev pick.
+ * Tap (clickable, no drag conflict) opens details.
+ */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun StarDetailScreen(
-    item: LearningItem?,
-    isFavorite: Boolean,
-    isLearned: Boolean,
-    isSpeaking: Boolean,
-    ttsMessage: String?,
-    onToggleFavorite: () -> Unit,
-    onToggleLearned: () -> Unit,
-    onListen: () -> Unit,
-    onStop: () -> Unit,
-    onAnotherRandom: (() -> Unit)? = null,
-    onBack: () -> Unit
+    deck: List<LearningItem>,
+    initialId: String?,
+    lists: List<LearningListDef>,
+    selectedListId: String,
+    randomMode: Boolean = false,
+    onSelectList: (String) -> Unit,
+    onPageChanged: (String) -> Unit,
+    onOpenDetails: (String) -> Unit,
+    onToggleRandom: () -> Unit,
+    /** Append next random pick without navigating (keeps ↔ working at history end). */
+    onRandomPrefetch: (() -> Unit)? = null,
+    onAbout: (() -> Unit)? = null
 ) {
+    val scope = rememberCoroutineScope()
+    val haptics = LocalHapticFeedback.current
+    val view = LocalView.current
     val context = LocalContext.current
-    Column(modifier = Modifier.fillMaxSize().background(SpaceBrush).padding(16.dp)) {
-        TextButton(onClick = { onStop(); onBack() }) { Text(stringResource(R.string.back), color = NeonCyan) }
-        if (item == null) {
-            InfoBanner(stringResource(R.string.item_missing))
-            return
+    val buyCoffeeUrl = stringResource(R.string.buy_coffee_url)
+
+    if (deck.isEmpty()) {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(Color(0xFF070B18))
+                .statusBarsPadding()
+                .padding(24.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(stringResource(R.string.filter_empty), color = TextMuted)
         }
-        Column(modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            if (!item.inCurrentList) {
-                InfoBanner(stringResource(R.string.not_in_list))
-            }
-            Text(item.nameTr, color = TextPrimary, style = androidx.compose.material3.MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
-            Text(item.nameAlt, color = NeonCyan)
-            Text(
-                when (item.contentType) {
-                    ContentType.fixed_star -> stringResource(R.string.content_fixed_star)
-                    ContentType.nakshatra -> stringResource(R.string.content_nakshatra)
-                    ContentType.comparative -> stringResource(R.string.content_comparative)
-                },
-                color = NeonMint
-            )
-            if (item.alternateNames.isNotEmpty()) Text("Alternatif adlar: ${item.alternateNames.joinToString(", ")}", color = TextMuted)
-            item.bayerFlamsteed?.let { Text("Bayer/Flamsteed: $it", color = TextMuted) }
-            Text(item.positionLabel, color = TextPrimary)
-            item.coordinateSystem?.let { Text("Koordinat sistemi: $it", color = TextMuted) }
-            item.secondaryLabel?.let { Text(it, color = TextMuted) }
-            item.coreReason?.let { Text("Çekirdek gerekçesi: $it", color = NeonViolet) }
-            Text(stringResource(R.string.tradition_label, item.tradition ?: stringResource(R.string.unverified)), color = NeonMint)
-            Text(
-                item.symbol?.let { "Symbol: $it" } ?: (item.symbolNote ?: stringResource(R.string.symbol_unverified)),
-                color = TextMuted
-            )
+        return
+    }
 
-            StarMapCanvas(item = item)
+    val startIndex = remember(deck, initialId) {
+        val idx = deck.indexOfFirst { it.id == initialId }
+        if (idx >= 0) idx else 0
+    }
+    val pagerState = rememberPagerState(initialPage = startIndex, pageCount = { deck.size })
 
-            DetailBlock(stringResource(R.string.short_intro), item.interpretation ?: stringResource(R.string.source_pending) + " / " + stringResource(R.string.unverified))
-            DetailBlock(
-                stringResource(R.string.interp_note),
-                listOfNotNull(item.interpretationNote, stringResource(R.string.interp_symbolic)).joinToString(" ")
-            )
-            item.interpretationDifferences?.let { DetailBlock(stringResource(R.string.interp_diff), it) }
-            if (item.contentType == ContentType.fixed_star) {
-                DetailBlock(stringResource(R.string.nature_label), item.natureText ?: stringResource(R.string.source_pending))
+    LaunchedEffect(pagerState) {
+        snapshotFlow { pagerState.currentPage }
+            .distinctUntilChanged()
+            .collect { page ->
+                deck.getOrNull(page)?.id?.let { onPageChanged(it) }
+                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
             }
-            if (item.keywords.isNotEmpty()) DetailBlock(stringResource(R.string.keywords), item.keywords.joinToString(" · "))
-            DetailBlock(stringResource(R.string.mythology), item.mythology ?: stringResource(R.string.unverified))
-            DetailBlock(
-                stringResource(R.string.sources),
-                if (item.sources.isEmpty()) stringResource(R.string.source_pending)
-                else item.sources.joinToString("\n") { src ->
-                    buildString {
-                        append("• ${src.title}")
-                        src.tradition?.let { append(" [$it]") }
-                        src.notes?.let { append(" — $it") }
-                        src.url?.let { append(" (dış bağlantı mevcut)") }
+    }
+
+    // Sync only when the caller forces a new id (list change / random toggle),
+    // not on every page-changed echo — that would fight the pager mid-swipe.
+    LaunchedEffect(initialId, deck.size, randomMode) {
+        val idx = deck.indexOfFirst { it.id == initialId }
+        if (idx >= 0 && abs(pagerState.currentPage - idx) > 0 && !pagerState.isScrollInProgress) {
+            pagerState.scrollToPage(idx)
+        }
+    }
+
+    // Random history stack: when user lands on (or starts at) the last page,
+    // append another pick so left/right swipe always has a next page.
+    // Back is just paging through prior history — no vertical jump in random.
+    LaunchedEffect(randomMode, pagerState.currentPage, deck.size) {
+        if (!randomMode) return@LaunchedEffect
+        if (pagerState.isScrollInProgress) return@LaunchedEffect
+        if (pagerState.currentPage >= deck.lastIndex) {
+            onRandomPrefetch?.invoke()
+        }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF05080F))
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(horizontal = 10.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            // Catalogs scroll; Karma leads. About + coffee sit at the strip end so they
+            // only appear after horizontal scroll and do not permanently steal top space.
+            val menuLists = remember(lists) {
+                val visible = lists.filter { it.id != "dar-bati" }
+                visible.filter { it.id == "karma" } + visible.filter { it.id != "karma" }
+            }
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                menuLists.forEach { list ->
+                    FilterChip(
+                        selected = list.id == selectedListId,
+                        onClick = { onSelectList(list.id) },
+                        label = {
+                            Text(list.shortLabel, style = MaterialTheme.typography.labelMedium)
+                        },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = CosmoGold.copy(alpha = 0.28f),
+                            labelColor = TextPrimary,
+                            selectedLabelColor = CosmoGold
+                        )
+                    )
+                }
+                if (onAbout != null) {
+                    TextButton(onClick = onAbout) {
+                        Text(
+                            stringResource(R.string.about_short_title),
+                            color = NeonCyan,
+                            style = MaterialTheme.typography.labelLarge
+                        )
                     }
                 }
-            )
-            DetailBlock(stringResource(R.string.data_confidence), item.dataConfidence)
-            Text(stringResource(R.string.verification_line, item.verificationStatus.toString(), item.lastUpdated ?: "—"), color = TextMuted)
-
-            val links = buildList {
-                addAll(item.externalLinks)
-                item.sources.mapNotNull { s ->
-                    s.url?.let { url -> com.sabityildizlar.app.domain.ExternalLink(s.title, url) }
-                }.forEach { add(it) }
-            }.distinctBy { it.url }
-            if (links.isNotEmpty()) {
-                Text(stringResource(R.string.more_info), color = NeonCyan)
-                Text(stringResource(R.string.external_links_offline), color = TextMuted)
-                links.forEach { link ->
-                    TextButton(onClick = {
-                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link.url)))
-                    }) { Text(link.label, color = NeonMint) }
-                }
-            }
-
-            ttsMessage?.let { Text(it, color = WarningAmber, modifier = Modifier.padding(top = 4.dp)) }
-
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = isLearned, onClick = onToggleLearned, label = { Text(if (isLearned) stringResource(R.string.mark_learned_done) else stringResource(R.string.mark_learned)) },
-                    colors = FilterChipDefaults.filterChipColors(selectedContainerColor = NeonMint.copy(alpha = 0.3f), labelColor = TextPrimary))
-                FilterChip(selected = isFavorite, onClick = onToggleFavorite, label = { Text(if (isFavorite) stringResource(R.string.favorite_done) else stringResource(R.string.favorite)) },
-                    colors = FilterChipDefaults.filterChipColors(selectedContainerColor = NeonViolet.copy(alpha = 0.3f), labelColor = TextPrimary))
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                Button(onClick = { if (isSpeaking) onStop() else onListen() }, modifier = Modifier.weight(1f),
-                    colors = ButtonDefaults.buttonColors(containerColor = NeonCyan.copy(alpha = 0.25f), contentColor = TextPrimary)) {
-                    Text(if (isSpeaking) stringResource(R.string.stop) else stringResource(R.string.listen))
-                }
-                if (onAnotherRandom != null) {
-                    Button(onClick = { onStop(); onAnotherRandom() }, modifier = Modifier.weight(1f),
-                        colors = ButtonDefaults.buttonColors(containerColor = NeonMint.copy(alpha = 0.25f), contentColor = TextPrimary)) {
-                        Text(stringResource(R.string.another_star))
+                TextButton(
+                    onClick = {
+                        runCatching {
+                            context.startActivity(
+                                Intent(Intent.ACTION_VIEW, Uri.parse(buyCoffeeUrl))
+                            )
+                        }
                     }
+                ) {
+                    Text(
+                        stringResource(R.string.buy_coffee),
+                        color = NeonMint,
+                        style = MaterialTheme.typography.labelLarge
+                    )
                 }
             }
-            Spacer(Modifier.height(24.dp))
+            RandomPulseToggle(
+                active = randomMode,
+                contentDescription = stringResource(R.string.cd_random_toggle),
+                onToggle = onToggleRandom,
+                modifier = Modifier.padding(start = 4.dp, end = 4.dp)
+            )
+        }
+
+        HorizontalPager(
+            state = pagerState,
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(horizontal = 10.dp, vertical = 4.dp),
+            key = { deck[it].id },
+            userScrollEnabled = true
+        ) { page ->
+            val item = deck[page]
+            val preload = listOfNotNull(
+                deck.getOrNull(page - 1)?.id,
+                deck.getOrNull(page + 1)?.id
+            )
+            ReferenceCardFace(
+                item = item,
+                cardNumber = page + 1,
+                preloadIds = preload,
+                onOpenDetails = { onOpenDetails(item.id) },
+                verticalSwipe = if (!randomMode) {
+                    { deltaSign ->
+                        val target = neighborSignIndex(deck, page, deltaSign)
+                        if (target != null) scope.launch { pagerState.animateScrollToPage(target) }
+                    }
+                } else null
+            )
         }
     }
 }
 
 @Composable
-private fun DetailBlock(title: String, body: String) {
-    Column {
-        Text(title, color = NeonCyan)
-        Text(body, color = TextPrimary, modifier = Modifier.padding(top = 2.dp))
+private fun ReferenceCardFace(
+    item: LearningItem,
+    cardNumber: Int,
+    preloadIds: List<String>,
+    onOpenDetails: () -> Unit,
+    verticalSwipe: ((Int) -> Unit)?
+) {
+    var dragY by remember { mutableFloatStateOf(0f) }
+    val sigil = ZodiacStyle.natureSigil(item.natureText, item.symbol)
+    val frameColors = remember(item.sign) { ZodiacStyle.frameColors(item.sign) }
+    val nameColor = remember(item.sign) { ZodiacStyle.nameColor(item.sign) }
+    val elementAccent = remember(item.sign) { ZodiacStyle.elementAccent(item.sign) }
+    val scienceLines = remember(item.id, item.longitudeDegrees, item.epoch, item.bayerFlamsteed, item.sign) {
+        scientificTeaserLines(item)
     }
+    val blurb = (item.interpretation ?: item.interpretationNote)
+        ?.take(72)
+        ?.let { raw -> if ((item.interpretation ?: item.interpretationNote)?.length ?: 0 > 72) "$raw…" else raw }
+    val cardCd = stringResource(R.string.cd_card_face, item.nameTr)
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .clip(RoundedCornerShape(22.dp))
+            .background(
+                Brush.verticalGradient(
+                    listOf(Color(0xFF0A0E1C), Color(0xFF12182C), Color(0xFF0A0E1C))
+                )
+            )
+            .semantics { contentDescription = cardCd }
+            // Vertical-only detector — does NOT claim horizontal, so HorizontalPager keeps ↔
+            .then(
+                if (verticalSwipe != null) {
+                    Modifier.pointerInput(item.id) {
+                        detectVerticalDragGestures(
+                            onDragEnd = {
+                                val dy = dragY
+                                dragY = 0f
+                                if (abs(dy) > 90f) {
+                                    verticalSwipe(if (dy < 0) +1 else -1)
+                                }
+                            },
+                            onDragCancel = { dragY = 0f },
+                            onVerticalDrag = { change, amount ->
+                                dragY += amount
+                                change.consume()
+                            }
+                        )
+                    }
+                } else Modifier
+            )
+            .clickable(role = Role.Button, onClick = onOpenDetails)
+    ) {
+        // Natal-map art is full-bleed BACKGROUND — text overlays it; no mid art block.
+        CardBackground(
+            starId = item.id.takeIf { item.contentType == ContentType.fixed_star },
+            preloadIds = preloadIds,
+            modifier = Modifier.fillMaxSize()
+        )
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            Color(0xCC05080F),
+                            Color(0x5505080F),
+                            Color(0x9905080F),
+                            Color(0xDD05080F)
+                        )
+                    )
+                )
+        )
+
+        OrnateCardFrame(modifier = Modifier.fillMaxSize(), sign = item.sign)
+
+        // v4.0: content stays inside the inner ornate frame (m2 ≈ 28.dp).
+        // Stack: identity TOP · science MID · shared glyph slot BOTTOM.
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 34.dp, vertical = 36.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            // —— TOP chrome: nature sigil + card # (no top-right zodiac mark) ——
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text(
+                    text = sigil,
+                    color = elementAccent,
+                    fontSize = 26.sp,
+                    modifier = Modifier.width(40.dp),
+                    textAlign = TextAlign.Center
+                )
+                NumberBadge(cardNumber, accent = frameColors.primary)
+                Spacer(modifier = Modifier.width(40.dp))
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            // —— PRIMARY identity (optically centered in upper inner frame) ——
+            if (item.contentType == ContentType.fixed_star) {
+                CosmographicStarSeal(
+                    item = item,
+                    sealSize = 108.dp,
+                    modifier = Modifier.padding(bottom = 2.dp)
+                )
+            } else {
+                Text(
+                    text = sigil,
+                    color = nameColor,
+                    fontSize = 56.sp,
+                    modifier = Modifier.padding(vertical = 4.dp)
+                )
+            }
+
+            Text(
+                text = item.nameTr.uppercase(),
+                color = nameColor,
+                fontFamily = FontFamily.Serif,
+                fontWeight = FontWeight.Bold,
+                fontSize = 36.sp,
+                lineHeight = 40.sp,
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .semantics { heading() }
+            )
+
+            if (item.nameAlt.isNotBlank() && !item.nameAlt.equals(item.nameTr, ignoreCase = true)) {
+                Text(
+                    text = item.nameAlt,
+                    color = frameColors.secondary,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 16.sp,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 2.dp)
+                )
+            }
+
+            // Sparse mid: science / teaser with 2–3 vertical breathing gaps.
+            Spacer(modifier = Modifier.weight(0.4f))
+
+            scienceLines.forEachIndexed { i, line ->
+                if (i > 0) Spacer(modifier = Modifier.height(20.dp))
+                Text(
+                    text = line,
+                    color = if (i == 0) TextPrimary.copy(alpha = 0.95f) else frameColors.secondary.copy(alpha = 0.88f),
+                    fontFamily = FontFamily.Monospace,
+                    fontSize = if (i == 0) 13.sp else 11.sp,
+                    lineHeight = if (i == 0) 17.sp else 14.sp,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+            if (blurb != null) {
+                Spacer(modifier = Modifier.height(22.dp))
+                Text(
+                    text = blurb,
+                    color = TextPrimary.copy(alpha = 0.78f),
+                    fontSize = 12.sp,
+                    lineHeight = 16.sp,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 2.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.weight(0.35f))
+
+            // —— BOTTOM: transparent constellation + frame-colored glyph/name ——
+            ConstellationBand(
+                sign = item.sign,
+                accent = nameColor,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 2.dp)
+            )
+        }
+    }
+}
+
+/** Compact scientific face lines from catalog fields (no invented coords). */
+internal fun scientificTeaserLines(item: LearningItem): List<String> {
+    if (item.contentType != ContentType.fixed_star) {
+        return listOfNotNull(item.positionLabel.takeIf { it.isNotBlank() }, item.secondaryLabel)
+    }
+    val lines = mutableListOf<String>()
+    val lon = item.longitudeDegrees
+    val signName = item.sign?.englishName
+    if (lon != null && signName != null) {
+        val dms = ZodiacMath.formatDms(ZodiacMath.degreeInSign(lon))
+        lines += "$signName $dms  ·  λ ${"%.2f".format(lon)}°"
+    } else if (item.positionLabel.isNotBlank()) {
+        lines += item.positionLabel
+    }
+    val meta = buildList {
+        item.epoch?.let { add("Epoch $it") }
+        item.bayerFlamsteed?.let { add(it) }
+            ?: add("#${item.id}")
+    }
+    if (meta.isNotEmpty()) lines += meta.joinToString("  ·  ")
+    return lines
+}
+
+@Composable
+private fun NumberBadge(number: Int, accent: Color = CosmoGold) {
+    Box(
+        modifier = Modifier
+            .size(44.dp)
+            .background(
+                Brush.radialGradient(listOf(accent.copy(alpha = 0.35f), Color(0xFF1A1408))),
+                CircleShape
+            )
+            .border(2.dp, accent, CircleShape),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = number.toString(),
+            color = accent,
+            fontFamily = FontFamily.Serif,
+            fontWeight = FontWeight.Bold,
+            fontSize = 18.sp
+        )
+    }
+}
+
+private fun neighborSignIndex(deck: List<LearningItem>, index: Int, delta: Int): Int? {
+    if (deck.isEmpty()) return null
+    val current = deck[index]
+    val currentSign = current.sign
+    if (currentSign == null) {
+        val placed = deck.mapIndexedNotNull { i, it -> it.sign?.let { s -> i to s } }
+        if (placed.isEmpty()) return (index + delta).mod(deck.size)
+        return if (delta > 0) placed.first().first else placed.last().first
+    }
+    var order = currentSign.order
+    repeat(12) {
+        order = (order + delta).mod(12)
+        val sign = ZodiacSign.fromOrder(order)
+        val hit = deck.indexOfFirst { it.sign == sign }
+        if (hit >= 0) return hit
+    }
+    return null
 }

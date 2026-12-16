@@ -32,6 +32,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.sabityildizlar.app.R
 import com.sabityildizlar.app.domain.LearningItem
 import com.sabityildizlar.app.domain.LearningListDef
@@ -56,9 +57,12 @@ fun HomeScreen(
     itemCount: Int,
     showTips: Boolean,
     tips: List<String>,
+    lastCardId: String? = null,
+    onResumeLast: (() -> Unit)? = null,
     onDismissTips: () -> Unit,
     onShowTips: () -> Unit,
     onOpenItem: (String) -> Unit,
+    onBrowseCards: () -> Unit,
     onExplore: () -> Unit,
     onRandom: () -> Unit,
     onCatalog: () -> Unit,
@@ -80,12 +84,36 @@ fun HomeScreen(
                 )
                 Column {
                     Text(
-                        text = "Sabit Yıldızlar",
+                        text = stringResource(R.string.app_name),
                         color = TextPrimary,
                         modifier = Modifier.semantics { heading() },
-                        style = androidx.compose.material3.MaterialTheme.typography.displayLarge
+                        style = androidx.compose.material3.MaterialTheme.typography.displayLarge.copy(
+                            fontSize = 28.sp,
+                            lineHeight = 32.sp
+                        )
                     )
                     Text(stringResource(R.string.version_offline), color = NeonCyan, modifier = Modifier.padding(top = 6.dp))
+                }
+            }
+        }
+
+        item {
+            PrimaryAction(stringResource(R.string.browse_cards), onBrowseCards)
+            Text(
+                stringResource(R.string.browse_cards_hint),
+                color = TextMuted,
+                modifier = Modifier.padding(top = 6.dp)
+            )
+        }
+
+        if (lastCardId != null && onResumeLast != null) {
+            item {
+                OutlinedButton(
+                    onClick = onResumeLast,
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = NeonCyan)
+                ) {
+                    Text(stringResource(R.string.resume_last_card))
                 }
             }
         }
@@ -111,7 +139,7 @@ fun HomeScreen(
             }
             val selected = lists.find { it.id == selectedListId }
             if (selected != null) {
-                Text(selected.nameTr + " · $itemCount kayıt", color = NeonMint, modifier = Modifier.padding(top = 8.dp))
+                Text(stringResource(R.string.records_count_named, selected.nameTr, itemCount), color = NeonMint, modifier = Modifier.padding(top = 8.dp))
                 Text(selected.description, color = TextMuted, modifier = Modifier.padding(top = 4.dp))
             }
             listBanner?.let { InfoBanner(it) }

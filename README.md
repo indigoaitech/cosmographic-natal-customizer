@@ -18,14 +18,14 @@ Contact: cosmographicstore@gmail.com
 
 ```text
 apps/web                 Birth map UI + /api/chart · /api/health
-apps/android             Sabit Yıldızlar — offline Kotlin/Compose learning app
+apps/android             Cosmographic Fixed Star Cards — offline Kotlin/Compose learning app
 services/ephemeris       Swiss Ephemeris microservice
 packages/shared          Shared TypeScript chart contracts
 ```
 
-### Android (Sabit Yıldızlar)
+### Android (Cosmographic Fixed Star Cards)
 
-Türkçe varsayılan + İngilizce destekli, çevrimdışı sabit yıldız öğrenme uygulaması (kişisel kullanım; Play Store yok). Orta listede 24 yıldız; tam katalog değildir.
+English default + Turkish supported, offline fixed-star learning cards (personal use; no Play Store). Full-screen Cosmographic cards with swipe navigation. Medium list: 24 stars with approx. longitudes; Wide Western: ~150 named records from Astrodienst public list (positions not invented).
 
 ```bash
 cd apps/android

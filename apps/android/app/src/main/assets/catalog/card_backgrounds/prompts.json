@@ -1,0 +1,902 @@
+[
+  {
+    "id": "aldebaran",
+    "sign": "Gemini",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Aldebaran (Alpha Tauri) in Gemini (Air). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Gemini glyph, element atmosphere. No text."
+  },
+  {
+    "id": "regulus",
+    "sign": "Leo",
+    "element": "Fire",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Regulus (Alpha Leonis) in Leo (Fire). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Leo glyph, element atmosphere. No text."
+  },
+  {
+    "id": "antares",
+    "sign": "Sagittarius",
+    "element": "Fire",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Antares (Alpha Scorpii) in Sagittarius (Fire). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Sagittarius glyph, element atmosphere. No text."
+  },
+  {
+    "id": "fomalhaut",
+    "sign": "Pisces",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Fomalhaut (Alpha Piscis Austrini) in Pisces (Water). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Pisces glyph, element atmosphere. No text."
+  },
+  {
+    "id": "algol",
+    "sign": "Taurus",
+    "element": "Earth",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Algol (Beta Persei) in Taurus (Earth). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Taurus glyph, element atmosphere. No text."
+  },
+  {
+    "id": "alcyone",
+    "sign": "Taurus",
+    "element": "Earth",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alcyone (Eta Tauri) in Taurus (Earth). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Taurus glyph, element atmosphere. No text."
+  },
+  {
+    "id": "sirius",
+    "sign": "Cancer",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Sirius (Alpha Canis Majoris) in Cancer (Water). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Cancer glyph, element atmosphere. No text."
+  },
+  {
+    "id": "spica",
+    "sign": "Libra",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Spica (Alpha Virginis) in Libra (Air). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Libra glyph, element atmosphere. No text."
+  },
+  {
+    "id": "arcturus",
+    "sign": "Libra",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Arcturus (Alpha Boötis) in Libra (Air). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Libra glyph, element atmosphere. No text."
+  },
+  {
+    "id": "vega",
+    "sign": "Capricorn",
+    "element": "Earth",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Vega (Alpha Lyrae) in Capricorn (Earth). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Capricorn glyph, element atmosphere. No text."
+  },
+  {
+    "id": "capella",
+    "sign": "Gemini",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Capella (Alpha Aurigae) in Gemini (Air). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Gemini glyph, element atmosphere. No text."
+  },
+  {
+    "id": "betelgeuse",
+    "sign": "Gemini",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Betelgeuse (Alpha Orionis) in Gemini (Air). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Gemini glyph, element atmosphere. No text."
+  },
+  {
+    "id": "rigel",
+    "sign": "Gemini",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Rigel (Beta Orionis) in Gemini (Air). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Gemini glyph, element atmosphere. No text."
+  },
+  {
+    "id": "procyon",
+    "sign": "Cancer",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Procyon (Alpha Canis Minoris) in Cancer (Water). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Cancer glyph, element atmosphere. No text."
+  },
+  {
+    "id": "castor",
+    "sign": "Cancer",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Castor (Alpha Geminorum) in Cancer (Water). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Cancer glyph, element atmosphere. No text."
+  },
+  {
+    "id": "pollux",
+    "sign": "Cancer",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Pollux (Beta Geminorum) in Cancer (Water). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Cancer glyph, element atmosphere. No text."
+  },
+  {
+    "id": "polaris",
+    "sign": "Gemini",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Polaris (Alpha Ursae Minoris) in Gemini (Air). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Gemini glyph, element atmosphere. No text."
+  },
+  {
+    "id": "canopus",
+    "sign": "Cancer",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Canopus (Alpha Carinae) in Cancer (Water). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Cancer glyph, element atmosphere. No text."
+  },
+  {
+    "id": "deneb-algedi",
+    "sign": "Aquarius",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Deneb Algedi (Delta Capricorni) in Aquarius (Air). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Aquarius glyph, element atmosphere. No text."
+  },
+  {
+    "id": "algorab",
+    "sign": "Libra",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Algorab (Delta Corvi) in Libra (Air). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Libra glyph, element atmosphere. No text."
+  },
+  {
+    "id": "alphard",
+    "sign": "Leo",
+    "element": "Fire",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alphard (Alpha Hydrae) in Leo (Fire). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Leo glyph, element atmosphere. No text."
+  },
+  {
+    "id": "zubenelgenubi",
+    "sign": "Scorpio",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Zubenelgenubi (Alpha Librae) in Scorpio (Water). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Scorpio glyph, element atmosphere. No text."
+  },
+  {
+    "id": "altair",
+    "sign": "Aquarius",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Altair (Alpha Aquilae) in Aquarius (Air). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Aquarius glyph, element atmosphere. No text."
+  },
+  {
+    "id": "deneb",
+    "sign": "Pisces",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Deneb (Alpha Cygni) in Pisces (Water). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Pisces glyph, element atmosphere. No text."
+  },
+  {
+    "id": "achernar",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Achernar (alEri) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "acrux",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Acrux (alCru) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "aculeus",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Aculeus (M6) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "acumen",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Acumen (M7) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "adhara",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Adhara (epCMa) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "agena",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Agena (beCen) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "ain",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Ain (epTau) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "al-hecka",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Al Hecka (zeTau) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "al-nair",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Al Na'ir (alGru) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "albireo",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Albireo (be-1Cyg) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "alchiba",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alchiba (alCrv) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "algenib",
+    "sign": "Aries",
+    "element": "Fire",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Algenib (gaPeg) in Aries (Fire). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Aries glyph, element atmosphere. No text."
+  },
+  {
+    "id": "algieba",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Algieba (ga-1Leo) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "alhena",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alhena (gaGem) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "alioth",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alioth (epUMa) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "alkaid",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alkaid (etUMa) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "alkes",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alkes (alCrt) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "almach",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Almach (ga-1And) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "alnair",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alnair (alGru) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "alnasl",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alnasl (gaSgr) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "alnilam",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alnilam (epOri) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "alnitak",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alnitak (zeOri) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "alphecca",
+    "sign": "Scorpio",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alphecca (alCrB) in Scorpio (Water). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Scorpio glyph, element atmosphere. No text."
+  },
+  {
+    "id": "alpheratz",
+    "sign": "Aries",
+    "element": "Fire",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alpheratz (alAnd) in Aries (Fire). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Aries glyph, element atmosphere. No text."
+  },
+  {
+    "id": "alrescha",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alrescha (alPsc) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "alshain",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Alshain (beAql) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "ankaa",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Ankaa (alPhe) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "ascella",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Ascella (zeSgr) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "asellus-australis",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Asellus Australis (deCnc) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "asellus-borealis",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Asellus Borealis (gaCnc) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "bellatrix",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Bellatrix (gaOri) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "benetnash",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Benetnash (etUMa) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "botein",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Botein (deAri) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "caph",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Caph (beCas) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "cebalrai",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Cebalrai (beOph) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "cor-caroli",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Cor Caroli (al-2CVn) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "dabih",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Dabih (beCap) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "denebola",
+    "sign": "Virgo",
+    "element": "Earth",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Denebola (beLeo) in Virgo (Earth). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Virgo glyph, element atmosphere. No text."
+  },
+  {
+    "id": "diphda",
+    "sign": "Aries",
+    "element": "Fire",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Diphda (beCet) in Aries (Fire). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Aries glyph, element atmosphere. No text."
+  },
+  {
+    "id": "dschubba",
+    "sign": "Sagittarius",
+    "element": "Fire",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Dschubba (deSco) in Sagittarius (Fire). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Sagittarius glyph, element atmosphere. No text."
+  },
+  {
+    "id": "dubhe",
+    "sign": "Leo",
+    "element": "Fire",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Dubhe (alUMa) in Leo (Fire). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Leo glyph, element atmosphere. No text."
+  },
+  {
+    "id": "el-nath",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star El Nath (beTau) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "eltanin",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Eltanin (gaDra) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "enif",
+    "sign": "Pisces",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Enif (epPeg) in Pisces (Water). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Pisces glyph, element atmosphere. No text."
+  },
+  {
+    "id": "etamin",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Etamin (gaDra) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "facies",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Facies (M22) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "gacrux",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Gacrux (gaCru) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "gienah",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Gienah (gaCrv) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "gomeisa",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Gomeisa (beCMi) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "hadar",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Hadar (beCen) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "hamal",
+    "sign": "Taurus",
+    "element": "Earth",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Hamal (alAri) in Taurus (Earth). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Taurus glyph, element atmosphere. No text."
+  },
+  {
+    "id": "hassaleh",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Hassaleh (ioAur) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "heze",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Heze (zeVir) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "homam",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Homam (zePeg) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "izar",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Izar (epBoo) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "kaus-australis",
+    "sign": "Capricorn",
+    "element": "Earth",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Kaus Australis (epSgr) in Capricorn (Earth). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Capricorn glyph, element atmosphere. No text."
+  },
+  {
+    "id": "kaus-borealis",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Kaus Borealis (laSgr) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "kaus-media",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Kaus Media (deSgr) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "kochab",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Kochab (beUMi) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "kornephoros",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Kornephoros (beHer) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "labrum",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Labrum (deCrt) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "lesath",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Lesath (upSco) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "manubrium",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Manubrium (omiSgr) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "markab",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Markab (alPeg) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "marsic",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Marsic (kaHer) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "menkalinan",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Menkalinan (beAur) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "menkar",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Menkar (alCet) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "menkent",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Menkent (thCen) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "merak",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Merak (beUMa) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "mesarthim",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Mesarthim (gaAri) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "miaplacidus",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Miaplacidus (beCar) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "mimosa",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Mimosa (beCru) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "mintaka",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Mintaka (deOri) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "mirach",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Mirach (beAnd) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "mirfak",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Mirfak (alPer) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "mirzam",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Mirzam (beCMa) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "mizar",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Mizar (zeUMa) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "muphrid",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Muphrid (etBoo) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "naos",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Naos (zePup) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "nashira",
+    "sign": "Aquarius",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Nashira (gaCap) in Aquarius (Air). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Aquarius glyph, element atmosphere. No text."
+  },
+  {
+    "id": "nunki",
+    "sign": "Capricorn",
+    "element": "Earth",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Nunki (siSgr) in Capricorn (Earth). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Capricorn glyph, element atmosphere. No text."
+  },
+  {
+    "id": "nusakan",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Nusakan (beCrB) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "peacock",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Peacock (alPav) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "phact",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Phact (alCol) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "phecda",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Phecda (gaUMa) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "pherkad",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Pherkad (gaUMi) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "porrima",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Porrima (gaVir) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "praesepe",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Praesepe (M44) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "propus",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Propus (etGem) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "ras-elased-australis",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Ras Elased Australis (epLeo) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "rasalas",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Rasalas (muLeo) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "rasalgethi",
+    "sign": "Sagittarius",
+    "element": "Fire",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Rasalgethi (alHer) in Sagittarius (Fire). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Sagittarius glyph, element atmosphere. No text."
+  },
+  {
+    "id": "rasalhague",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Rasalhague (alOph) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "rastaban",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Rastaban (beDra) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "rigel-kentaurus",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Rigel Kentaurus (alCen) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "rukbat",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Rukbat (alSgr) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "sabik",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Sabik (etOph) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "sadalmelik",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Sadalmelik (alAqr) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "sadalsuud",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Sadalsuud (beAqr) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "sadr",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Sadr (gaCyg) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "saiph",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Saiph (kaOri) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "sargas",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Sargas (thSco) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "scheat",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Scheat (bePeg) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "schedar",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Schedar (alCas) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "seginus",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Seginus (gaBoo) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "shaula",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Shaula (laSco) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "sheliak",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Sheliak (beLyr) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "sheratan",
+    "sign": "Taurus",
+    "element": "Earth",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Sheratan (beAri) in Taurus (Earth). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Taurus glyph, element atmosphere. No text."
+  },
+  {
+    "id": "skat",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Skat (deAqr) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "suhail",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Suhail (laVel) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "sulaphat",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Sulaphat (gaLyr) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "tarazed",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Tarazed (gaAql) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "terebellum",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Terebellum (omeSgr) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "thuban",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Thuban (alDra) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "unukalhai",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Unukalhai (alSer) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "vindemiatrix",
+    "sign": "Libra",
+    "element": "Air",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Vindemiatrix (epVir) in Libra (Air). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Libra glyph, element atmosphere. No text."
+  },
+  {
+    "id": "wasat",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Wasat (deGem) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "wezen",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Wezen (deCMa) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "yed-posterior",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Yed Posterior (epOph) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "yed-prior",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Yed Prior (deOph) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "zaniah",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Zaniah (etVir) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "zaurak",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Zaurak (gaEri) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "zavijava",
+    "sign": "Virgo",
+    "element": "Earth",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Zavijava (beVir) in Virgo (Earth). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Virgo glyph, element atmosphere. No text."
+  },
+  {
+    "id": "zosma",
+    "sign": "Virgo",
+    "element": "Earth",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Zosma (deLeo) in Virgo (Earth). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Virgo glyph, element atmosphere. No text."
+  },
+  {
+    "id": "zuben-elakrab",
+    "sign": "Neutral",
+    "element": "Cosmos",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Zuben Elakrab (gaLib) in Neutral (Cosmos). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Neutral glyph, element atmosphere. No text."
+  },
+  {
+    "id": "zubeneschamali",
+    "sign": "Scorpio",
+    "element": "Water",
+    "prompt": "Full-screen vertical phone wallpaper (9:16) for fixed star Zubeneschamali (beLib) in Scorpio (Water). Raydium/Solana deep indigo + ice blue + neon accents. Central original Cosmographic icosahedron-stellation hero (not Wikimedia). Natal-chart rings, prominent Scorpio glyph, element atmosphere. No text."
+  }
+]

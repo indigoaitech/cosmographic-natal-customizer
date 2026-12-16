@@ -30,3 +30,7 @@ apps/android/*.iml
 apps/android/captures/
 *.apk
 *.aab
+
+# Card background tooling scratch
+tools/card-backgrounds/.cache/
+tools/card-backgrounds/*.api.png
