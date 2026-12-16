@@ -51,7 +51,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
-import com.sabityildizlar.app.ui.theme.NeonMint
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -76,6 +75,7 @@ import com.sabityildizlar.app.ui.components.RandomPulseToggle
 import com.sabityildizlar.app.ui.components.ZodiacStyle
 import com.sabityildizlar.app.ui.theme.CosmoGold
 import com.sabityildizlar.app.ui.theme.NeonCyan
+import com.sabityildizlar.app.ui.theme.NeonMint
 import com.sabityildizlar.app.ui.theme.TextMuted
 import com.sabityildizlar.app.ui.theme.TextPrimary
 import kotlinx.coroutines.flow.distinctUntilChanged
