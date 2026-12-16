@@ -24,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -33,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import com.sabityildizlar.app.R
 import com.sabityildizlar.app.domain.ContentType
 import com.sabityildizlar.app.domain.LearningItem
+import com.sabityildizlar.app.ui.components.CosmographicStarSeal
 import com.sabityildizlar.app.ui.components.ZodiacStyle
 import com.sabityildizlar.app.ui.theme.CosmoGold
 import com.sabityildizlar.app.ui.theme.NeonCyan
@@ -87,6 +89,15 @@ fun StarDetailsPageScreen(
 
             val sigil = ZodiacStyle.natureSigil(item.natureText, item.symbol)
             val glyph = ZodiacStyle.glyph(item.sign)
+            if (item.contentType == ContentType.fixed_star) {
+                CosmographicStarSeal(
+                    item = item,
+                    sealSize = 96.dp,
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .padding(bottom = 4.dp)
+                )
+            }
             Text(
                 "$sigil  ${item.nameTr}  $glyph",
                 color = TextPrimary,

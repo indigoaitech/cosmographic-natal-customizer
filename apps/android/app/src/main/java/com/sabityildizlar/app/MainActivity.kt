@@ -159,17 +159,15 @@ private fun SabitYildizlarApp(
                             randomHistory.add(it.id)
                             currentCardId = it.id
                         }
+                        // Prefetch one ahead so ↔ works immediately (pager needs ≥2 pages).
+                        catalog.randomItem(listId, avoidIds = randomHistory.takeLast(8))?.let { next ->
+                            if (next.id !in randomHistory) randomHistory.add(next.id)
+                        }
                     }
                 },
-                onRandomNext = {
+                onRandomPrefetch = {
                     catalog.randomItem(listId, avoidIds = randomHistory.takeLast(8))?.let { next ->
-                        randomHistory.add(next.id)
-                        currentCardId = next.id
-                    }
-                },
-                onRandomBack = {
-                    if (randomHistory.size > 1) {
-                        currentCardId = randomHistory[randomHistory.lastIndex - 1]
+                        if (next.id !in randomHistory) randomHistory.add(next.id)
                     }
                 }
             )

@@ -3,7 +3,7 @@
   "meta": {
     "framework": "Cosmographic Fixed Star Cards — offline learning (Western fixed stars + Vedic nakshatras)",
     "disclaimer": "Astrological interpretations are traditional/symbolic; not scientific claims. Catalogs are not a universal single list. Unverified data is not invented.",
-    "scopeNote": "v3.5 Cosmographic Fixed Star Cards: terminology is fixed stars (sabit yıldızlar) and Vedic nakshatras (not Rahu). Medium list (orta): 36 named fixed stars with approximate tropical longitudes (epoch 2000.0) from Astrodienst sefstars.txt, covering all 12 tropical signs (3 each). Wide Western: 150 names; longitudes only where computed from sefstars. No invented coordinates. Not Brady 176 / full SE dump."
+    "scopeNote": "v3.6 Cosmographic Fixed Star Cards: terminology is fixed stars (sabit yıldızlar) and Vedic nakshatras (not Rahu). Medium list (orta): 36 named fixed stars with approximate tropical longitudes (epoch 2000.0) from Astrodienst sefstars.txt, covering all 12 tropical signs (3 each). Wide Western: 150 names; longitudes only where computed from sefstars. No invented coordinates. Not Brady 176 / full SE dump."
   },
   "learningLists": {
     "orta": {

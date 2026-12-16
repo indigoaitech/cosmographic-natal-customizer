@@ -43,8 +43,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
@@ -57,15 +55,16 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sabityildizlar.app.R
 import com.sabityildizlar.app.domain.ContentType
 import com.sabityildizlar.app.domain.LearningItem
 import com.sabityildizlar.app.domain.LearningListDef
+import com.sabityildizlar.app.domain.ZodiacMath
 import com.sabityildizlar.app.domain.ZodiacSign
 import com.sabityildizlar.app.ui.components.CardBackground
+import com.sabityildizlar.app.ui.components.CosmographicStarSeal
 import com.sabityildizlar.app.ui.components.OrnateCardFrame
 import com.sabityildizlar.app.ui.components.RandomPulseToggle
 import com.sabityildizlar.app.ui.components.ZodiacStyle
@@ -97,8 +96,8 @@ fun StarDetailScreen(
     onPageChanged: (String) -> Unit,
     onOpenDetails: (String) -> Unit,
     onToggleRandom: () -> Unit,
-    onRandomNext: (() -> Unit)? = null,
-    onRandomBack: (() -> Unit)? = null
+    /** Append next random pick without navigating (keeps ↔ working at history end). */
+    onRandomPrefetch: (() -> Unit)? = null
 ) {
     val scope = rememberCoroutineScope()
     val haptics = LocalHapticFeedback.current
@@ -143,18 +142,14 @@ fun StarDetailScreen(
         }
     }
 
-    // Random: overscroll past first/last page loads a new pick
-    val edgeScroll = remember(randomMode, onRandomNext, onRandomBack) {
-        object : NestedScrollConnection {
-            override suspend fun onPostFling(consumed: Velocity, available: Velocity): Velocity {
-                if (!randomMode) return Velocity.Zero
-                if (available.x < -400f && pagerState.currentPage >= deck.lastIndex) {
-                    onRandomNext?.invoke()
-                } else if (available.x > 400f && pagerState.currentPage <= 0) {
-                    onRandomBack?.invoke()
-                }
-                return Velocity.Zero
-            }
+    // Random history stack: when user lands on (or starts at) the last page,
+    // append another pick so left/right swipe always has a next page.
+    // Back is just paging through prior history — no vertical jump in random.
+    LaunchedEffect(randomMode, pagerState.currentPage, deck.size) {
+        if (!randomMode) return@LaunchedEffect
+        if (pagerState.isScrollInProgress) return@LaunchedEffect
+        if (pagerState.currentPage >= deck.lastIndex) {
+            onRandomPrefetch?.invoke()
         }
     }
 
@@ -205,8 +200,7 @@ fun StarDetailScreen(
                 .weight(1f)
                 .fillMaxWidth()
                 .navigationBarsPadding()
-                .padding(horizontal = 10.dp, vertical = 4.dp)
-                .nestedScroll(edgeScroll),
+                .padding(horizontal = 10.dp, vertical = 4.dp),
             key = { deck[it].id },
             userScrollEnabled = true
         ) { page ->
@@ -242,8 +236,12 @@ private fun ReferenceCardFace(
     var dragY by remember { mutableFloatStateOf(0f) }
     val sigil = ZodiacStyle.natureSigil(item.natureText, item.symbol)
     val glyph = ZodiacStyle.glyph(item.sign)
-    val fullTeaser = item.interpretation ?: item.interpretationNote ?: item.positionLabel
-    val teaser = fullTeaser.take(110).let { if (fullTeaser.length > 110) "$it…" else it }
+    val scienceLines = remember(item.id, item.longitudeDegrees, item.epoch, item.bayerFlamsteed, item.sign) {
+        scientificTeaserLines(item)
+    }
+    val blurb = (item.interpretation ?: item.interpretationNote)
+        ?.take(72)
+        ?.let { raw -> if ((item.interpretation ?: item.interpretationNote)?.length ?: 0 > 72) "$raw…" else raw }
     val cardCd = stringResource(R.string.cd_card_face, item.nameTr)
 
     Box(
@@ -341,17 +339,26 @@ private fun ReferenceCardFace(
                             )
                         )
                 )
+                if (item.contentType == ContentType.fixed_star) {
+                    CosmographicStarSeal(
+                        item = item,
+                        sealSize = 88.dp,
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .padding(bottom = 10.dp)
+                    )
+                }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
             Text(
                 text = item.nameTr.uppercase(),
                 color = CosmoGold,
                 fontFamily = FontFamily.Serif,
                 fontWeight = FontWeight.Bold,
-                fontSize = 32.sp,
-                lineHeight = 36.sp,
+                fontSize = 30.sp,
+                lineHeight = 34.sp,
                 textAlign = TextAlign.Center,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -372,24 +379,63 @@ private fun ReferenceCardFace(
                 )
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Text(
-                text = teaser,
-                color = TextPrimary.copy(alpha = 0.88f),
-                fontSize = 13.sp,
-                lineHeight = 18.sp,
-                textAlign = TextAlign.Center,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 4.dp)
-            )
-
             Spacer(modifier = Modifier.height(6.dp))
+
+            // Scientific params — hierarchy: placement → epoch/catalog → optional blurb
+            scienceLines.forEachIndexed { i, line ->
+                Text(
+                    text = line,
+                    color = if (i == 0) TextPrimary.copy(alpha = 0.92f) else NeonCyan.copy(alpha = 0.8f),
+                    fontFamily = FontFamily.Monospace,
+                    fontSize = if (i == 0) 13.sp else 11.sp,
+                    lineHeight = if (i == 0) 16.sp else 14.sp,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+            if (blurb != null) {
+                Text(
+                    text = blurb,
+                    color = TextPrimary.copy(alpha = 0.78f),
+                    fontSize = 12.sp,
+                    lineHeight = 16.sp,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 4.dp, start = 4.dp, end = 4.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(4.dp))
         }
     }
+}
+
+/** Compact scientific face lines from catalog fields (no invented coords). */
+internal fun scientificTeaserLines(item: LearningItem): List<String> {
+    if (item.contentType != ContentType.fixed_star) {
+        return listOfNotNull(item.positionLabel.takeIf { it.isNotBlank() }, item.secondaryLabel)
+    }
+    val lines = mutableListOf<String>()
+    val lon = item.longitudeDegrees
+    val signName = item.sign?.englishName
+    if (lon != null && signName != null) {
+        val dms = ZodiacMath.formatDms(ZodiacMath.degreeInSign(lon))
+        lines += "$signName $dms  ·  λ ${"%.2f".format(lon)}°"
+    } else if (item.positionLabel.isNotBlank()) {
+        lines += item.positionLabel
+    }
+    val meta = buildList {
+        item.epoch?.let { add("Epoch $it") }
+        item.bayerFlamsteed?.let { add(it) }
+            ?: add("#${item.id}")
+    }
+    if (meta.isNotEmpty()) lines += meta.joinToString("  ·  ")
+    return lines
 }
 
 @Composable
