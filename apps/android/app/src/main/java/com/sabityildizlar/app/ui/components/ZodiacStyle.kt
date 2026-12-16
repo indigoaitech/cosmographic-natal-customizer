@@ -52,8 +52,20 @@ object ZodiacStyle {
     }
 
     /**
-     * Card border identity: each sign gets a clearly different frame pair
-     * (Aries coral ≠ Sagittarius amber-sky ≠ Capricorn slate-mint, etc.).
+     * Zodiac-symbol accent by classical element (shared within the triad):
+     * Fire · Earth · Air · Water — used for the glyph “frame”, not the card rim.
+     */
+    fun elementAccent(sign: ZodiacSign?): Color = when (element(sign)) {
+        ZodiacElement.FIRE -> Color(0xFFF97316)   // ember orange
+        ZodiacElement.EARTH -> Color(0xFF34D399)  // living green
+        ZodiacElement.AIR -> Color(0xFF38BDF8)    // sky cyan
+        ZodiacElement.WATER -> Color(0xFF818CF8)  // deep water indigo-lilac
+        null -> CosmoGold
+    }
+
+    /**
+     * Entire card outer-frame identity — unique per sign so vertical sign
+     * changes recolor the rim (Aries coral ≠ Sagittarius orange ≠ Capricorn slate).
      */
     fun frameColors(sign: ZodiacSign?): SignFrameColors = when (sign) {
         ZodiacSign.Aries -> SignFrameColors(

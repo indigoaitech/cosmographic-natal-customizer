@@ -2,6 +2,7 @@ package com.sabityildizlar.app.ui
 
 import com.sabityildizlar.app.domain.ZodiacSign
 import com.sabityildizlar.app.ui.components.ZodiacStyle
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Test
 
@@ -20,11 +21,24 @@ class SignFrameColorsTest {
     @Test
     fun allTwelveSignsHaveUniquePrimaryFrames() {
         val primaries = ZodiacSign.entries.map { ZodiacStyle.frameColors(it).primary }
-        assertNotEquals(1, primaries.distinct().size)
-        // Every sign should differ from at least its element-neighbors enough that
-        // the full set is not a single shared gold.
-        require(primaries.distinct().size == ZodiacSign.entries.size) {
-            "Expected 12 unique primary frame colors, got ${primaries.distinct().size}"
-        }
+        assertEquals(ZodiacSign.entries.size, primaries.distinct().size)
+    }
+
+    @Test
+    fun zodiacGlyphUsesSharedElementAccent() {
+        // Fire triad shares one element accent for the glyph ring
+        assertEquals(
+            ZodiacStyle.elementAccent(ZodiacSign.Aries),
+            ZodiacStyle.elementAccent(ZodiacSign.Sagittarius)
+        )
+        assertEquals(
+            ZodiacStyle.elementAccent(ZodiacSign.Taurus),
+            ZodiacStyle.elementAccent(ZodiacSign.Capricorn)
+        )
+        // Fire ≠ Earth
+        assertNotEquals(
+            ZodiacStyle.elementAccent(ZodiacSign.Aries),
+            ZodiacStyle.elementAccent(ZodiacSign.Capricorn)
+        )
     }
 }

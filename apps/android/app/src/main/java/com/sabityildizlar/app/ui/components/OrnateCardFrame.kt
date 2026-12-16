@@ -17,8 +17,9 @@ import com.sabityildizlar.app.domain.ZodiacSign
 import com.sabityildizlar.app.ui.theme.CosmoGold
 
 /**
- * Ornate double frame: outer + inner rounded rects, corner filigree, scroll accents.
- * Colors follow the active zodiac sign so Aries / Sagittarius / Capricorn etc. feel distinct.
+ * Ornate double frame keyed to the **current zodiac sign**.
+ * Outer rim = solid sign primary (whole-card color shift on ↕).
+ * Inner rim/filigree = sign secondary + deep for depth.
  */
 @Composable
 fun OrnateCardFrame(
@@ -32,24 +33,43 @@ fun OrnateCardFrame(
     val secondary = frame.secondary
     val deep = frame.deep
     Canvas(modifier = modifier.fillMaxSize()) {
-        val strokeOuter = 3.2.dp.toPx()
-        val strokeInner = 1.8.dp.toPx()
+        val strokeOuter = 4.dp.toPx()
+        val strokeMid = 2.2.dp.toPx()
+        val strokeInner = 1.5.dp.toPx()
+        val m0 = 8.dp.toPx()
         val m1 = 14.dp.toPx()
         val m2 = 28.dp.toPx()
+        val r0 = 22.dp.toPx()
         val r1 = 18.dp.toPx()
         val r2 = 12.dp.toPx()
-        // Outer: sign primary ↔ deep (strong identity rim)
-        val outerBrush = Brush.linearGradient(listOf(deep, primary, secondary, primary, deep))
-        // Inner: secondary ↔ gold accent (harmonize with Cosmographic metal)
-        val innerBrush = Brush.linearGradient(listOf(secondary, gold, primary, gold, secondary))
 
+        // —— ENTIRE outer card frame: current sign primary (felt on every sign change) ——
         drawRoundRect(
-            brush = outerBrush,
+            color = primary,
+            topLeft = Offset(m0, m0),
+            size = Size(this.size.width - 2 * m0, this.size.height - 2 * m0),
+            cornerRadius = CornerRadius(r0, r0),
+            style = Stroke(width = strokeOuter)
+        )
+        // Soft under-glow in sign deep
+        drawRoundRect(
+            color = deep.copy(alpha = 0.55f),
+            topLeft = Offset(m0 + 2.dp.toPx(), m0 + 2.dp.toPx()),
+            size = Size(this.size.width - 2 * m0 - 4.dp.toPx(), this.size.height - 2 * m0 - 4.dp.toPx()),
+            cornerRadius = CornerRadius(r0 - 2.dp.toPx(), r0 - 2.dp.toPx()),
+            style = Stroke(width = 1.2.dp.toPx())
+        )
+
+        val midBrush = Brush.linearGradient(listOf(deep, primary, secondary, primary, deep))
+        drawRoundRect(
+            brush = midBrush,
             topLeft = Offset(m1, m1),
             size = Size(this.size.width - 2 * m1, this.size.height - 2 * m1),
             cornerRadius = CornerRadius(r1, r1),
-            style = Stroke(width = strokeOuter)
+            style = Stroke(width = strokeMid)
         )
+
+        val innerBrush = Brush.linearGradient(listOf(secondary, gold, primary, gold, secondary))
         drawRoundRect(
             brush = innerBrush,
             topLeft = Offset(m2, m2),
@@ -73,7 +93,7 @@ fun OrnateCardFrame(
                     ox + fx * 18.dp.toPx(), oy + fy * 18.dp.toPx()
                 )
             }
-            drawPath(path, brush = outerBrush, style = Stroke(width = 1.6.dp.toPx(), cap = StrokeCap.Round))
+            drawPath(path, color = primary, style = Stroke(width = 1.7.dp.toPx(), cap = StrokeCap.Round))
         }
 
         val inset = m2 + 4.dp.toPx()
@@ -89,7 +109,7 @@ fun OrnateCardFrame(
             cubicTo(cx - 18.dp.toPx(), ty - 10.dp.toPx(), cx - 10.dp.toPx(), ty + 6.dp.toPx(), cx, ty - 2.dp.toPx())
             cubicTo(cx + 10.dp.toPx(), ty + 6.dp.toPx(), cx + 18.dp.toPx(), ty - 10.dp.toPx(), cx + 36.dp.toPx(), ty)
         }
-        drawPath(topPath, brush = outerBrush, style = Stroke(width = 1.7.dp.toPx(), cap = StrokeCap.Round))
+        drawPath(topPath, color = primary, style = Stroke(width = 1.8.dp.toPx(), cap = StrokeCap.Round))
 
         val by = this.size.height - m2 + 2.dp.toPx()
         val botPath = Path().apply {
@@ -97,6 +117,6 @@ fun OrnateCardFrame(
             cubicTo(cx - 18.dp.toPx(), by + 10.dp.toPx(), cx - 10.dp.toPx(), by - 6.dp.toPx(), cx, by + 2.dp.toPx())
             cubicTo(cx + 10.dp.toPx(), by - 6.dp.toPx(), cx + 18.dp.toPx(), by + 10.dp.toPx(), cx + 36.dp.toPx(), by)
         }
-        drawPath(botPath, brush = outerBrush, style = Stroke(width = 1.7.dp.toPx(), cap = StrokeCap.Round))
+        drawPath(botPath, color = primary, style = Stroke(width = 1.8.dp.toPx(), cap = StrokeCap.Round))
     }
 }

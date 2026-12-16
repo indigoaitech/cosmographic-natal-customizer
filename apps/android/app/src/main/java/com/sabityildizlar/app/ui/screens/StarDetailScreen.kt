@@ -237,6 +237,7 @@ private fun ReferenceCardFace(
     val sigil = ZodiacStyle.natureSigil(item.natureText, item.symbol)
     val glyph = ZodiacStyle.glyph(item.sign)
     val frameColors = remember(item.sign) { ZodiacStyle.frameColors(item.sign) }
+    val elementAccent = remember(item.sign) { ZodiacStyle.elementAccent(item.sign) }
     val scienceLines = remember(item.id, item.longitudeDegrees, item.epoch, item.bayerFlamsteed, item.sign) {
         scientificTeaserLines(item)
     }
@@ -302,19 +303,27 @@ private fun ReferenceCardFace(
             ) {
                 Text(
                     text = sigil,
-                    color = frameColors.primary,
+                    color = elementAccent,
                     fontSize = 26.sp,
                     modifier = Modifier.width(40.dp),
                     textAlign = TextAlign.Center
                 )
+                // Badge tracks the sign rim color (whole-card identity)
                 NumberBadge(cardNumber, accent = frameColors.primary)
-                Text(
-                    text = glyph,
-                    color = frameColors.primary,
-                    fontSize = 34.sp,
-                    modifier = Modifier.width(44.dp),
-                    textAlign = TextAlign.Center
-                )
+                // Zodiac glyph sits in an element-colored ring (fire/earth/air/water)
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .border(1.5.dp, elementAccent, CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = glyph,
+                        color = elementAccent,
+                        fontSize = 28.sp,
+                        textAlign = TextAlign.Center
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(10.dp))
