@@ -50,8 +50,8 @@ object ZodiacStyle {
     }
 
     /**
-     * Transparent PNG drawables synced from `assets/zodiac/{sign}.png`
-     * (equal perceived-size, white BG stripped).
+     * Transparent PNG drawables synced from Mac Codex `assets/zodiac/{sign}.png`
+     * (native Codex sizes; aspect-fit in card slot — no harsh ColorFilter).
      */
     @DrawableRes
     fun drawableRes(sign: ZodiacSign?): Int? = when (sign) {
