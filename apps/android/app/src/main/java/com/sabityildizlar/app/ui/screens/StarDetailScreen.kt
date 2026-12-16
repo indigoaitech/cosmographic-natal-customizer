@@ -1,5 +1,7 @@
 package com.sabityildizlar.app.ui.screens
 
+import android.content.Intent
+import android.net.Uri
 import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -45,9 +47,11 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import com.sabityildizlar.app.ui.theme.NeonMint
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -105,6 +109,8 @@ fun StarDetailScreen(
     val scope = rememberCoroutineScope()
     val haptics = LocalHapticFeedback.current
     val view = LocalView.current
+    val context = LocalContext.current
+    val buyCoffeeUrl = stringResource(R.string.buy_coffee_url)
 
     if (deck.isEmpty()) {
         Box(
@@ -168,8 +174,8 @@ fun StarDetailScreen(
                 .padding(horizontal = 10.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Catalogs scroll; Karma leads. About is last in the strip so it only
-            // appears after horizontal scroll and does not permanently steal top space.
+            // Catalogs scroll; Karma leads. About + coffee sit at the strip end so they
+            // only appear after horizontal scroll and do not permanently steal top space.
             val menuLists = remember(lists) {
                 val visible = lists.filter { it.id != "dar-bati" }
                 visible.filter { it.id == "karma" } + visible.filter { it.id != "karma" }
@@ -203,6 +209,21 @@ fun StarDetailScreen(
                             style = MaterialTheme.typography.labelLarge
                         )
                     }
+                }
+                TextButton(
+                    onClick = {
+                        runCatching {
+                            context.startActivity(
+                                Intent(Intent.ACTION_VIEW, Uri.parse(buyCoffeeUrl))
+                            )
+                        }
+                    }
+                ) {
+                    Text(
+                        stringResource(R.string.buy_coffee),
+                        color = NeonMint,
+                        style = MaterialTheme.typography.labelLarge
+                    )
                 }
             }
             RandomPulseToggle(

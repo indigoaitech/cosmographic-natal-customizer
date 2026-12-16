@@ -66,6 +66,16 @@ fun AboutScreen(about: AboutContent, onBack: () -> Unit) {
         ) {
             Text(stringResource(R.string.about_github), color = NeonMint)
         }
+        val buyCoffeeUrl = stringResource(R.string.buy_coffee_url)
+        TextButton(
+            onClick = {
+                runCatching {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(buyCoffeeUrl)))
+                }
+            }
+        ) {
+            Text(stringResource(R.string.buy_coffee), color = NeonMint)
+        }
         about.offlineNote?.let {
             Text(it, color = TextMuted, modifier = Modifier.padding(top = 16.dp, bottom = 24.dp))
         }

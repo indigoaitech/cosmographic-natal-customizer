@@ -1,7 +1,7 @@
 {
   "meta": {
     "catalogVersion": "3.4.0",
-    "appVersionHint": "4.7.0",
+    "appVersionHint": "4.7.1",
     "defaultLearningListId": "orta",
     "defaultZodiacSystem": "tropical zodiac, geocentric",
     "defaultEpoch": "2000.0",
