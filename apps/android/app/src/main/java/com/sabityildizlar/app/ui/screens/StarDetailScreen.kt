@@ -236,6 +236,7 @@ private fun ReferenceCardFace(
     var dragY by remember { mutableFloatStateOf(0f) }
     val sigil = ZodiacStyle.natureSigil(item.natureText, item.symbol)
     val glyph = ZodiacStyle.glyph(item.sign)
+    val frameColors = remember(item.sign) { ZodiacStyle.frameColors(item.sign) }
     val scienceLines = remember(item.id, item.longitudeDegrees, item.epoch, item.bayerFlamsteed, item.sign) {
         scientificTeaserLines(item)
     }
@@ -283,7 +284,7 @@ private fun ReferenceCardFace(
             modifier = Modifier.fillMaxSize()
         )
 
-        OrnateCardFrame(modifier = Modifier.fillMaxSize())
+        OrnateCardFrame(modifier = Modifier.fillMaxSize(), sign = item.sign)
 
         // Collectible-card layout: identity (top) → art (mid) → science (footer).
         // Top must carry the strongest signal — not an empty band above a bottom stack.
@@ -301,15 +302,15 @@ private fun ReferenceCardFace(
             ) {
                 Text(
                     text = sigil,
-                    color = CosmoGold,
+                    color = frameColors.primary,
                     fontSize = 26.sp,
                     modifier = Modifier.width(40.dp),
                     textAlign = TextAlign.Center
                 )
-                NumberBadge(cardNumber)
+                NumberBadge(cardNumber, accent = frameColors.primary)
                 Text(
                     text = glyph,
-                    color = CosmoGold,
+                    color = frameColors.primary,
                     fontSize = 34.sp,
                     modifier = Modifier.width(44.dp),
                     textAlign = TextAlign.Center
@@ -373,7 +374,7 @@ private fun ReferenceCardFace(
                     .weight(1f)
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(14.dp))
-                    .border(1.dp, CosmoGold.copy(alpha = 0.35f), RoundedCornerShape(14.dp))
+                    .border(1.5.dp, frameColors.primary.copy(alpha = 0.55f), RoundedCornerShape(14.dp))
             ) {
                 CardBackground(
                     starId = item.id.takeIf { item.contentType == ContentType.fixed_star },
@@ -449,20 +450,20 @@ internal fun scientificTeaserLines(item: LearningItem): List<String> {
 }
 
 @Composable
-private fun NumberBadge(number: Int) {
+private fun NumberBadge(number: Int, accent: Color = CosmoGold) {
     Box(
         modifier = Modifier
             .size(44.dp)
             .background(
-                Brush.radialGradient(listOf(Color(0xFF3A2E10), Color(0xFF1A1408))),
+                Brush.radialGradient(listOf(accent.copy(alpha = 0.35f), Color(0xFF1A1408))),
                 CircleShape
             )
-            .border(2.dp, CosmoGold, CircleShape),
+            .border(2.dp, accent, CircleShape),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = number.toString(),
-            color = CosmoGold,
+            color = accent,
             fontFamily = FontFamily.Serif,
             fontWeight = FontWeight.Bold,
             fontSize = 18.sp
